@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Live inventory metrics, demand analytics, and recent library activity{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+  <div class="toolbar-group">
+    <span id="dashboardStatusBadge" class="badge badge-teal">Live Analytics</span>
+    <span id="dashboardLoading" class="loading-banner" style="display:none;"></span>
+  </div>
+  <div class="toolbar-group">
+    <button id="refreshDashboardBtn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card kpi-accent-teal">
+    <div class="kpi-label">Total Books</div>
+    <div id="kpiTotalBooks" class="kpi-value">0</div>
+    <div class="kpi-meta">Unique catalog titles</div>
+  </div>
+  <div class="kpi-card kpi-accent-teal">
+    <div class="kpi-label">Total Copies</div>
+    <div id="kpiTotalCopies" class="kpi-value">0</div>
+    <div class="kpi-meta">Across all inventory</div>
+  </div>
+  <div class="kpi-card kpi-accent-green">
+    <div class="kpi-label">Available Copies</div>
+    <div id="kpiAvailableCopies" class="kpi-value">0</div>
+    <div class="kpi-meta">Ready for immediate issue</div>
+  </div>
+  <div class="kpi-card kpi-accent-teal">
+    <div class="kpi-label">Issued Copies</div>
+    <div id="kpiIssuedCopies" class="kpi-value">0</div>
+    <div class="kpi-meta">Currently checked out</div>
+  </div>
+  <div class="kpi-card kpi-accent-green">
+    <div class="kpi-label">Registered Students</div>
+    <div id="kpiStudents" class="kpi-value">0</div>
+    <div class="kpi-meta">Active library members</div>
+  </div>
+  <div class="kpi-card kpi-accent-teal">
+    <div class="kpi-label">Students Waiting</div>
+    <div id="kpiWaiting" class="kpi-value">0</div>
+    <div class="kpi-meta" id="kpiAvgWaitMeta">Avg wait: 0 ticks</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Book Demand Overview</h2>
+        <p class="card-subtitle">Most requested titles sorted by Merge Sort</p>
+      </div>
+      <span class="badge badge-neutral" id="kpiTotalReqsBadge">0 requests</span>
+    </div>
+    <div class="card-body">
+      <div class="chart-box">
+        <canvas id="demandChart"></canvas>
+      </div>
+      <div id="demandChartEmpty" class="empty-state" style="display:none;">
+        <strong>No book demand recorded yet</strong>
+        Add books and submit requests—or click <em>Seed Demo</em> in the sidebar.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Allocation Statistics</h2>
+        <p class="card-subtitle">Request status distribution across the system</p>
+      </div>
+      <span class="badge badge-green" id="kpiServedBadge">0 served</span>
+    </div>
+    <div class="card-body">
+      <div class="chart-box">
+        <canvas id="allocationChart"></canvas>
+      </div>
+      <div id="allocationChartEmpty" class="empty-state" style="display:none;">
+        <strong>No allocation activity yet</strong>
+        Submit or simulate requests to view allocation distribution.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">High-Demand Books</h2>
+        <p class="card-subtitle">Books with exhausted copies or requests &ge; total copies</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="highDemandWrap"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Recent Transactions</h2>
+        <p class="card-subtitle">Latest issue, waitlist, return &amp; undo events</p>
+      </div>
+      <a href="{{ url_for('pages.transactions_page') }}" class="btn btn-secondary btn-sm">View All</a>
+    </div>
+    <div class="card-body">
+      <div id="recentTxWrap"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

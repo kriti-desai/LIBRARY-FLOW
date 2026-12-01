@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Book Inventory{% endblock %}
+{% block page_title %}Book Inventory{% endblock %}
+{% block page_subtitle %}Managed via Singly Linked List &amp; Hash Table with Merge Sort, Bubble Sort, and Binary Search{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title" id="bookFormHeading">Add New Book</h2>
+      <p class="card-subtitle">Register books and manage copy availability</p>
+    </div>
+    <button id="cancelEditBtn" class="btn btn-secondary btn-sm" type="button" style="display:none;">Cancel Edit</button>
+  </div>
+  <div class="card-body">
+    <form id="bookForm" class="form-grid">
+      <div class="form-group">
+        <label for="bookIdInput">Book ID *</label>
+        <input id="bookIdInput" class="form-control" type="text" placeholder="e.g. B101" required>
+      </div>
+      <div class="form-group">
+        <label for="bookTitleInput">Title *</label>
+        <input id="bookTitleInput" class="form-control" type="text" placeholder="e.g. Introduction to Algorithms" required>
+      </div>
+      <div class="form-group">
+        <label for="bookAuthorInput">Author *</label>
+        <input id="bookAuthorInput" class="form-control" type="text" placeholder="e.g. Thomas H. Cormen" required>
+      </div>
+      <div class="form-group">
+        <label for="bookCategoryInput">Category *</label>
+        <input id="bookCategoryInput" class="form-control" type="text" placeholder="e.g. Algorithms" required>
+      </div>
+      <div class="form-group">
+        <label for="bookCopiesInput">Total Copies *</label>
+        <input id="bookCopiesInput" class="form-control" type="number" min="1" value="2" required>
+      </div>
+      <div class="form-group" style="justify-content:flex-end;">
+        <button id="bookSubmitBtn" class="btn btn-primary" type="submit">Add Book</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Catalog Inventory</h2>
+      <p class="card-subtitle" id="booksCountLabel">0 books in inventory</p>
+    </div>
+    <span id="booksLoading" class="loading-banner" style="display:none;"></span>
+  </div>
+  <div class="card-body">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <input id="bookSearchInput" class="form-control" style="width:240px;" type="search" placeholder="Search title, author, ID...">
+        <select id="bookSearchMode" class="form-control" style="width:175px;">
+          <option value="keyword">Keyword Filter</option>
+          <option value="binary">Binary Search (Exact ID)</option>
+        </select>
+        <button id="bookSearchBtn" class="btn btn-secondary btn-sm" type="button">Search</button>
+        <button id="bookClearSearchBtn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+      </div>
+
+      <div class="toolbar-group">
+        <select id="bookSortBy" class="form-control" style="width:155px;">
+          <option value="book_id">Sort by ID</option>
+          <option value="title">Sort by Title</option>
+          <option value="request_count">Sort by Demand</option>
+          <option value="available_copies">Sort by Available</option>
+          <option value="total_copies">Sort by Total Copies</option>
+        </select>
+        <select id="bookSortDir" class="form-control" style="width:120px;">
+          <option value="false">Ascending</option>
+          <option value="true">Descending</option>
+        </select>
+        <select id="bookSortAlgo" class="form-control" style="width:140px;">
+          <option value="merge">Merge Sort</option>
+          <option value="bubble">Bubble Sort</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="booksTableWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/books.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Algorithm Comparison{% endblock %}
+{% block page_title %}Allocation Strategy Comparison{% endblock %}
+{% block page_subtitle %}Compare FIFO, PRIORITY, and FAIRNESS on the exact same inventory and request scenario{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Run Comparative Benchmark</h2>
+      <p class="card-subtitle">Each strategy starts from identical books, students, and seeded request stream</p>
+    </div>
+    <span id="compLoading" class="loading-banner" style="display:none;"></span>
+  </div>
+  <div class="card-body">
+    <form id="comparisonForm" class="form-grid">
+      <div class="form-group">
+        <label for="compScenarioSelect">Saved Scenario (Optional)</label>
+        <select id="compScenarioSelect" class="form-control">
+          <option value="">-- Generate New Scenario --</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="compStudents">Students</label>
+        <input id="compStudents" class="form-control" type="number" min="1" max="500" value="15">
+      </div>
+      <div class="form-group">
+        <label for="compBooks">Books</label>
+        <input id="compBooks" class="form-control" type="number" min="1" max="200" value="6">
+      </div>
+      <div class="form-group">
+        <label for="compCopies">Copies / Book</label>
+        <input id="compCopies" class="form-control" type="number" min="1" max="50" value="2">
+      </div>
+      <div class="form-group">
+        <label for="compRequests">Requests</label>
+        <input id="compRequests" class="form-control" type="number" min="1" max="2000" value="50">
+      </div>
+      <div class="form-group">
+        <label for="compDuration">Duration (Ticks)</label>
+        <input id="compDuration" class="form-control" type="number" min="1" max="1000" value="40">
+      </div>
+      <div class="form-group">
+        <label for="compSeed">Random Seed</label>
+        <input id="compSeed" class="form-control" type="number" value="42">
+      </div>
+      <div class="form-group" style="justify-content:flex-end;">
+        <button id="runComparisonBtn" class="btn btn-primary" type="submit">Compare Strategies</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="compEmptyState" class="empty-state">
+  <strong>No strategy comparison executed yet</strong>
+  Click <em>Compare Strategies</em> above to benchmark FIFO, PRIORITY, and FAIRNESS side by side.
+</div>
+
+<div id="compResultsWrap" style="display:none;">
+  <div class="winner-strip" id="winnerStrip"></div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Strategy Metrics Table</h2>
+        <p class="card-subtitle" id="compMetaLabel"></p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Strategy</th>
+              <th>Requests Served</th>
+              <th>Requests Waiting</th>
+              <th>Avg Wait (Ticks)</th>
+              <th>Max Wait (Ticks)</th>
+              <th>Utilization</th>
+              <th>Fairness Index</th>
+            </tr>
+          </thead>
+          <tbody id="compTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Requests Served vs Waiting</h2>
+          <p class="card-subtitle">Allocation throughput across policies</p>
+        </div>
+      </div>
+      <div class="card-body"><div class="chart-box"><canvas id="compServedChart"></canvas></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Average &amp; Maximum Waiting Time</h2>
+          <p class="card-subtitle">Lower waiting times indicate faster service</p>
+        </div>
+      </div>
+      <div class="card-body"><div class="chart-box"><canvas id="compWaitChart"></canvas></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Book Utilization (%)</h2>
+          <p class="card-subtitle">Copy-tick utilization percentage</p>
+        </div>
+      </div>
+      <div class="card-body"><div class="chart-box"><canvas id="compUtilChart"></canvas></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Jain Fairness Index Comparison</h2>
+          <p class="card-subtitle">Closer to 1.0 indicates stronger waiting-time equity</p>
+        </div>
+      </div>
+      <div class="card-body"><div class="chart-box"><canvas id="compFairnessChart"></canvas></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/comparison.js') }}"></script>
+{% endblock %}

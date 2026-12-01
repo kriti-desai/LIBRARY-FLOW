@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Transaction History{% endblock %}
+{% block page_title %}Transaction History &amp; Undo Stack{% endblock %}
+{% block page_subtitle %}Audit log of issue, waitlist, return, and reallocation events with LIFO Stack undo{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Manual LIFO Undo Stack</h2>
+      <p class="card-subtitle" id="undoPreviewText">Checking reversible transaction stack...</p>
+    </div>
+    <div class="toolbar-group">
+      <span id="undoStackBadge" class="badge badge-teal">0 undoable</span>
+      <button id="undoLastBtn" class="btn btn-danger btn-sm" type="button" disabled>Undo Last Transaction</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Transaction Log</h2>
+      <p class="card-subtitle" id="txCountLabel">0 transactions</p>
+    </div>
+    <div class="toolbar-group">
+      <span id="txLoading" class="loading-banner" style="display:none;"></span>
+      <select id="txTypeFilter" class="form-control" style="width:165px;">
+        <option value="">All Types</option>
+        <option value="ISSUE">ISSUE</option>
+        <option value="WAITLIST">WAITLIST</option>
+        <option value="RETURN">RETURN</option>
+        <option value="UNDO">UNDO</option>
+      </select>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="txTableWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/transactions.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Waiting Queue{% endblock %}
+{% block page_title %}Waiting Queue{% endblock %}
+{% block page_subtitle %}Per-book waiting lists powered by manual FIFO Queue and Binary Min-Heap Priority Queue{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Waiting List Controls</h2>
+      <p class="card-subtitle">Queue order updates dynamically when switching between FIFO, PRIORITY, and FAIRNESS</p>
+    </div>
+    <span id="waitingLoading" class="loading-banner" style="display:none;"></span>
+  </div>
+  <div class="card-body">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <label for="waitingBookFilter" style="font-size:12px;font-weight:600;color:var(--text-secondary);">Book Filter:</label>
+        <select id="waitingBookFilter" class="form-control" style="width:260px;">
+          <option value="">All Books with Waiting Students</option>
+        </select>
+        <label for="waitingPolicySelect" style="font-size:12px;font-weight:600;color:var(--text-secondary);">Policy:</label>
+        <select id="waitingPolicySelect" class="form-control" style="width:190px;">
+          <option value="FIFO">FIFO (Linked Queue)</option>
+          <option value="PRIORITY">PRIORITY (Min-Heap)</option>
+          <option value="FAIRNESS">FAIRNESS (Aging Heap)</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <span id="waitingPolicyNote" class="badge badge-teal">Active Policy: FIFO</span>
+        <button id="refreshWaitingBtn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+      </div>
+    </div>
+
+    <div id="waitingTableWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/waiting_queue.js') }}"></script>
+{% endblock %}

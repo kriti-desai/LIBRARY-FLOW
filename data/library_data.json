@@ -1,0 +1,4784 @@
+{
+  "books": [
+    {
+      "book_id": "B101",
+      "title": "Introduction to Algorithms",
+      "author": "Thomas H. Cormen",
+      "category": "Algorithms",
+      "total_copies": 2,
+      "available_copies": 0,
+      "request_count": 4,
+      "created_at": "2026-12-01T12:20:14.227253+00:00"
+    },
+    {
+      "book_id": "B102",
+      "title": "Operating System Concepts",
+      "author": "Abraham Silberschatz",
+      "category": "Systems",
+      "total_copies": 2,
+      "available_copies": 1,
+      "request_count": 1,
+      "created_at": "2026-12-01T12:20:14.243286+00:00"
+    },
+    {
+      "book_id": "B103",
+      "title": "Database System Concepts",
+      "author": "Henry F. Korth",
+      "category": "Databases",
+      "total_copies": 3,
+      "available_copies": 2,
+      "request_count": 1,
+      "created_at": "2026-12-01T12:20:14.249039+00:00"
+    },
+    {
+      "book_id": "B104",
+      "title": "Computer Networking",
+      "author": "James F. Kurose",
+      "category": "Networks",
+      "total_copies": 2,
+      "available_copies": 2,
+      "request_count": 0,
+      "created_at": "2026-12-01T12:20:14.256520+00:00"
+    },
+    {
+      "book_id": "B105",
+      "title": "Design Patterns",
+      "author": "Erich Gamma",
+      "category": "Software Eng",
+      "total_copies": 1,
+      "available_copies": 0,
+      "request_count": 2,
+      "created_at": "2026-12-01T12:20:14.269829+00:00"
+    },
+    {
+      "book_id": "B106",
+      "title": "Artificial Intelligence: A Modern Approach",
+      "author": "Stuart Russell",
+      "category": "AI/ML",
+      "total_copies": 2,
+      "available_copies": 1,
+      "request_count": 1,
+      "created_at": "2026-12-01T12:20:14.277972+00:00"
+    }
+  ],
+  "students": [
+    {
+      "student_id": "S201",
+      "name": "Aarav Sharma",
+      "department": "CSE",
+      "borrowing_limit": 3,
+      "priority": 2,
+      "created_at": "2026-12-01T12:20:14.286137+00:00"
+    },
+    {
+      "student_id": "S202",
+      "name": "Diya Patel",
+      "department": "CSE",
+      "borrowing_limit": 3,
+      "priority": 1,
+      "created_at": "2026-12-01T12:20:14.294908+00:00"
+    },
+    {
+      "student_id": "S203",
+      "name": "Kabir Nair",
+      "department": "ECE",
+      "borrowing_limit": 3,
+      "priority": 3,
+      "created_at": "2026-12-01T12:20:14.302551+00:00"
+    },
+    {
+      "student_id": "S204",
+      "name": "Meera Iyer",
+      "department": "AI&DS",
+      "borrowing_limit": 4,
+      "priority": 1,
+      "created_at": "2026-12-01T12:20:14.310601+00:00"
+    },
+    {
+      "student_id": "S205",
+      "name": "Rohan Verma",
+      "department": "IT",
+      "borrowing_limit": 3,
+      "priority": 3,
+      "created_at": "2026-12-01T12:20:14.327376+00:00"
+    },
+    {
+      "student_id": "S206",
+      "name": "Ananya Rao",
+      "department": "CSE",
+      "borrowing_limit": 2,
+      "priority": 2,
+      "created_at": "2026-12-01T12:20:14.335130+00:00"
+    }
+  ],
+  "requests": [
+    {
+      "request_id": "REQ-0001",
+      "student_id": "S201",
+      "book_id": "B101",
+      "status": "ALLOCATED",
+      "priority": 2,
+      "created_tick": 1,
+      "allocated_tick": 1,
+      "returned_tick": null,
+      "wait_ticks": 0,
+      "created_at": "2026-12-01T12:20:14.343385+00:00",
+      "updated_at": "2026-12-01T12:20:14.343385+00:00"
+    },
+    {
+      "request_id": "REQ-0002",
+      "student_id": "S202",
+      "book_id": "B101",
+      "status": "ALLOCATED",
+      "priority": 1,
+      "created_tick": 2,
+      "allocated_tick": 2,
+      "returned_tick": null,
+      "wait_ticks": 0,
+      "created_at": "2026-12-01T12:20:14.346232+00:00",
+      "updated_at": "2026-12-01T12:20:14.346232+00:00"
+    },
+    {
+      "request_id": "REQ-0003",
+      "student_id": "S203",
+      "book_id": "B101",
+      "status": "WAITING",
+      "priority": 3,
+      "created_tick": 3,
+      "allocated_tick": null,
+      "returned_tick": null,
+      "wait_ticks": null,
+      "created_at": "2026-12-01T12:20:14.351911+00:00",
+      "updated_at": "2026-12-01T12:20:14.351911+00:00"
+    },
+    {
+      "request_id": "REQ-0004",
+      "student_id": "S204",
+      "book_id": "B101",
+      "status": "WAITING",
+      "priority": 1,
+      "created_tick": 4,
+      "allocated_tick": null,
+      "returned_tick": null,
+      "wait_ticks": null,
+      "created_at": "2026-12-01T12:20:14.360380+00:00",
+      "updated_at": "2026-12-01T12:20:14.360380+00:00"
+    },
+    {
+      "request_id": "REQ-0005",
+      "student_id": "S201",
+      "book_id": "B105",
+      "status": "ALLOCATED",
+      "priority": 2,
+      "created_tick": 5,
+      "allocated_tick": 5,
+      "returned_tick": null,
+      "wait_ticks": 0,
+      "created_at": "2026-12-01T12:20:14.368288+00:00",
+      "updated_at": "2026-12-01T12:20:14.368288+00:00"
+    },
+    {
+      "request_id": "REQ-0006",
+      "student_id": "S205",
+      "book_id": "B105",
+      "status": "WAITING",
+      "priority": 3,
+      "created_tick": 6,
+      "allocated_tick": null,
+      "returned_tick": null,
+      "wait_ticks": null,
+      "created_at": "2026-12-01T12:20:14.376707+00:00",
+      "updated_at": "2026-12-01T12:20:14.376707+00:00"
+    },
+    {
+      "request_id": "REQ-0007",
+      "student_id": "S206",
+      "book_id": "B102",
+      "status": "ALLOCATED",
+      "priority": 2,
+      "created_tick": 7,
+      "allocated_tick": 7,
+      "returned_tick": null,
+      "wait_ticks": 0,
+      "created_at": "2026-12-01T12:20:14.380336+00:00",
+      "updated_at": "2026-12-01T12:20:14.380336+00:00"
+    },
+    {
+      "request_id": "REQ-0008",
+      "student_id": "S202",
+      "book_id": "B103",
+      "status": "ALLOCATED",
+      "priority": 1,
+      "created_tick": 8,
+      "allocated_tick": 8,
+      "returned_tick": null,
+      "wait_ticks": 0,
+      "created_at": "2026-12-01T12:20:14.387207+00:00",
+      "updated_at": "2026-12-01T12:20:14.387207+00:00"
+    },
+    {
+      "request_id": "REQ-0009",
+      "student_id": "S204",
+      "book_id": "B106",
+      "status": "ALLOCATED",
+      "priority": 1,
+      "created_tick": 9,
+      "allocated_tick": 9,
+      "returned_tick": null,
+      "wait_ticks": 0,
+      "created_at": "2026-12-01T12:20:14.395546+00:00",
+      "updated_at": "2026-12-01T12:20:14.395546+00:00"
+    }
+  ],
+  "active_allocations": [
+    {
+      "allocation_id": "ALLOC-0001",
+      "request_id": "REQ-0001",
+      "student_id": "S201",
+      "book_id": "B101",
+      "allocated_tick": 1,
+      "allocated_at": "2026-12-01T12:20:14.343385+00:00",
+      "policy_used": "FIFO"
+    },
+    {
+      "allocation_id": "ALLOC-0002",
+      "request_id": "REQ-0002",
+      "student_id": "S202",
+      "book_id": "B101",
+      "allocated_tick": 2,
+      "allocated_at": "2026-12-01T12:20:14.346232+00:00",
+      "policy_used": "FIFO"
+    },
+    {
+      "allocation_id": "ALLOC-0003",
+      "request_id": "REQ-0005",
+      "student_id": "S201",
+      "book_id": "B105",
+      "allocated_tick": 5,
+      "allocated_at": "2026-12-01T12:20:14.368288+00:00",
+      "policy_used": "FIFO"
+    },
+    {
+      "allocation_id": "ALLOC-0004",
+      "request_id": "REQ-0007",
+      "student_id": "S206",
+      "book_id": "B102",
+      "allocated_tick": 7,
+      "allocated_at": "2026-12-01T12:20:14.380336+00:00",
+      "policy_used": "FIFO"
+    },
+    {
+      "allocation_id": "ALLOC-0005",
+      "request_id": "REQ-0008",
+      "student_id": "S202",
+      "book_id": "B103",
+      "allocated_tick": 8,
+      "allocated_at": "2026-12-01T12:20:14.387207+00:00",
+      "policy_used": "FIFO"
+    },
+    {
+      "allocation_id": "ALLOC-0006",
+      "request_id": "REQ-0009",
+      "student_id": "S204",
+      "book_id": "B106",
+      "allocated_tick": 9,
+      "allocated_at": "2026-12-01T12:20:14.395546+00:00",
+      "policy_used": "FIFO"
+    }
+  ],
+  "waiting_lists": {
+    "B101": [
+      {
+        "request_id": "REQ-0003",
+        "book_id": "B101",
+        "student_id": "S203",
+        "student_name": "Kabir Nair",
+        "department": "ECE",
+        "base_priority": 3,
+        "enqueue_tick": 3,
+        "created_at": "2026-12-01T12:20:14.351911+00:00",
+        "seq": 2
+      },
+      {
+        "request_id": "REQ-0004",
+        "book_id": "B101",
+        "student_id": "S204",
+        "student_name": "Meera Iyer",
+        "department": "AI&DS",
+        "base_priority": 1,
+        "enqueue_tick": 4,
+        "created_at": "2026-12-01T12:20:14.360380+00:00",
+        "seq": 3
+      }
+    ],
+    "B105": [
+      {
+        "request_id": "REQ-0006",
+        "book_id": "B105",
+        "student_id": "S205",
+        "student_name": "Rohan Verma",
+        "department": "IT",
+        "base_priority": 3,
+        "enqueue_tick": 6,
+        "created_at": "2026-12-01T12:20:14.376707+00:00",
+        "seq": 4
+      }
+    ]
+  },
+  "transactions": [
+    {
+      "tx_id": "TX-0001",
+      "type": "ISSUE",
+      "student_id": "S201",
+      "book_id": "B101",
+      "request_id": "REQ-0001",
+      "allocation_id": "ALLOC-0001",
+      "tick": 1,
+      "timestamp": "2026-12-01T12:20:14.343385+00:00",
+      "policy": "FIFO",
+      "details": "Issued 'Introduction to Algorithms' to Aarav Sharma."
+    },
+    {
+      "tx_id": "TX-0002",
+      "type": "ISSUE",
+      "student_id": "S202",
+      "book_id": "B101",
+      "request_id": "REQ-0002",
+      "allocation_id": "ALLOC-0002",
+      "tick": 2,
+      "timestamp": "2026-12-01T12:20:14.346232+00:00",
+      "policy": "FIFO",
+      "details": "Issued 'Introduction to Algorithms' to Diya Patel."
+    },
+    {
+      "tx_id": "TX-0003",
+      "type": "WAITLIST",
+      "student_id": "S203",
+      "book_id": "B101",
+      "request_id": "REQ-0003",
+      "waiting_entry": {
+        "request_id": "REQ-0003",
+        "book_id": "B101",
+        "student_id": "S203",
+        "student_name": "Kabir Nair",
+        "department": "ECE",
+        "base_priority": 3,
+        "enqueue_tick": 3,
+        "created_at": "2026-12-01T12:20:14.351911+00:00",
+        "seq": 2
+      },
+      "tick": 3,
+      "timestamp": "2026-12-01T12:20:14.351911+00:00",
+      "policy": "FIFO",
+      "details": "Waitlisted Kabir Nair for 'Introduction to Algorithms' at position #1."
+    },
+    {
+      "tx_id": "TX-0004",
+      "type": "WAITLIST",
+      "student_id": "S204",
+      "book_id": "B101",
+      "request_id": "REQ-0004",
+      "waiting_entry": {
+        "request_id": "REQ-0004",
+        "book_id": "B101",
+        "student_id": "S204",
+        "student_name": "Meera Iyer",
+        "department": "AI&DS",
+        "base_priority": 1,
+        "enqueue_tick": 4,
+        "created_at": "2026-12-01T12:20:14.360380+00:00",
+        "seq": 3
+      },
+      "tick": 4,
+      "timestamp": "2026-12-01T12:20:14.360380+00:00",
+      "policy": "FIFO",
+      "details": "Waitlisted Meera Iyer for 'Introduction to Algorithms' at position #2."
+    },
+    {
+      "tx_id": "TX-0005",
+      "type": "ISSUE",
+      "student_id": "S201",
+      "book_id": "B105",
+      "request_id": "REQ-0005",
+      "allocation_id": "ALLOC-0003",
+      "tick": 5,
+      "timestamp": "2026-12-01T12:20:14.368288+00:00",
+      "policy": "FIFO",
+      "details": "Issued 'Design Patterns' to Aarav Sharma."
+    },
+    {
+      "tx_id": "TX-0006",
+      "type": "WAITLIST",
+      "student_id": "S205",
+      "book_id": "B105",
+      "request_id": "REQ-0006",
+      "waiting_entry": {
+        "request_id": "REQ-0006",
+        "book_id": "B105",
+        "student_id": "S205",
+        "student_name": "Rohan Verma",
+        "department": "IT",
+        "base_priority": 3,
+        "enqueue_tick": 6,
+        "created_at": "2026-12-01T12:20:14.376707+00:00",
+        "seq": 4
+      },
+      "tick": 6,
+      "timestamp": "2026-12-01T12:20:14.376707+00:00",
+      "policy": "FIFO",
+      "details": "Waitlisted Rohan Verma for 'Design Patterns' at position #1."
+    },
+    {
+      "tx_id": "TX-0007",
+      "type": "ISSUE",
+      "student_id": "S206",
+      "book_id": "B102",
+      "request_id": "REQ-0007",
+      "allocation_id": "ALLOC-0004",
+      "tick": 7,
+      "timestamp": "2026-12-01T12:20:14.380336+00:00",
+      "policy": "FIFO",
+      "details": "Issued 'Operating System Concepts' to Ananya Rao."
+    },
+    {
+      "tx_id": "TX-0008",
+      "type": "ISSUE",
+      "student_id": "S202",
+      "book_id": "B103",
+      "request_id": "REQ-0008",
+      "allocation_id": "ALLOC-0005",
+      "tick": 8,
+      "timestamp": "2026-12-01T12:20:14.387207+00:00",
+      "policy": "FIFO",
+      "details": "Issued 'Database System Concepts' to Diya Patel."
+    },
+    {
+      "tx_id": "TX-0009",
+      "type": "ISSUE",
+      "student_id": "S204",
+      "book_id": "B106",
+      "request_id": "REQ-0009",
+      "allocation_id": "ALLOC-0006",
+      "tick": 9,
+      "timestamp": "2026-12-01T12:20:14.395546+00:00",
+      "policy": "FIFO",
+      "details": "Issued 'Artificial Intelligence: A Modern Approach' to Meera Iyer."
+    }
+  ],
+  "undo_stack": [
+    {
+      "tx_id": "TX-0001",
+      "type": "ISSUE",
+      "student_id": "S201",
+      "book_id": "B101",
+      "request_id": "REQ-0001",
+      "allocation_id": "ALLOC-0001",
+      "tick": 1,
+      "timestamp": "2026-12-01T12:20:14.343385+00:00",
+      "policy": "FIFO",
+      "details": "Issued 'Introduction to Algorithms' to Aarav Sharma."
+    },
+    {
+      "tx_id": "TX-0002",
+      "type": "ISSUE",
+      "student_id": "S202",
+      "book_id": "B101",
+      "request_id": "REQ-0002",
+      "allocation_id": "ALLOC-0002",
+      "tick": 2,
+      "timestamp": "2026-12-01T12:20:14.346232+00:00",
+      "policy": "FIFO",
+      "details": "Issued 'Introduction to Algorithms' to Diya Patel."
+    },
+    {
+      "tx_id": "TX-0003",
+      "type": "WAITLIST",
+      "student_id": "S203",
+      "book_id": "B101",
+      "request_id": "REQ-0003",
+      "waiting_entry": {
+        "request_id": "REQ-0003",
+        "book_id": "B101",
+        "student_id": "S203",
+        "student_name": "Kabir Nair",
+        "department": "ECE",
+        "base_priority": 3,
+        "enqueue_tick": 3,
+        "created_at": "2026-12-01T12:20:14.351911+00:00",
+        "seq": 2
+      },
+      "tick": 3,
+      "timestamp": "2026-12-01T12:20:14.351911+00:00",
+      "policy": "FIFO",
+      "details": "Waitlisted Kabir Nair for 'Introduction to Algorithms' at position #1."
+    },
+    {
+      "tx_id": "TX-0004",
+      "type": "WAITLIST",
+      "student_id": "S204",
+      "book_id": "B101",
+      "request_id": "REQ-0004",
+      "waiting_entry": {
+        "request_id": "REQ-0004",
+        "book_id": "B101",
+        "student_id": "S204",
+        "student_name": "Meera Iyer",
+        "department": "AI&DS",
+        "base_priority": 1,
+        "enqueue_tick": 4,
+        "created_at": "2026-12-01T12:20:14.360380+00:00",
+        "seq": 3
+      },
+      "tick": 4,
+      "timestamp": "2026-12-01T12:20:14.360380+00:00",
+      "policy": "FIFO",
+      "details": "Waitlisted Meera Iyer for 'Introduction to Algorithms' at position #2."
+    },
+    {
+      "tx_id": "TX-0005",
+      "type": "ISSUE",
+      "student_id": "S201",
+      "book_id": "B105",
+      "request_id": "REQ-0005",
+      "allocation_id": "ALLOC-0003",
+      "tick": 5,
+      "timestamp": "2026-12-01T12:20:14.368288+00:00",
+      "policy": "FIFO",
+      "details": "Issued 'Design Patterns' to Aarav Sharma."
+    },
+    {
+      "tx_id": "TX-0006",
+      "type": "WAITLIST",
+      "student_id": "S205",
+      "book_id": "B105",
+      "request_id": "REQ-0006",
+      "waiting_entry": {
+        "request_id": "REQ-0006",
+        "book_id": "B105",
+        "student_id": "S205",
+        "student_name": "Rohan Verma",
+        "department": "IT",
+        "base_priority": 3,
+        "enqueue_tick": 6,
+        "created_at": "2026-12-01T12:20:14.376707+00:00",
+        "seq": 4
+      },
+      "tick": 6,
+      "timestamp": "2026-12-01T12:20:14.376707+00:00",
+      "policy": "FIFO",
+      "details": "Waitlisted Rohan Verma for 'Design Patterns' at position #1."
+    },
+    {
+      "tx_id": "TX-0007",
+      "type": "ISSUE",
+      "student_id": "S206",
+      "book_id": "B102",
+      "request_id": "REQ-0007",
+      "allocation_id": "ALLOC-0004",
+      "tick": 7,
+      "timestamp": "2026-12-01T12:20:14.380336+00:00",
+      "policy": "FIFO",
+      "details": "Issued 'Operating System Concepts' to Ananya Rao."
+    },
+    {
+      "tx_id": "TX-0008",
+      "type": "ISSUE",
+      "student_id": "S202",
+      "book_id": "B103",
+      "request_id": "REQ-0008",
+      "allocation_id": "ALLOC-0005",
+      "tick": 8,
+      "timestamp": "2026-12-01T12:20:14.387207+00:00",
+      "policy": "FIFO",
+      "details": "Issued 'Database System Concepts' to Diya Patel."
+    },
+    {
+      "tx_id": "TX-0009",
+      "type": "ISSUE",
+      "student_id": "S204",
+      "book_id": "B106",
+      "request_id": "REQ-0009",
+      "allocation_id": "ALLOC-0006",
+      "tick": 9,
+      "timestamp": "2026-12-01T12:20:14.395546+00:00",
+      "policy": "FIFO",
+      "details": "Issued 'Artificial Intelligence: A Modern Approach' to Meera Iyer."
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "SCN-0001",
+      "created_at": "2026-12-01T12:22:55.726913+00:00",
+      "seed": 42,
+      "config": {
+        "num_students": 15,
+        "num_books": 6,
+        "copies_per_book": 2,
+        "num_requests": 45,
+        "duration": 40,
+        "arrival_pattern": "front_loaded",
+        "demand_distribution": "skewed",
+        "borrow_duration": [
+          4,
+          9
+        ],
+        "borrowing_limit": 4,
+        "seed": 42
+      },
+      "books": [
+        {
+          "book_id": "SIM-B001",
+          "title": "Introduction to Algorithms",
+          "author": "T. Cormen",
+          "category": "Algorithms",
+          "total_copies": 2,
+          "available_copies": 2,
+          "request_count": 0,
+          "demand_weight": 1.0
+        },
+        {
+          "book_id": "SIM-B002",
+          "title": "Operating System Concepts",
+          "author": "A. Silberschatz",
+          "category": "Systems",
+          "total_copies": 2,
+          "available_copies": 2,
+          "request_count": 0,
+          "demand_weight": 0.4204
+        },
+        {
+          "book_id": "SIM-B003",
+          "title": "Database System Concepts",
+          "author": "H. Korth",
+          "category": "Databases",
+          "total_copies": 2,
+          "available_copies": 2,
+          "request_count": 0,
+          "demand_weight": 0.2533
+        },
+        {
+          "book_id": "SIM-B004",
+          "title": "Computer Networks",
+          "author": "A. Tanenbaum",
+          "category": "Networks",
+          "total_copies": 2,
+          "available_copies": 2,
+          "request_count": 0,
+          "demand_weight": 0.1768
+        },
+        {
+          "book_id": "SIM-B005",
+          "title": "Design Patterns",
+          "author": "E. Gamma",
+          "category": "AI/ML",
+          "total_copies": 2,
+          "available_copies": 2,
+          "request_count": 0,
+          "demand_weight": 0.1337
+        },
+        {
+          "book_id": "SIM-B006",
+          "title": "Artificial Intelligence",
+          "author": "S. Russell",
+          "category": "Software Eng",
+          "total_copies": 2,
+          "available_copies": 2,
+          "request_count": 0,
+          "demand_weight": 0.1065
+        }
+      ],
+      "students": [
+        {
+          "student_id": "SIM-S001",
+          "name": "Student 001",
+          "department": "CSE",
+          "borrowing_limit": 4,
+          "priority": 3
+        },
+        {
+          "student_id": "SIM-S002",
+          "name": "Student 002",
+          "department": "ECE",
+          "borrowing_limit": 4,
+          "priority": 1
+        },
+        {
+          "student_id": "SIM-S003",
+          "name": "Student 003",
+          "department": "ME",
+          "borrowing_limit": 4,
+          "priority": 2
+        },
+        {
+          "student_id": "SIM-S004",
+          "name": "Student 004",
+          "department": "CE",
+          "borrowing_limit": 4,
+          "priority": 2
+        },
+        {
+          "student_id": "SIM-S005",
+          "name": "Student 005",
+          "department": "IT",
+          "borrowing_limit": 4,
+          "priority": 3
+        },
+        {
+          "student_id": "SIM-S006",
+          "name": "Student 006",
+          "department": "AI&DS",
+          "borrowing_limit": 4,
+          "priority": 3
+        },
+        {
+          "student_id": "SIM-S007",
+          "name": "Student 007",
+          "department": "CSE",
+          "borrowing_limit": 4,
+          "priority": 3
+        },
+        {
+          "student_id": "SIM-S008",
+          "name": "Student 008",
+          "department": "ECE",
+          "borrowing_limit": 4,
+          "priority": 1
+        },
+        {
+          "student_id": "SIM-S009",
+          "name": "Student 009",
+          "department": "ME",
+          "borrowing_limit": 4,
+          "priority": 2
+        },
+        {
+          "student_id": "SIM-S010",
+          "name": "Student 010",
+          "department": "CE",
+          "borrowing_limit": 4,
+          "priority": 1
+        },
+        {
+          "student_id": "SIM-S011",
+          "name": "Student 011",
+          "department": "IT",
+          "borrowing_limit": 4,
+          "priority": 2
+        },
+        {
+          "student_id": "SIM-S012",
+          "name": "Student 012",
+          "department": "AI&DS",
+          "borrowing_limit": 4,
+          "priority": 2
+        },
+        {
+          "student_id": "SIM-S013",
+          "name": "Student 013",
+          "department": "CSE",
+          "borrowing_limit": 4,
+          "priority": 1
+        },
+        {
+          "student_id": "SIM-S014",
+          "name": "Student 014",
+          "department": "ECE",
+          "borrowing_limit": 4,
+          "priority": 1
+        },
+        {
+          "student_id": "SIM-S015",
+          "name": "Student 015",
+          "department": "ME",
+          "borrowing_limit": 4,
+          "priority": 3
+        }
+      ],
+      "requests": [
+        {
+          "req_seq": 1,
+          "arrival_tick": 1,
+          "student_id": "SIM-S014",
+          "book_id": "SIM-B001",
+          "borrow_duration": 6,
+          "priority": 1
+        },
+        {
+          "req_seq": 2,
+          "arrival_tick": 1,
+          "student_id": "SIM-S011",
+          "book_id": "SIM-B001",
+          "borrow_duration": 9,
+          "priority": 2
+        },
+        {
+          "req_seq": 3,
+          "arrival_tick": 1,
+          "student_id": "SIM-S006",
+          "book_id": "SIM-B004",
+          "borrow_duration": 6,
+          "priority": 3
+        },
+        {
+          "req_seq": 4,
+          "arrival_tick": 1,
+          "student_id": "SIM-S008",
+          "book_id": "SIM-B004",
+          "borrow_duration": 8,
+          "priority": 1
+        },
+        {
+          "req_seq": 5,
+          "arrival_tick": 1,
+          "student_id": "SIM-S004",
+          "book_id": "SIM-B001",
+          "borrow_duration": 4,
+          "priority": 2
+        },
+        {
+          "req_seq": 6,
+          "arrival_tick": 1,
+          "student_id": "SIM-S011",
+          "book_id": "SIM-B001",
+          "borrow_duration": 4,
+          "priority": 2
+        },
+        {
+          "req_seq": 7,
+          "arrival_tick": 2,
+          "student_id": "SIM-S003",
+          "book_id": "SIM-B003",
+          "borrow_duration": 7,
+          "priority": 2
+        },
+        {
+          "req_seq": 8,
+          "arrival_tick": 2,
+          "student_id": "SIM-S009",
+          "book_id": "SIM-B004",
+          "borrow_duration": 7,
+          "priority": 2
+        },
+        {
+          "req_seq": 9,
+          "arrival_tick": 3,
+          "student_id": "SIM-S005",
+          "book_id": "SIM-B006",
+          "borrow_duration": 5,
+          "priority": 3
+        },
+        {
+          "req_seq": 10,
+          "arrival_tick": 3,
+          "student_id": "SIM-S001",
+          "book_id": "SIM-B004",
+          "borrow_duration": 7,
+          "priority": 3
+        },
+        {
+          "req_seq": 11,
+          "arrival_tick": 3,
+          "student_id": "SIM-S004",
+          "book_id": "SIM-B004",
+          "borrow_duration": 4,
+          "priority": 2
+        },
+        {
+          "req_seq": 12,
+          "arrival_tick": 4,
+          "student_id": "SIM-S008",
+          "book_id": "SIM-B001",
+          "borrow_duration": 9,
+          "priority": 1
+        },
+        {
+          "req_seq": 13,
+          "arrival_tick": 4,
+          "student_id": "SIM-S004",
+          "book_id": "SIM-B005",
+          "borrow_duration": 8,
+          "priority": 2
+        },
+        {
+          "req_seq": 14,
+          "arrival_tick": 4,
+          "student_id": "SIM-S004",
+          "book_id": "SIM-B003",
+          "borrow_duration": 8,
+          "priority": 2
+        },
+        {
+          "req_seq": 15,
+          "arrival_tick": 4,
+          "student_id": "SIM-S010",
+          "book_id": "SIM-B001",
+          "borrow_duration": 8,
+          "priority": 1
+        },
+        {
+          "req_seq": 16,
+          "arrival_tick": 5,
+          "student_id": "SIM-S003",
+          "book_id": "SIM-B001",
+          "borrow_duration": 9,
+          "priority": 2
+        },
+        {
+          "req_seq": 17,
+          "arrival_tick": 7,
+          "student_id": "SIM-S003",
+          "book_id": "SIM-B002",
+          "borrow_duration": 8,
+          "priority": 2
+        },
+        {
+          "req_seq": 18,
+          "arrival_tick": 8,
+          "student_id": "SIM-S015",
+          "book_id": "SIM-B002",
+          "borrow_duration": 5,
+          "priority": 3
+        },
+        {
+          "req_seq": 19,
+          "arrival_tick": 8,
+          "student_id": "SIM-S004",
+          "book_id": "SIM-B006",
+          "borrow_duration": 5,
+          "priority": 2
+        },
+        {
+          "req_seq": 20,
+          "arrival_tick": 12,
+          "student_id": "SIM-S002",
+          "book_id": "SIM-B003",
+          "borrow_duration": 4,
+          "priority": 1
+        },
+        {
+          "req_seq": 21,
+          "arrival_tick": 12,
+          "student_id": "SIM-S002",
+          "book_id": "SIM-B004",
+          "borrow_duration": 6,
+          "priority": 1
+        },
+        {
+          "req_seq": 22,
+          "arrival_tick": 13,
+          "student_id": "SIM-S009",
+          "book_id": "SIM-B004",
+          "borrow_duration": 4,
+          "priority": 2
+        },
+        {
+          "req_seq": 23,
+          "arrival_tick": 15,
+          "student_id": "SIM-S012",
+          "book_id": "SIM-B001",
+          "borrow_duration": 9,
+          "priority": 2
+        },
+        {
+          "req_seq": 24,
+          "arrival_tick": 16,
+          "student_id": "SIM-S007",
+          "book_id": "SIM-B001",
+          "borrow_duration": 7,
+          "priority": 3
+        },
+        {
+          "req_seq": 25,
+          "arrival_tick": 16,
+          "student_id": "SIM-S004",
+          "book_id": "SIM-B002",
+          "borrow_duration": 4,
+          "priority": 2
+        },
+        {
+          "req_seq": 26,
+          "arrival_tick": 18,
+          "student_id": "SIM-S008",
+          "book_id": "SIM-B005",
+          "borrow_duration": 7,
+          "priority": 1
+        },
+        {
+          "req_seq": 27,
+          "arrival_tick": 19,
+          "student_id": "SIM-S012",
+          "book_id": "SIM-B005",
+          "borrow_duration": 9,
+          "priority": 2
+        },
+        {
+          "req_seq": 28,
+          "arrival_tick": 20,
+          "student_id": "SIM-S004",
+          "book_id": "SIM-B003",
+          "borrow_duration": 4,
+          "priority": 2
+        },
+        {
+          "req_seq": 29,
+          "arrival_tick": 20,
+          "student_id": "SIM-S002",
+          "book_id": "SIM-B003",
+          "borrow_duration": 8,
+          "priority": 1
+        },
+        {
+          "req_seq": 30,
+          "arrival_tick": 20,
+          "student_id": "SIM-S012",
+          "book_id": "SIM-B001",
+          "borrow_duration": 9,
+          "priority": 2
+        },
+        {
+          "req_seq": 31,
+          "arrival_tick": 21,
+          "student_id": "SIM-S006",
+          "book_id": "SIM-B001",
+          "borrow_duration": 5,
+          "priority": 3
+        },
+        {
+          "req_seq": 32,
+          "arrival_tick": 24,
+          "student_id": "SIM-S013",
+          "book_id": "SIM-B002",
+          "borrow_duration": 4,
+          "priority": 1
+        },
+        {
+          "req_seq": 33,
+          "arrival_tick": 25,
+          "student_id": "SIM-S003",
+          "book_id": "SIM-B002",
+          "borrow_duration": 8,
+          "priority": 2
+        },
+        {
+          "req_seq": 34,
+          "arrival_tick": 27,
+          "student_id": "SIM-S012",
+          "book_id": "SIM-B001",
+          "borrow_duration": 4,
+          "priority": 2
+        },
+        {
+          "req_seq": 35,
+          "arrival_tick": 28,
+          "student_id": "SIM-S010",
+          "book_id": "SIM-B005",
+          "borrow_duration": 6,
+          "priority": 1
+        },
+        {
+          "req_seq": 36,
+          "arrival_tick": 29,
+          "student_id": "SIM-S003",
+          "book_id": "SIM-B001",
+          "borrow_duration": 5,
+          "priority": 2
+        },
+        {
+          "req_seq": 37,
+          "arrival_tick": 29,
+          "student_id": "SIM-S009",
+          "book_id": "SIM-B002",
+          "borrow_duration": 5,
+          "priority": 2
+        },
+        {
+          "req_seq": 38,
+          "arrival_tick": 31,
+          "student_id": "SIM-S007",
+          "book_id": "SIM-B001",
+          "borrow_duration": 9,
+          "priority": 3
+        },
+        {
+          "req_seq": 39,
+          "arrival_tick": 31,
+          "student_id": "SIM-S006",
+          "book_id": "SIM-B001",
+          "borrow_duration": 7,
+          "priority": 3
+        },
+        {
+          "req_seq": 40,
+          "arrival_tick": 31,
+          "student_id": "SIM-S005",
+          "book_id": "SIM-B006",
+          "borrow_duration": 5,
+          "priority": 3
+        },
+        {
+          "req_seq": 41,
+          "arrival_tick": 33,
+          "student_id": "SIM-S014",
+          "book_id": "SIM-B001",
+          "borrow_duration": 8,
+          "priority": 1
+        },
+        {
+          "req_seq": 42,
+          "arrival_tick": 34,
+          "student_id": "SIM-S010",
+          "book_id": "SIM-B001",
+          "borrow_duration": 4,
+          "priority": 1
+        },
+        {
+          "req_seq": 43,
+          "arrival_tick": 37,
+          "student_id": "SIM-S006",
+          "book_id": "SIM-B001",
+          "borrow_duration": 7,
+          "priority": 3
+        },
+        {
+          "req_seq": 44,
+          "arrival_tick": 37,
+          "student_id": "SIM-S015",
+          "book_id": "SIM-B002",
+          "borrow_duration": 9,
+          "priority": 3
+        },
+        {
+          "req_seq": 45,
+          "arrival_tick": 38,
+          "student_id": "SIM-S007",
+          "book_id": "SIM-B001",
+          "borrow_duration": 6,
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN-0002",
+      "created_at": "2026-12-01T12:24:29.854920+00:00",
+      "seed": 42,
+      "config": {
+        "num_students": 15,
+        "num_books": 6,
+        "copies_per_book": 2,
+        "num_requests": 50,
+        "duration": 40,
+        "arrival_pattern": "front_loaded",
+        "demand_distribution": "skewed",
+        "borrow_duration": [
+          4,
+          8
+        ],
+        "borrowing_limit": 4,
+        "seed": 42
+      },
+      "books": [
+        {
+          "book_id": "SIM-B001",
+          "title": "Introduction to Algorithms",
+          "author": "T. Cormen",
+          "category": "Algorithms",
+          "total_copies": 2,
+          "available_copies": 2,
+          "request_count": 0,
+          "demand_weight": 1.0
+        },
+        {
+          "book_id": "SIM-B002",
+          "title": "Operating System Concepts",
+          "author": "A. Silberschatz",
+          "category": "Systems",
+          "total_copies": 2,
+          "available_copies": 2,
+          "request_count": 0,
+          "demand_weight": 0.4204
+        },
+        {
+          "book_id": "SIM-B003",
+          "title": "Database System Concepts",
+          "author": "H. Korth",
+          "category": "Databases",
+          "total_copies": 2,
+          "available_copies": 2,
+          "request_count": 0,
+          "demand_weight": 0.2533
+        },
+        {
+          "book_id": "SIM-B004",
+          "title": "Computer Networks",
+          "author": "A. Tanenbaum",
+          "category": "Networks",
+          "total_copies": 2,
+          "available_copies": 2,
+          "request_count": 0,
+          "demand_weight": 0.1768
+        },
+        {
+          "book_id": "SIM-B005",
+          "title": "Design Patterns",
+          "author": "E. Gamma",
+          "category": "AI/ML",
+          "total_copies": 2,
+          "available_copies": 2,
+          "request_count": 0,
+          "demand_weight": 0.1337
+        },
+        {
+          "book_id": "SIM-B006",
+          "title": "Artificial Intelligence",
+          "author": "S. Russell",
+          "category": "Software Eng",
+          "total_copies": 2,
+          "available_copies": 2,
+          "request_count": 0,
+          "demand_weight": 0.1065
+        }
+      ],
+      "students": [
+        {
+          "student_id": "SIM-S001",
+          "name": "Student 001",
+          "department": "CSE",
+          "borrowing_limit": 4,
+          "priority": 3
+        },
+        {
+          "student_id": "SIM-S002",
+          "name": "Student 002",
+          "department": "ECE",
+          "borrowing_limit": 4,
+          "priority": 1
+        },
+        {
+          "student_id": "SIM-S003",
+          "name": "Student 003",
+          "department": "ME",
+          "borrowing_limit": 4,
+          "priority": 2
+        },
+        {
+          "student_id": "SIM-S004",
+          "name": "Student 004",
+          "department": "CE",
+          "borrowing_limit": 4,
+          "priority": 2
+        },
+        {
+          "student_id": "SIM-S005",
+          "name": "Student 005",
+          "department": "IT",
+          "borrowing_limit": 4,
+          "priority": 3
+        },
+        {
+          "student_id": "SIM-S006",
+          "name": "Student 006",
+          "department": "AI&DS",
+          "borrowing_limit": 4,
+          "priority": 3
+        },
+        {
+          "student_id": "SIM-S007",
+          "name": "Student 007",
+          "department": "CSE",
+          "borrowing_limit": 4,
+          "priority": 3
+        },
+        {
+          "student_id": "SIM-S008",
+          "name": "Student 008",
+          "department": "ECE",
+          "borrowing_limit": 4,
+          "priority": 1
+        },
+        {
+          "student_id": "SIM-S009",
+          "name": "Student 009",
+          "department": "ME",
+          "borrowing_limit": 4,
+          "priority": 2
+        },
+        {
+          "student_id": "SIM-S010",
+          "name": "Student 010",
+          "department": "CE",
+          "borrowing_limit": 4,
+          "priority": 1
+        },
+        {
+          "student_id": "SIM-S011",
+          "name": "Student 011",
+          "department": "IT",
+          "borrowing_limit": 4,
+          "priority": 2
+        },
+        {
+          "student_id": "SIM-S012",
+          "name": "Student 012",
+          "department": "AI&DS",
+          "borrowing_limit": 4,
+          "priority": 2
+        },
+        {
+          "student_id": "SIM-S013",
+          "name": "Student 013",
+          "department": "CSE",
+          "borrowing_limit": 4,
+          "priority": 1
+        },
+        {
+          "student_id": "SIM-S014",
+          "name": "Student 014",
+          "department": "ECE",
+          "borrowing_limit": 4,
+          "priority": 1
+        },
+        {
+          "student_id": "SIM-S015",
+          "name": "Student 015",
+          "department": "ME",
+          "borrowing_limit": 4,
+          "priority": 3
+        }
+      ],
+      "requests": [
+        {
+          "req_seq": 1,
+          "arrival_tick": 1,
+          "student_id": "SIM-S014",
+          "book_id": "SIM-B001",
+          "borrow_duration": 6,
+          "priority": 1
+        },
+        {
+          "req_seq": 2,
+          "arrival_tick": 1,
+          "student_id": "SIM-S015",
+          "book_id": "SIM-B002",
+          "borrow_duration": 4,
+          "priority": 3
+        },
+        {
+          "req_seq": 3,
+          "arrival_tick": 1,
+          "student_id": "SIM-S008",
+          "book_id": "SIM-B004",
+          "borrow_duration": 8,
+          "priority": 1
+        },
+        {
+          "req_seq": 4,
+          "arrival_tick": 1,
+          "student_id": "SIM-S004",
+          "book_id": "SIM-B001",
+          "borrow_duration": 7,
+          "priority": 2
+        },
+        {
+          "req_seq": 5,
+          "arrival_tick": 2,
+          "student_id": "SIM-S006",
+          "book_id": "SIM-B001",
+          "borrow_duration": 6,
+          "priority": 3
+        },
+        {
+          "req_seq": 6,
+          "arrival_tick": 2,
+          "student_id": "SIM-S003",
+          "book_id": "SIM-B003",
+          "borrow_duration": 7,
+          "priority": 2
+        },
+        {
+          "req_seq": 7,
+          "arrival_tick": 2,
+          "student_id": "SIM-S009",
+          "book_id": "SIM-B004",
+          "borrow_duration": 7,
+          "priority": 2
+        },
+        {
+          "req_seq": 8,
+          "arrival_tick": 2,
+          "student_id": "SIM-S002",
+          "book_id": "SIM-B002",
+          "borrow_duration": 6,
+          "priority": 1
+        },
+        {
+          "req_seq": 9,
+          "arrival_tick": 3,
+          "student_id": "SIM-S006",
+          "book_id": "SIM-B004",
+          "borrow_duration": 4,
+          "priority": 3
+        },
+        {
+          "req_seq": 10,
+          "arrival_tick": 3,
+          "student_id": "SIM-S001",
+          "book_id": "SIM-B004",
+          "borrow_duration": 7,
+          "priority": 3
+        },
+        {
+          "req_seq": 11,
+          "arrival_tick": 3,
+          "student_id": "SIM-S006",
+          "book_id": "SIM-B001",
+          "borrow_duration": 8,
+          "priority": 3
+        },
+        {
+          "req_seq": 12,
+          "arrival_tick": 3,
+          "student_id": "SIM-S004",
+          "book_id": "SIM-B001",
+          "borrow_duration": 4,
+          "priority": 2
+        },
+        {
+          "req_seq": 13,
+          "arrival_tick": 3,
+          "student_id": "SIM-S015",
+          "book_id": "SIM-B001",
+          "borrow_duration": 6,
+          "priority": 3
+        },
+        {
+          "req_seq": 14,
+          "arrival_tick": 3,
+          "student_id": "SIM-S003",
+          "book_id": "SIM-B003",
+          "borrow_duration": 8,
+          "priority": 2
+        },
+        {
+          "req_seq": 15,
+          "arrival_tick": 4,
+          "student_id": "SIM-S004",
+          "book_id": "SIM-B005",
+          "borrow_duration": 8,
+          "priority": 2
+        },
+        {
+          "req_seq": 16,
+          "arrival_tick": 4,
+          "student_id": "SIM-S004",
+          "book_id": "SIM-B003",
+          "borrow_duration": 8,
+          "priority": 2
+        },
+        {
+          "req_seq": 17,
+          "arrival_tick": 4,
+          "student_id": "SIM-S010",
+          "book_id": "SIM-B001",
+          "borrow_duration": 8,
+          "priority": 1
+        },
+        {
+          "req_seq": 18,
+          "arrival_tick": 5,
+          "student_id": "SIM-S003",
+          "book_id": "SIM-B001",
+          "borrow_duration": 6,
+          "priority": 2
+        },
+        {
+          "req_seq": 19,
+          "arrival_tick": 7,
+          "student_id": "SIM-S008",
+          "book_id": "SIM-B002",
+          "borrow_duration": 6,
+          "priority": 1
+        },
+        {
+          "req_seq": 20,
+          "arrival_tick": 8,
+          "student_id": "SIM-S015",
+          "book_id": "SIM-B002",
+          "borrow_duration": 5,
+          "priority": 3
+        },
+        {
+          "req_seq": 21,
+          "arrival_tick": 8,
+          "student_id": "SIM-S004",
+          "book_id": "SIM-B006",
+          "borrow_duration": 5,
+          "priority": 2
+        },
+        {
+          "req_seq": 22,
+          "arrival_tick": 9,
+          "student_id": "SIM-S009",
+          "book_id": "SIM-B001",
+          "borrow_duration": 5,
+          "priority": 2
+        },
+        {
+          "req_seq": 23,
+          "arrival_tick": 9,
+          "student_id": "SIM-S008",
+          "book_id": "SIM-B004",
+          "borrow_duration": 4,
+          "priority": 1
+        },
+        {
+          "req_seq": 24,
+          "arrival_tick": 10,
+          "student_id": "SIM-S005",
+          "book_id": "SIM-B006",
+          "borrow_duration": 8,
+          "priority": 3
+        },
+        {
+          "req_seq": 25,
+          "arrival_tick": 12,
+          "student_id": "SIM-S002",
+          "book_id": "SIM-B003",
+          "borrow_duration": 4,
+          "priority": 1
+        },
+        {
+          "req_seq": 26,
+          "arrival_tick": 13,
+          "student_id": "SIM-S009",
+          "book_id": "SIM-B004",
+          "borrow_duration": 4,
+          "priority": 2
+        },
+        {
+          "req_seq": 27,
+          "arrival_tick": 13,
+          "student_id": "SIM-S013",
+          "book_id": "SIM-B005",
+          "borrow_duration": 4,
+          "priority": 1
+        },
+        {
+          "req_seq": 28,
+          "arrival_tick": 15,
+          "student_id": "SIM-S012",
+          "book_id": "SIM-B001",
+          "borrow_duration": 5,
+          "priority": 2
+        },
+        {
+          "req_seq": 29,
+          "arrival_tick": 15,
+          "student_id": "SIM-S004",
+          "book_id": "SIM-B003",
+          "borrow_duration": 7,
+          "priority": 2
+        },
+        {
+          "req_seq": 30,
+          "arrival_tick": 16,
+          "student_id": "SIM-S007",
+          "book_id": "SIM-B001",
+          "borrow_duration": 7,
+          "priority": 3
+        },
+        {
+          "req_seq": 31,
+          "arrival_tick": 16,
+          "student_id": "SIM-S003",
+          "book_id": "SIM-B001",
+          "borrow_duration": 5,
+          "priority": 2
+        },
+        {
+          "req_seq": 32,
+          "arrival_tick": 16,
+          "student_id": "SIM-S008",
+          "book_id": "SIM-B001",
+          "borrow_duration": 6,
+          "priority": 1
+        },
+        {
+          "req_seq": 33,
+          "arrival_tick": 18,
+          "student_id": "SIM-S009",
+          "book_id": "SIM-B003",
+          "borrow_duration": 5,
+          "priority": 2
+        },
+        {
+          "req_seq": 34,
+          "arrival_tick": 20,
+          "student_id": "SIM-S002",
+          "book_id": "SIM-B003",
+          "borrow_duration": 8,
+          "priority": 1
+        },
+        {
+          "req_seq": 35,
+          "arrival_tick": 20,
+          "student_id": "SIM-S011",
+          "book_id": "SIM-B001",
+          "borrow_duration": 7,
+          "priority": 2
+        },
+        {
+          "req_seq": 36,
+          "arrival_tick": 21,
+          "student_id": "SIM-S006",
+          "book_id": "SIM-B001",
+          "borrow_duration": 5,
+          "priority": 3
+        },
+        {
+          "req_seq": 37,
+          "arrival_tick": 21,
+          "student_id": "SIM-S011",
+          "book_id": "SIM-B002",
+          "borrow_duration": 8,
+          "priority": 2
+        },
+        {
+          "req_seq": 38,
+          "arrival_tick": 22,
+          "student_id": "SIM-S007",
+          "book_id": "SIM-B006",
+          "borrow_duration": 6,
+          "priority": 3
+        },
+        {
+          "req_seq": 39,
+          "arrival_tick": 24,
+          "student_id": "SIM-S013",
+          "book_id": "SIM-B002",
+          "borrow_duration": 4,
+          "priority": 1
+        },
+        {
+          "req_seq": 40,
+          "arrival_tick": 25,
+          "student_id": "SIM-S002",
+          "book_id": "SIM-B004",
+          "borrow_duration": 4,
+          "priority": 1
+        },
+        {
+          "req_seq": 41,
+          "arrival_tick": 25,
+          "student_id": "SIM-S003",
+          "book_id": "SIM-B002",
+          "borrow_duration": 8,
+          "priority": 2
+        },
+        {
+          "req_seq": 42,
+          "arrival_tick": 27,
+          "student_id": "SIM-S012",
+          "book_id": "SIM-B001",
+          "borrow_duration": 4,
+          "priority": 2
+        },
+        {
+          "req_seq": 43,
+          "arrival_tick": 28,
+          "student_id": "SIM-S010",
+          "book_id": "SIM-B005",
+          "borrow_duration": 6,
+          "priority": 1
+        },
+        {
+          "req_seq": 44,
+          "arrival_tick": 31,
+          "student_id": "SIM-S006",
+          "book_id": "SIM-B001",
+          "borrow_duration": 7,
+          "priority": 3
+        },
+        {
+          "req_seq": 45,
+          "arrival_tick": 31,
+          "student_id": "SIM-S005",
+          "book_id": "SIM-B004",
+          "borrow_duration": 8,
+          "priority": 3
+        },
+        {
+          "req_seq": 46,
+          "arrival_tick": 31,
+          "student_id": "SIM-S014",
+          "book_id": "SIM-B004",
+          "borrow_duration": 5,
+          "priority": 1
+        },
+        {
+          "req_seq": 47,
+          "arrival_tick": 37,
+          "student_id": "SIM-S006",
+          "book_id": "SIM-B001",
+          "borrow_duration": 7,
+          "priority": 3
+        },
+        {
+          "req_seq": 48,
+          "arrival_tick": 37,
+          "student_id": "SIM-S015",
+          "book_id": "SIM-B002",
+          "borrow_duration": 5,
+          "priority": 3
+        },
+        {
+          "req_seq": 49,
+          "arrival_tick": 38,
+          "student_id": "SIM-S007",
+          "book_id": "SIM-B001",
+          "borrow_duration": 6,
+          "priority": 3
+        },
+        {
+          "req_seq": 50,
+          "arrival_tick": 38,
+          "student_id": "SIM-S013",
+          "book_id": "SIM-B001",
+          "borrow_duration": 4,
+          "priority": 1
+        }
+      ]
+    }
+  ],
+  "simulation_records": [
+    {
+      "sim_id": "SIM-0001",
+      "created_at": "2026-12-01T12:22:55.735807+00:00",
+      "mode": "SINGLE",
+      "scenario_id": "SCN-0001",
+      "seed": 42,
+      "scenario_config": {
+        "num_students": 15,
+        "num_books": 6,
+        "copies_per_book": 2,
+        "num_requests": 45,
+        "duration": 40,
+        "arrival_pattern": "front_loaded",
+        "demand_distribution": "skewed",
+        "borrow_duration": [
+          4,
+          9
+        ],
+        "borrowing_limit": 4,
+        "seed": 42
+      },
+      "strategy": "FIFO",
+      "result": {
+        "strategy": "FIFO",
+        "duration": 40,
+        "metrics": {
+          "total_requests": 45,
+          "accepted_requests": 39,
+          "requests_rejected": 6,
+          "requests_served": 37,
+          "requests_waiting": 2,
+          "average_waiting_time": 2.4872,
+          "max_waiting_time": 14,
+          "average_allocation_delay": 2.4865,
+          "average_waitlisted_delay": 6.5714,
+          "book_utilization": 0.4833,
+          "book_utilization_pct": 48.33,
+          "allocation_count_by_book": {
+            "SIM-B001": 12,
+            "SIM-B002": 7,
+            "SIM-B004": 6,
+            "SIM-B003": 5,
+            "SIM-B005": 4,
+            "SIM-B006": 3
+          },
+          "fairness": {
+            "jain_fairness_index": 0.9909,
+            "wait_by_priority": {
+              "1": {
+                "priority": 1,
+                "requests": 12,
+                "served": 12,
+                "waiting": 0,
+                "avg_wait": 1.9167,
+                "max_wait": 7
+              },
+              "2": {
+                "priority": 2,
+                "requests": 17,
+                "served": 17,
+                "waiting": 0,
+                "avg_wait": 2.5882,
+                "max_wait": 14
+              },
+              "3": {
+                "priority": 3,
+                "requests": 10,
+                "served": 8,
+                "waiting": 2,
+                "avg_wait": 3.0,
+                "max_wait": 12
+              }
+            },
+            "priority_wait_gap": 1.0833,
+            "long_wait_count": 1
+          }
+        },
+        "book_breakdown": [
+          {
+            "book_id": "SIM-B001",
+            "title": "Introduction to Algorithms",
+            "total_copies": 2,
+            "request_count": 14,
+            "allocations": 12
+          },
+          {
+            "book_id": "SIM-B002",
+            "title": "Operating System Concepts",
+            "total_copies": 2,
+            "request_count": 7,
+            "allocations": 7
+          },
+          {
+            "book_id": "SIM-B004",
+            "title": "Computer Networks",
+            "total_copies": 2,
+            "request_count": 6,
+            "allocations": 6
+          },
+          {
+            "book_id": "SIM-B003",
+            "title": "Database System Concepts",
+            "total_copies": 2,
+            "request_count": 5,
+            "allocations": 5
+          },
+          {
+            "book_id": "SIM-B005",
+            "title": "Design Patterns",
+            "total_copies": 2,
+            "request_count": 4,
+            "allocations": 4
+          },
+          {
+            "book_id": "SIM-B006",
+            "title": "Artificial Intelligence",
+            "total_copies": 2,
+            "request_count": 3,
+            "allocations": 3
+          }
+        ],
+        "timeline": [
+          {
+            "tick": 1,
+            "event": "ISSUE",
+            "student_id": "SIM-S014",
+            "book_id": "SIM-B001",
+            "priority": 1
+          },
+          {
+            "tick": 1,
+            "event": "ISSUE",
+            "student_id": "SIM-S011",
+            "book_id": "SIM-B001",
+            "priority": 2
+          },
+          {
+            "tick": 1,
+            "event": "ISSUE",
+            "student_id": "SIM-S006",
+            "book_id": "SIM-B004",
+            "priority": 3
+          },
+          {
+            "tick": 1,
+            "event": "ISSUE",
+            "student_id": "SIM-S008",
+            "book_id": "SIM-B004",
+            "priority": 1
+          },
+          {
+            "tick": 1,
+            "event": "WAITLIST",
+            "student_id": "SIM-S004",
+            "book_id": "SIM-B001",
+            "priority": 2
+          },
+          {
+            "tick": 2,
+            "event": "ISSUE",
+            "student_id": "SIM-S003",
+            "book_id": "SIM-B003",
+            "priority": 2
+          },
+          {
+            "tick": 2,
+            "event": "WAITLIST",
+            "student_id": "SIM-S009",
+            "book_id": "SIM-B004",
+            "priority": 2
+          },
+          {
+            "tick": 3,
+            "event": "ISSUE",
+            "student_id": "SIM-S005",
+            "book_id": "SIM-B006",
+            "priority": 3
+          },
+          {
+            "tick": 3,
+            "event": "WAITLIST",
+            "student_id": "SIM-S001",
+            "book_id": "SIM-B004",
+            "priority": 3
+          },
+          {
+            "tick": 3,
+            "event": "WAITLIST",
+            "student_id": "SIM-S004",
+            "book_id": "SIM-B004",
+            "priority": 2
+          },
+          {
+            "tick": 4,
+            "event": "WAITLIST",
+            "student_id": "SIM-S008",
+            "book_id": "SIM-B001",
+            "priority": 1
+          },
+          {
+            "tick": 4,
+            "event": "ISSUE",
+            "student_id": "SIM-S004",
+            "book_id": "SIM-B005",
+            "priority": 2
+          },
+          {
+            "tick": 4,
+            "event": "ISSUE",
+            "student_id": "SIM-S004",
+            "book_id": "SIM-B003",
+            "priority": 2
+          },
+          {
+            "tick": 4,
+            "event": "WAITLIST",
+            "student_id": "SIM-S010",
+            "book_id": "SIM-B001",
+            "priority": 1
+          },
+          {
+            "tick": 5,
+            "event": "WAITLIST",
+            "student_id": "SIM-S003",
+            "book_id": "SIM-B001",
+            "priority": 2
+          },
+          {
+            "tick": 7,
+            "event": "RETURN",
+            "student_id": "SIM-S014",
+            "book_id": "SIM-B001",
+            "reallocated_to": "SIM-S004"
+          },
+          {
+            "tick": 7,
+            "event": "RETURN",
+            "student_id": "SIM-S006",
+            "book_id": "SIM-B004",
+            "reallocated_to": "SIM-S009"
+          },
+          {
+            "tick": 7,
+            "event": "ISSUE",
+            "student_id": "SIM-S003",
+            "book_id": "SIM-B002",
+            "priority": 2
+          },
+          {
+            "tick": 8,
+            "event": "RETURN",
+            "student_id": "SIM-S005",
+            "book_id": "SIM-B006",
+            "reallocated_to": null
+          },
+          {
+            "tick": 8,
+            "event": "ISSUE",
+            "student_id": "SIM-S015",
+            "book_id": "SIM-B002",
+            "priority": 3
+          },
+          {
+            "tick": 8,
+            "event": "ISSUE",
+            "student_id": "SIM-S004",
+            "book_id": "SIM-B006",
+            "priority": 2
+          },
+          {
+            "tick": 9,
+            "event": "RETURN",
+            "student_id": "SIM-S008",
+            "book_id": "SIM-B004",
+            "reallocated_to": "SIM-S001"
+          },
+          {
+            "tick": 9,
+            "event": "RETURN",
+            "student_id": "SIM-S003",
+            "book_id": "SIM-B003",
+            "reallocated_to": null
+          },
+          {
+            "tick": 10,
+            "event": "RETURN",
+            "student_id": "SIM-S011",
+            "book_id": "SIM-B001",
+            "reallocated_to": "SIM-S008"
+          },
+          {
+            "tick": 11,
+            "event": "RETURN",
+            "student_id": "SIM-S004",
+            "book_id": "SIM-B001",
+            "reallocated_to": "SIM-S010"
+          },
+          {
+            "tick": 12,
+            "event": "RETURN",
+            "student_id": "SIM-S004",
+            "book_id": "SIM-B005",
+            "reallocated_to": null
+          },
+          {
+            "tick": 12,
+            "event": "RETURN",
+            "student_id": "SIM-S004",
+            "book_id": "SIM-B003",
+            "reallocated_to": null
+          },
+          {
+            "tick": 12,
+            "event": "ISSUE",
+            "student_id": "SIM-S002",
+            "book_id": "SIM-B003",
+            "priority": 1
+          },
+          {
+            "tick": 12,
+            "event": "WAITLIST",
+            "student_id": "SIM-S002",
+            "book_id": "SIM-B004",
+            "priority": 1
+          },
+          {
+            "tick": 13,
+            "event": "RETURN",
+            "student_id": "SIM-S015",
+            "book_id": "SIM-B002",
+            "reallocated_to": null
+          },
+          {
+            "tick": 13,
+            "event": "RETURN",
+            "student_id": "SIM-S004",
+            "book_id": "SIM-B006",
+            "reallocated_to": null
+          },
+          {
+            "tick": 14,
+            "event": "RETURN",
+            "student_id": "SIM-S009",
+            "book_id": "SIM-B004",
+            "reallocated_to": "SIM-S004"
+          },
+          {
+            "tick": 15,
+            "event": "RETURN",
+            "student_id": "SIM-S003",
+            "book_id": "SIM-B002",
+            "reallocated_to": null
+          },
+          {
+            "tick": 15,
+            "event": "WAITLIST",
+            "student_id": "SIM-S012",
+            "book_id": "SIM-B001",
+            "priority": 2
+          },
+          {
+            "tick": 16,
+            "event": "RETURN",
+            "student_id": "SIM-S001",
+            "book_id": "SIM-B004",
+            "reallocated_to": "SIM-S002"
+          },
+          {
+            "tick": 16,
+            "event": "RETURN",
+            "student_id": "SIM-S002",
+            "book_id": "SIM-B003",
+            "reallocated_to": null
+          },
+          {
+            "tick": 16,
+            "event": "WAITLIST",
+            "student_id": "SIM-S007",
+            "book_id": "SIM-B001",
+            "priority": 3
+          },
+          {
+            "tick": 16,
+            "event": "ISSUE",
+            "student_id": "SIM-S004",
+            "book_id": "SIM-B002",
+            "priority": 2
+          },
+          {
+            "tick": 18,
+            "event": "RETURN",
+            "student_id": "SIM-S004",
+            "book_id": "SIM-B004",
+            "reallocated_to": null
+          },
+          {
+            "tick": 18,
+            "event": "ISSUE",
+            "student_id": "SIM-S008",
+            "book_id": "SIM-B005",
+            "priority": 1
+          },
+          {
+            "tick": 19,
+            "event": "RETURN",
+            "student_id": "SIM-S008",
+            "book_id": "SIM-B001",
+            "reallocated_to": "SIM-S003"
+          },
+          {
+            "tick": 19,
+            "event": "RETURN",
+            "student_id": "SIM-S010",
+            "book_id": "SIM-B001",
+            "reallocated_to": "SIM-S012"
+          },
+          {
+            "tick": 19,
+            "event": "ISSUE",
+            "student_id": "SIM-S012",
+            "book_id": "SIM-B005",
+            "priority": 2
+          },
+          {
+            "tick": 20,
+            "event": "RETURN",
+            "student_id": "SIM-S004",
+            "book_id": "SIM-B002",
+            "reallocated_to": null
+          },
+          {
+            "tick": 20,
+            "event": "ISSUE",
+            "student_id": "SIM-S004",
+            "book_id": "SIM-B003",
+            "priority": 2
+          },
+          {
+            "tick": 20,
+            "event": "ISSUE",
+            "student_id": "SIM-S002",
+            "book_id": "SIM-B003",
+            "priority": 1
+          },
+          {
+            "tick": 21,
+            "event": "WAITLIST",
+            "student_id": "SIM-S006",
+            "book_id": "SIM-B001",
+            "priority": 3
+          },
+          {
+            "tick": 22,
+            "event": "RETURN",
+            "student_id": "SIM-S002",
+            "book_id": "SIM-B004",
+            "reallocated_to": null
+          },
+          {
+            "tick": 24,
+            "event": "RETURN",
+            "student_id": "SIM-S004",
+            "book_id": "SIM-B003",
+            "reallocated_to": null
+          },
+          {
+            "tick": 24,
+            "event": "ISSUE",
+            "student_id": "SIM-S013",
+            "book_id": "SIM-B002",
+            "priority": 1
+          },
+          {
+            "tick": 25,
+            "event": "RETURN",
+            "student_id": "SIM-S008",
+            "book_id": "SIM-B005",
+            "reallocated_to": null
+          },
+          {
+            "tick": 25,
+            "event": "ISSUE",
+            "student_id": "SIM-S003",
+            "book_id": "SIM-B002",
+            "priority": 2
+          },
+          {
+            "tick": 28,
+            "event": "RETURN",
+            "student_id": "SIM-S003",
+            "book_id": "SIM-B001",
+            "reallocated_to": "SIM-S007"
+          },
+          {
+            "tick": 28,
+            "event": "RETURN",
+            "student_id": "SIM-S012",
+            "book_id": "SIM-B001",
+            "reallocated_to": "SIM-S006"
+          },
+          {
+            "tick": 28,
+            "event": "RETURN",
+            "student_id": "SIM-S012",
+            "book_id": "SIM-B005",
+            "reallocated_to": null
+          },
+          {
+            "tick": 28,
+            "event": "RETURN",
+            "student_id": "SIM-S002",
+            "book_id": "SIM-B003",
+            "reallocated_to": null
+          },
+          {
+            "tick": 28,
+            "event": "RETURN",
+            "student_id": "SIM-S013",
+            "book_id": "SIM-B002",
+            "reallocated_to": null
+          },
+          {
+            "tick": 28,
+            "event": "ISSUE",
+            "student_id": "SIM-S010",
+            "book_id": "SIM-B005",
+            "priority": 1
+          },
+          {
+            "tick": 29,
+            "event": "WAITLIST",
+            "student_id": "SIM-S003",
+            "book_id": "SIM-B001",
+            "priority": 2
+          },
+          {
+            "tick": 29,
+            "event": "ISSUE",
+            "student_id": "SIM-S009",
+            "book_id": "SIM-B002",
+            "priority": 2
+          },
+          {
+            "tick": 31,
+            "event": "ISSUE",
+            "student_id": "SIM-S005",
+            "book_id": "SIM-B006",
+            "priority": 3
+          },
+          {
+            "tick": 33,
+            "event": "RETURN",
+            "student_id": "SIM-S003",
+            "book_id": "SIM-B002",
+            "reallocated_to": null
+          },
+          {
+            "tick": 33,
+            "event": "RETURN",
+            "student_id": "SIM-S006",
+            "book_id": "SIM-B001",
+            "reallocated_to": "SIM-S003"
+          },
+          {
+            "tick": 33,
+            "event": "WAITLIST",
+            "student_id": "SIM-S014",
+            "book_id": "SIM-B001",
+            "priority": 1
+          },
+          {
+            "tick": 34,
+            "event": "RETURN",
+            "student_id": "SIM-S010",
+            "book_id": "SIM-B005",
+            "reallocated_to": null
+          },
+          {
+            "tick": 34,
+            "event": "RETURN",
+            "student_id": "SIM-S009",
+            "book_id": "SIM-B002",
+            "reallocated_to": null
+          },
+          {
+            "tick": 34,
+            "event": "WAITLIST",
+            "student_id": "SIM-S010",
+            "book_id": "SIM-B001",
+            "priority": 1
+          },
+          {
+            "tick": 35,
+            "event": "RETURN",
+            "student_id": "SIM-S007",
+            "book_id": "SIM-B001",
+            "reallocated_to": "SIM-S014"
+          },
+          {
+            "tick": 36,
+            "event": "RETURN",
+            "student_id": "SIM-S005",
+            "book_id": "SIM-B006",
+            "reallocated_to": null
+          },
+          {
+            "tick": 37,
+            "event": "WAITLIST",
+            "student_id": "SIM-S006",
+            "book_id": "SIM-B001",
+            "priority": 3
+          },
+          {
+            "tick": 37,
+            "event": "ISSUE",
+            "student_id": "SIM-S015",
+            "book_id": "SIM-B002",
+            "priority": 3
+          },
+          {
+            "tick": 38,
+            "event": "RETURN",
+            "student_id": "SIM-S003",
+            "book_id": "SIM-B001",
+            "reallocated_to": "SIM-S010"
+          },
+          {
+            "tick": 38,
+            "event": "WAITLIST",
+            "student_id": "SIM-S007",
+            "book_id": "SIM-B001",
+            "priority": 3
+          }
+        ],
+        "rejected_requests": [
+          {
+            "req_seq": 6,
+            "arrival_tick": 1,
+            "student_id": "SIM-S011",
+            "book_id": "SIM-B001",
+            "status": "REJECTED",
+            "reason": "duplicate_active_request"
+          },
+          {
+            "req_seq": 22,
+            "arrival_tick": 13,
+            "student_id": "SIM-S009",
+            "book_id": "SIM-B004",
+            "status": "REJECTED",
+            "reason": "duplicate_active_request"
+          },
+          {
+            "req_seq": 30,
+            "arrival_tick": 20,
+            "student_id": "SIM-S012",
+            "book_id": "SIM-B001",
+            "status": "REJECTED",
+            "reason": "duplicate_active_request"
+          },
+          {
+            "req_seq": 34,
+            "arrival_tick": 27,
+            "student_id": "SIM-S012",
+            "book_id": "SIM-B001",
+            "status": "REJECTED",
+            "reason": "duplicate_active_request"
+          },
+          {
+            "req_seq": 38,
+            "arrival_tick": 31,
+            "student_id": "SIM-S007",
+            "book_id": "SIM-B001",
+            "status": "REJECTED",
+            "reason": "duplicate_active_request"
+          },
+          {
+            "req_seq": 39,
+            "arrival_tick": 31,
+            "student_id": "SIM-S006",
+            "book_id": "SIM-B001",
+            "status": "REJECTED",
+            "reason": "duplicate_active_request"
+          }
+        ],
+        "transaction_count": 73
+      }
+    },
+    {
+      "sim_id": "SIM-0002",
+      "created_at": "2026-12-01T12:24:29.887445+00:00",
+      "mode": "COMPARISON",
+      "scenario_id": "SCN-0002",
+      "seed": 42,
+      "scenario_config": {
+        "num_students": 15,
+        "num_books": 6,
+        "copies_per_book": 2,
+        "num_requests": 50,
+        "duration": 40,
+        "arrival_pattern": "front_loaded",
+        "demand_distribution": "skewed",
+        "borrow_duration": [
+          4,
+          8
+        ],
+        "borrowing_limit": 4,
+        "seed": 42
+      },
+      "scenario_summary": {
+        "num_students": 15,
+        "num_books": 6,
+        "total_copies": 12,
+        "num_requests": 50,
+        "duration": 40
+      },
+      "strategies": {
+        "FIFO": {
+          "strategy": "FIFO",
+          "duration": 40,
+          "metrics": {
+            "total_requests": 50,
+            "accepted_requests": 45,
+            "requests_rejected": 5,
+            "requests_served": 43,
+            "requests_waiting": 2,
+            "average_waiting_time": 2.8222,
+            "max_waiting_time": 12,
+            "average_allocation_delay": 2.8605,
+            "average_waitlisted_delay": 6.8333,
+            "book_utilization": 0.525,
+            "book_utilization_pct": 52.5,
+            "allocation_count_by_book": {
+              "SIM-B001": 14,
+              "SIM-B004": 9,
+              "SIM-B002": 8,
+              "SIM-B003": 6,
+              "SIM-B005": 3,
+              "SIM-B006": 3
+            },
+            "fairness": {
+              "jain_fairness_index": 0.9898,
+              "wait_by_priority": {
+                "1": {
+                  "priority": 1,
+                  "requests": 15,
+                  "served": 14,
+                  "waiting": 1,
+                  "avg_wait": 1.8,
+                  "max_wait": 10
+                },
+                "2": {
+                  "priority": 2,
+                  "requests": 16,
+                  "served": 16,
+                  "waiting": 0,
+                  "avg_wait": 3.375,
+                  "max_wait": 12
+                },
+                "3": {
+                  "priority": 3,
+                  "requests": 14,
+                  "served": 13,
+                  "waiting": 1,
+                  "avg_wait": 3.2857,
+                  "max_wait": 11
+                }
+              },
+              "priority_wait_gap": 1.575,
+              "long_wait_count": 0
+            }
+          },
+          "book_breakdown": [
+            {
+              "book_id": "SIM-B001",
+              "title": "Introduction to Algorithms",
+              "total_copies": 2,
+              "request_count": 16,
+              "allocations": 14
+            },
+            {
+              "book_id": "SIM-B004",
+              "title": "Computer Networks",
+              "total_copies": 2,
+              "request_count": 9,
+              "allocations": 9
+            },
+            {
+              "book_id": "SIM-B002",
+              "title": "Operating System Concepts",
+              "total_copies": 2,
+              "request_count": 8,
+              "allocations": 8
+            },
+            {
+              "book_id": "SIM-B003",
+              "title": "Database System Concepts",
+              "total_copies": 2,
+              "request_count": 6,
+              "allocations": 6
+            },
+            {
+              "book_id": "SIM-B005",
+              "title": "Design Patterns",
+              "total_copies": 2,
+              "request_count": 3,
+              "allocations": 3
+            },
+            {
+              "book_id": "SIM-B006",
+              "title": "Artificial Intelligence",
+              "total_copies": 2,
+              "request_count": 3,
+              "allocations": 3
+            }
+          ],
+          "timeline": [
+            {
+              "tick": 1,
+              "event": "ISSUE",
+              "student_id": "SIM-S014",
+              "book_id": "SIM-B001",
+              "priority": 1
+            },
+            {
+              "tick": 1,
+              "event": "ISSUE",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "priority": 3
+            },
+            {
+              "tick": 1,
+              "event": "ISSUE",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B004",
+              "priority": 1
+            },
+            {
+              "tick": 1,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 2,
+              "event": "WAITLIST",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 2,
+              "event": "ISSUE",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B003",
+              "priority": 2
+            },
+            {
+              "tick": 2,
+              "event": "ISSUE",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B004",
+              "priority": 2
+            },
+            {
+              "tick": 2,
+              "event": "ISSUE",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B002",
+              "priority": 1
+            },
+            {
+              "tick": 3,
+              "event": "WAITLIST",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B004",
+              "priority": 3
+            },
+            {
+              "tick": 3,
+              "event": "WAITLIST",
+              "student_id": "SIM-S001",
+              "book_id": "SIM-B004",
+              "priority": 3
+            },
+            {
+              "tick": 3,
+              "event": "WAITLIST",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 4,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B005",
+              "priority": 2
+            },
+            {
+              "tick": 4,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B003",
+              "priority": 2
+            },
+            {
+              "tick": 4,
+              "event": "WAITLIST",
+              "student_id": "SIM-S010",
+              "book_id": "SIM-B001",
+              "priority": 1
+            },
+            {
+              "tick": 5,
+              "event": "RETURN",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 5,
+              "event": "WAITLIST",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 7,
+              "event": "RETURN",
+              "student_id": "SIM-S014",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S006"
+            },
+            {
+              "tick": 7,
+              "event": "ISSUE",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B002",
+              "priority": 1
+            },
+            {
+              "tick": 8,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S015"
+            },
+            {
+              "tick": 8,
+              "event": "RETURN",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 8,
+              "event": "ISSUE",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "priority": 3
+            },
+            {
+              "tick": 8,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B006",
+              "priority": 2
+            },
+            {
+              "tick": 9,
+              "event": "RETURN",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B004",
+              "reallocated_to": "SIM-S006"
+            },
+            {
+              "tick": 9,
+              "event": "RETURN",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 9,
+              "event": "RETURN",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B004",
+              "reallocated_to": "SIM-S001"
+            },
+            {
+              "tick": 9,
+              "event": "WAITLIST",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 9,
+              "event": "WAITLIST",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B004",
+              "priority": 1
+            },
+            {
+              "tick": 10,
+              "event": "ISSUE",
+              "student_id": "SIM-S005",
+              "book_id": "SIM-B006",
+              "priority": 3
+            },
+            {
+              "tick": 12,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B005",
+              "reallocated_to": null
+            },
+            {
+              "tick": 12,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 12,
+              "event": "ISSUE",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B003",
+              "priority": 1
+            },
+            {
+              "tick": 13,
+              "event": "RETURN",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S010"
+            },
+            {
+              "tick": 13,
+              "event": "RETURN",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 13,
+              "event": "RETURN",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 13,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B006",
+              "reallocated_to": null
+            },
+            {
+              "tick": 13,
+              "event": "RETURN",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B004",
+              "reallocated_to": "SIM-S008"
+            },
+            {
+              "tick": 13,
+              "event": "WAITLIST",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B004",
+              "priority": 2
+            },
+            {
+              "tick": 13,
+              "event": "ISSUE",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B005",
+              "priority": 1
+            },
+            {
+              "tick": 14,
+              "event": "RETURN",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S003"
+            },
+            {
+              "tick": 15,
+              "event": "WAITLIST",
+              "student_id": "SIM-S012",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 15,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B003",
+              "priority": 2
+            },
+            {
+              "tick": 16,
+              "event": "RETURN",
+              "student_id": "SIM-S001",
+              "book_id": "SIM-B004",
+              "reallocated_to": "SIM-S009"
+            },
+            {
+              "tick": 16,
+              "event": "RETURN",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 16,
+              "event": "WAITLIST",
+              "student_id": "SIM-S007",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 16,
+              "event": "WAITLIST",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B001",
+              "priority": 1
+            },
+            {
+              "tick": 17,
+              "event": "RETURN",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 17,
+              "event": "RETURN",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B005",
+              "reallocated_to": null
+            },
+            {
+              "tick": 18,
+              "event": "RETURN",
+              "student_id": "SIM-S005",
+              "book_id": "SIM-B006",
+              "reallocated_to": null
+            },
+            {
+              "tick": 18,
+              "event": "ISSUE",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B003",
+              "priority": 2
+            },
+            {
+              "tick": 20,
+              "event": "RETURN",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S009"
+            },
+            {
+              "tick": 20,
+              "event": "RETURN",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 20,
+              "event": "WAITLIST",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B003",
+              "priority": 1
+            },
+            {
+              "tick": 20,
+              "event": "WAITLIST",
+              "student_id": "SIM-S011",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 21,
+              "event": "RETURN",
+              "student_id": "SIM-S010",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S012"
+            },
+            {
+              "tick": 21,
+              "event": "WAITLIST",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 21,
+              "event": "ISSUE",
+              "student_id": "SIM-S011",
+              "book_id": "SIM-B002",
+              "priority": 2
+            },
+            {
+              "tick": 22,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B003",
+              "reallocated_to": "SIM-S002"
+            },
+            {
+              "tick": 22,
+              "event": "ISSUE",
+              "student_id": "SIM-S007",
+              "book_id": "SIM-B006",
+              "priority": 3
+            },
+            {
+              "tick": 23,
+              "event": "RETURN",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 24,
+              "event": "ISSUE",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B002",
+              "priority": 1
+            },
+            {
+              "tick": 25,
+              "event": "RETURN",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S007"
+            },
+            {
+              "tick": 25,
+              "event": "ISSUE",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B004",
+              "priority": 1
+            },
+            {
+              "tick": 25,
+              "event": "WAITLIST",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B002",
+              "priority": 2
+            },
+            {
+              "tick": 26,
+              "event": "RETURN",
+              "student_id": "SIM-S012",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S008"
+            },
+            {
+              "tick": 27,
+              "event": "WAITLIST",
+              "student_id": "SIM-S012",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 28,
+              "event": "RETURN",
+              "student_id": "SIM-S007",
+              "book_id": "SIM-B006",
+              "reallocated_to": null
+            },
+            {
+              "tick": 28,
+              "event": "RETURN",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B002",
+              "reallocated_to": "SIM-S003"
+            },
+            {
+              "tick": 28,
+              "event": "ISSUE",
+              "student_id": "SIM-S010",
+              "book_id": "SIM-B005",
+              "priority": 1
+            },
+            {
+              "tick": 29,
+              "event": "RETURN",
+              "student_id": "SIM-S011",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 29,
+              "event": "RETURN",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 30,
+              "event": "RETURN",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 31,
+              "event": "ISSUE",
+              "student_id": "SIM-S005",
+              "book_id": "SIM-B004",
+              "priority": 3
+            },
+            {
+              "tick": 31,
+              "event": "ISSUE",
+              "student_id": "SIM-S014",
+              "book_id": "SIM-B004",
+              "priority": 1
+            },
+            {
+              "tick": 32,
+              "event": "RETURN",
+              "student_id": "SIM-S007",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S011"
+            },
+            {
+              "tick": 32,
+              "event": "RETURN",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S006"
+            },
+            {
+              "tick": 34,
+              "event": "RETURN",
+              "student_id": "SIM-S010",
+              "book_id": "SIM-B005",
+              "reallocated_to": null
+            },
+            {
+              "tick": 36,
+              "event": "RETURN",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 36,
+              "event": "RETURN",
+              "student_id": "SIM-S014",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 37,
+              "event": "RETURN",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S012"
+            },
+            {
+              "tick": 37,
+              "event": "WAITLIST",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 37,
+              "event": "ISSUE",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "priority": 3
+            },
+            {
+              "tick": 38,
+              "event": "WAITLIST",
+              "student_id": "SIM-S007",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 38,
+              "event": "WAITLIST",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B001",
+              "priority": 1
+            },
+            {
+              "tick": 39,
+              "event": "RETURN",
+              "student_id": "SIM-S005",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 39,
+              "event": "RETURN",
+              "student_id": "SIM-S011",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S006"
+            }
+          ],
+          "rejected_requests": [
+            {
+              "req_seq": 11,
+              "arrival_tick": 3,
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 12,
+              "arrival_tick": 3,
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 14,
+              "arrival_tick": 3,
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B003",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 31,
+              "arrival_tick": 16,
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 44,
+              "arrival_tick": 31,
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            }
+          ],
+          "transaction_count": 85
+        },
+        "PRIORITY": {
+          "strategy": "PRIORITY",
+          "duration": 40,
+          "metrics": {
+            "total_requests": 50,
+            "accepted_requests": 44,
+            "requests_rejected": 6,
+            "requests_served": 43,
+            "requests_waiting": 1,
+            "average_waiting_time": 3.25,
+            "max_waiting_time": 30,
+            "average_allocation_delay": 2.8837,
+            "average_waitlisted_delay": 6.8889,
+            "book_utilization": 0.525,
+            "book_utilization_pct": 52.5,
+            "allocation_count_by_book": {
+              "SIM-B001": 14,
+              "SIM-B004": 9,
+              "SIM-B002": 8,
+              "SIM-B003": 6,
+              "SIM-B005": 3,
+              "SIM-B006": 3
+            },
+            "fairness": {
+              "jain_fairness_index": 0.9749,
+              "wait_by_priority": {
+                "1": {
+                  "priority": 1,
+                  "requests": 15,
+                  "served": 15,
+                  "waiting": 0,
+                  "avg_wait": 0.8667,
+                  "max_wait": 4
+                },
+                "2": {
+                  "priority": 2,
+                  "requests": 17,
+                  "served": 17,
+                  "waiting": 0,
+                  "avg_wait": 2.2353,
+                  "max_wait": 9
+                },
+                "3": {
+                  "priority": 3,
+                  "requests": 12,
+                  "served": 11,
+                  "waiting": 1,
+                  "avg_wait": 7.6667,
+                  "max_wait": 30
+                }
+              },
+              "priority_wait_gap": 6.8,
+              "long_wait_count": 3
+            }
+          },
+          "book_breakdown": [
+            {
+              "book_id": "SIM-B001",
+              "title": "Introduction to Algorithms",
+              "total_copies": 2,
+              "request_count": 15,
+              "allocations": 14
+            },
+            {
+              "book_id": "SIM-B004",
+              "title": "Computer Networks",
+              "total_copies": 2,
+              "request_count": 9,
+              "allocations": 9
+            },
+            {
+              "book_id": "SIM-B002",
+              "title": "Operating System Concepts",
+              "total_copies": 2,
+              "request_count": 8,
+              "allocations": 8
+            },
+            {
+              "book_id": "SIM-B003",
+              "title": "Database System Concepts",
+              "total_copies": 2,
+              "request_count": 6,
+              "allocations": 6
+            },
+            {
+              "book_id": "SIM-B005",
+              "title": "Design Patterns",
+              "total_copies": 2,
+              "request_count": 3,
+              "allocations": 3
+            },
+            {
+              "book_id": "SIM-B006",
+              "title": "Artificial Intelligence",
+              "total_copies": 2,
+              "request_count": 3,
+              "allocations": 3
+            }
+          ],
+          "timeline": [
+            {
+              "tick": 1,
+              "event": "ISSUE",
+              "student_id": "SIM-S014",
+              "book_id": "SIM-B001",
+              "priority": 1
+            },
+            {
+              "tick": 1,
+              "event": "ISSUE",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "priority": 3
+            },
+            {
+              "tick": 1,
+              "event": "ISSUE",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B004",
+              "priority": 1
+            },
+            {
+              "tick": 1,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 2,
+              "event": "WAITLIST",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 2,
+              "event": "ISSUE",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B003",
+              "priority": 2
+            },
+            {
+              "tick": 2,
+              "event": "ISSUE",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B004",
+              "priority": 2
+            },
+            {
+              "tick": 2,
+              "event": "ISSUE",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B002",
+              "priority": 1
+            },
+            {
+              "tick": 3,
+              "event": "WAITLIST",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B004",
+              "priority": 3
+            },
+            {
+              "tick": 3,
+              "event": "WAITLIST",
+              "student_id": "SIM-S001",
+              "book_id": "SIM-B004",
+              "priority": 3
+            },
+            {
+              "tick": 3,
+              "event": "WAITLIST",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 4,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B005",
+              "priority": 2
+            },
+            {
+              "tick": 4,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B003",
+              "priority": 2
+            },
+            {
+              "tick": 4,
+              "event": "WAITLIST",
+              "student_id": "SIM-S010",
+              "book_id": "SIM-B001",
+              "priority": 1
+            },
+            {
+              "tick": 5,
+              "event": "RETURN",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 5,
+              "event": "WAITLIST",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 7,
+              "event": "RETURN",
+              "student_id": "SIM-S014",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S010"
+            },
+            {
+              "tick": 7,
+              "event": "ISSUE",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B002",
+              "priority": 1
+            },
+            {
+              "tick": 8,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S003"
+            },
+            {
+              "tick": 8,
+              "event": "RETURN",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 8,
+              "event": "ISSUE",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "priority": 3
+            },
+            {
+              "tick": 8,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B006",
+              "priority": 2
+            },
+            {
+              "tick": 9,
+              "event": "RETURN",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B004",
+              "reallocated_to": "SIM-S006"
+            },
+            {
+              "tick": 9,
+              "event": "RETURN",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 9,
+              "event": "RETURN",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B004",
+              "reallocated_to": "SIM-S001"
+            },
+            {
+              "tick": 9,
+              "event": "WAITLIST",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 9,
+              "event": "WAITLIST",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B004",
+              "priority": 1
+            },
+            {
+              "tick": 10,
+              "event": "ISSUE",
+              "student_id": "SIM-S005",
+              "book_id": "SIM-B006",
+              "priority": 3
+            },
+            {
+              "tick": 12,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B005",
+              "reallocated_to": null
+            },
+            {
+              "tick": 12,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 12,
+              "event": "ISSUE",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B003",
+              "priority": 1
+            },
+            {
+              "tick": 13,
+              "event": "RETURN",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 13,
+              "event": "RETURN",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 13,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B006",
+              "reallocated_to": null
+            },
+            {
+              "tick": 13,
+              "event": "RETURN",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B004",
+              "reallocated_to": "SIM-S008"
+            },
+            {
+              "tick": 13,
+              "event": "WAITLIST",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B004",
+              "priority": 2
+            },
+            {
+              "tick": 13,
+              "event": "ISSUE",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B005",
+              "priority": 1
+            },
+            {
+              "tick": 14,
+              "event": "RETURN",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S009"
+            },
+            {
+              "tick": 15,
+              "event": "RETURN",
+              "student_id": "SIM-S010",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S006"
+            },
+            {
+              "tick": 15,
+              "event": "WAITLIST",
+              "student_id": "SIM-S012",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 15,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B003",
+              "priority": 2
+            },
+            {
+              "tick": 16,
+              "event": "RETURN",
+              "student_id": "SIM-S001",
+              "book_id": "SIM-B004",
+              "reallocated_to": "SIM-S009"
+            },
+            {
+              "tick": 16,
+              "event": "RETURN",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 16,
+              "event": "WAITLIST",
+              "student_id": "SIM-S007",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 16,
+              "event": "WAITLIST",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 16,
+              "event": "WAITLIST",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B001",
+              "priority": 1
+            },
+            {
+              "tick": 17,
+              "event": "RETURN",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 17,
+              "event": "RETURN",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B005",
+              "reallocated_to": null
+            },
+            {
+              "tick": 18,
+              "event": "RETURN",
+              "student_id": "SIM-S005",
+              "book_id": "SIM-B006",
+              "reallocated_to": null
+            },
+            {
+              "tick": 18,
+              "event": "ISSUE",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B003",
+              "priority": 2
+            },
+            {
+              "tick": 19,
+              "event": "RETURN",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S008"
+            },
+            {
+              "tick": 20,
+              "event": "RETURN",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 20,
+              "event": "WAITLIST",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B003",
+              "priority": 1
+            },
+            {
+              "tick": 20,
+              "event": "WAITLIST",
+              "student_id": "SIM-S011",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 21,
+              "event": "RETURN",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S012"
+            },
+            {
+              "tick": 21,
+              "event": "WAITLIST",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 21,
+              "event": "ISSUE",
+              "student_id": "SIM-S011",
+              "book_id": "SIM-B002",
+              "priority": 2
+            },
+            {
+              "tick": 22,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B003",
+              "reallocated_to": "SIM-S002"
+            },
+            {
+              "tick": 22,
+              "event": "ISSUE",
+              "student_id": "SIM-S007",
+              "book_id": "SIM-B006",
+              "priority": 3
+            },
+            {
+              "tick": 23,
+              "event": "RETURN",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 24,
+              "event": "ISSUE",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B002",
+              "priority": 1
+            },
+            {
+              "tick": 25,
+              "event": "RETURN",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S003"
+            },
+            {
+              "tick": 25,
+              "event": "ISSUE",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B004",
+              "priority": 1
+            },
+            {
+              "tick": 25,
+              "event": "WAITLIST",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B002",
+              "priority": 2
+            },
+            {
+              "tick": 26,
+              "event": "RETURN",
+              "student_id": "SIM-S012",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S011"
+            },
+            {
+              "tick": 27,
+              "event": "WAITLIST",
+              "student_id": "SIM-S012",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 28,
+              "event": "RETURN",
+              "student_id": "SIM-S007",
+              "book_id": "SIM-B006",
+              "reallocated_to": null
+            },
+            {
+              "tick": 28,
+              "event": "RETURN",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B002",
+              "reallocated_to": "SIM-S003"
+            },
+            {
+              "tick": 28,
+              "event": "ISSUE",
+              "student_id": "SIM-S010",
+              "book_id": "SIM-B005",
+              "priority": 1
+            },
+            {
+              "tick": 29,
+              "event": "RETURN",
+              "student_id": "SIM-S011",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 29,
+              "event": "RETURN",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 30,
+              "event": "RETURN",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 30,
+              "event": "RETURN",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S012"
+            },
+            {
+              "tick": 31,
+              "event": "ISSUE",
+              "student_id": "SIM-S005",
+              "book_id": "SIM-B004",
+              "priority": 3
+            },
+            {
+              "tick": 31,
+              "event": "ISSUE",
+              "student_id": "SIM-S014",
+              "book_id": "SIM-B004",
+              "priority": 1
+            },
+            {
+              "tick": 33,
+              "event": "RETURN",
+              "student_id": "SIM-S011",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S015"
+            },
+            {
+              "tick": 34,
+              "event": "RETURN",
+              "student_id": "SIM-S010",
+              "book_id": "SIM-B005",
+              "reallocated_to": null
+            },
+            {
+              "tick": 34,
+              "event": "RETURN",
+              "student_id": "SIM-S012",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S007"
+            },
+            {
+              "tick": 36,
+              "event": "RETURN",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 36,
+              "event": "RETURN",
+              "student_id": "SIM-S014",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 37,
+              "event": "ISSUE",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "priority": 3
+            },
+            {
+              "tick": 38,
+              "event": "WAITLIST",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B001",
+              "priority": 1
+            },
+            {
+              "tick": 39,
+              "event": "RETURN",
+              "student_id": "SIM-S005",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 39,
+              "event": "RETURN",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S013"
+            }
+          ],
+          "rejected_requests": [
+            {
+              "req_seq": 11,
+              "arrival_tick": 3,
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 12,
+              "arrival_tick": 3,
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 14,
+              "arrival_tick": 3,
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B003",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 44,
+              "arrival_tick": 31,
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 47,
+              "arrival_tick": 37,
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 49,
+              "arrival_tick": 38,
+              "student_id": "SIM-S007",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            }
+          ],
+          "transaction_count": 84
+        },
+        "FAIRNESS": {
+          "strategy": "FAIRNESS",
+          "duration": 40,
+          "metrics": {
+            "total_requests": 50,
+            "accepted_requests": 43,
+            "requests_rejected": 7,
+            "requests_served": 43,
+            "requests_waiting": 0,
+            "average_waiting_time": 2.6744,
+            "max_waiting_time": 13,
+            "average_allocation_delay": 2.6744,
+            "average_waitlisted_delay": 6.7647,
+            "book_utilization": 0.5229,
+            "book_utilization_pct": 52.29,
+            "allocation_count_by_book": {
+              "SIM-B001": 14,
+              "SIM-B004": 9,
+              "SIM-B002": 8,
+              "SIM-B003": 6,
+              "SIM-B005": 3,
+              "SIM-B006": 3
+            },
+            "fairness": {
+              "jain_fairness_index": 0.989,
+              "wait_by_priority": {
+                "1": {
+                  "priority": 1,
+                  "requests": 15,
+                  "served": 15,
+                  "waiting": 0,
+                  "avg_wait": 1.0,
+                  "max_wait": 5
+                },
+                "2": {
+                  "priority": 2,
+                  "requests": 15,
+                  "served": 15,
+                  "waiting": 0,
+                  "avg_wait": 3.1333,
+                  "max_wait": 11
+                },
+                "3": {
+                  "priority": 3,
+                  "requests": 13,
+                  "served": 13,
+                  "waiting": 0,
+                  "avg_wait": 4.0769,
+                  "max_wait": 13
+                }
+              },
+              "priority_wait_gap": 3.0769,
+              "long_wait_count": 0
+            }
+          },
+          "book_breakdown": [
+            {
+              "book_id": "SIM-B001",
+              "title": "Introduction to Algorithms",
+              "total_copies": 2,
+              "request_count": 14,
+              "allocations": 14
+            },
+            {
+              "book_id": "SIM-B004",
+              "title": "Computer Networks",
+              "total_copies": 2,
+              "request_count": 9,
+              "allocations": 9
+            },
+            {
+              "book_id": "SIM-B002",
+              "title": "Operating System Concepts",
+              "total_copies": 2,
+              "request_count": 8,
+              "allocations": 8
+            },
+            {
+              "book_id": "SIM-B003",
+              "title": "Database System Concepts",
+              "total_copies": 2,
+              "request_count": 6,
+              "allocations": 6
+            },
+            {
+              "book_id": "SIM-B005",
+              "title": "Design Patterns",
+              "total_copies": 2,
+              "request_count": 3,
+              "allocations": 3
+            },
+            {
+              "book_id": "SIM-B006",
+              "title": "Artificial Intelligence",
+              "total_copies": 2,
+              "request_count": 3,
+              "allocations": 3
+            }
+          ],
+          "timeline": [
+            {
+              "tick": 1,
+              "event": "ISSUE",
+              "student_id": "SIM-S014",
+              "book_id": "SIM-B001",
+              "priority": 1
+            },
+            {
+              "tick": 1,
+              "event": "ISSUE",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "priority": 3
+            },
+            {
+              "tick": 1,
+              "event": "ISSUE",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B004",
+              "priority": 1
+            },
+            {
+              "tick": 1,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 2,
+              "event": "WAITLIST",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 2,
+              "event": "ISSUE",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B003",
+              "priority": 2
+            },
+            {
+              "tick": 2,
+              "event": "ISSUE",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B004",
+              "priority": 2
+            },
+            {
+              "tick": 2,
+              "event": "ISSUE",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B002",
+              "priority": 1
+            },
+            {
+              "tick": 3,
+              "event": "WAITLIST",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B004",
+              "priority": 3
+            },
+            {
+              "tick": 3,
+              "event": "WAITLIST",
+              "student_id": "SIM-S001",
+              "book_id": "SIM-B004",
+              "priority": 3
+            },
+            {
+              "tick": 3,
+              "event": "WAITLIST",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 4,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B005",
+              "priority": 2
+            },
+            {
+              "tick": 4,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B003",
+              "priority": 2
+            },
+            {
+              "tick": 4,
+              "event": "WAITLIST",
+              "student_id": "SIM-S010",
+              "book_id": "SIM-B001",
+              "priority": 1
+            },
+            {
+              "tick": 5,
+              "event": "RETURN",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 5,
+              "event": "WAITLIST",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 7,
+              "event": "RETURN",
+              "student_id": "SIM-S014",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S010"
+            },
+            {
+              "tick": 7,
+              "event": "ISSUE",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B002",
+              "priority": 1
+            },
+            {
+              "tick": 8,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S006"
+            },
+            {
+              "tick": 8,
+              "event": "RETURN",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 8,
+              "event": "ISSUE",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "priority": 3
+            },
+            {
+              "tick": 8,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B006",
+              "priority": 2
+            },
+            {
+              "tick": 9,
+              "event": "RETURN",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B004",
+              "reallocated_to": "SIM-S006"
+            },
+            {
+              "tick": 9,
+              "event": "RETURN",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 9,
+              "event": "RETURN",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B004",
+              "reallocated_to": "SIM-S001"
+            },
+            {
+              "tick": 9,
+              "event": "WAITLIST",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 9,
+              "event": "WAITLIST",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B004",
+              "priority": 1
+            },
+            {
+              "tick": 10,
+              "event": "ISSUE",
+              "student_id": "SIM-S005",
+              "book_id": "SIM-B006",
+              "priority": 3
+            },
+            {
+              "tick": 12,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B005",
+              "reallocated_to": null
+            },
+            {
+              "tick": 12,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 12,
+              "event": "ISSUE",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B003",
+              "priority": 1
+            },
+            {
+              "tick": 13,
+              "event": "RETURN",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 13,
+              "event": "RETURN",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 13,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B006",
+              "reallocated_to": null
+            },
+            {
+              "tick": 13,
+              "event": "RETURN",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B004",
+              "reallocated_to": "SIM-S008"
+            },
+            {
+              "tick": 13,
+              "event": "WAITLIST",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B004",
+              "priority": 2
+            },
+            {
+              "tick": 13,
+              "event": "ISSUE",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B005",
+              "priority": 1
+            },
+            {
+              "tick": 14,
+              "event": "RETURN",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S015"
+            },
+            {
+              "tick": 15,
+              "event": "RETURN",
+              "student_id": "SIM-S010",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S003"
+            },
+            {
+              "tick": 15,
+              "event": "WAITLIST",
+              "student_id": "SIM-S012",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 15,
+              "event": "ISSUE",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B003",
+              "priority": 2
+            },
+            {
+              "tick": 16,
+              "event": "RETURN",
+              "student_id": "SIM-S001",
+              "book_id": "SIM-B004",
+              "reallocated_to": "SIM-S009"
+            },
+            {
+              "tick": 16,
+              "event": "RETURN",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 16,
+              "event": "WAITLIST",
+              "student_id": "SIM-S007",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 16,
+              "event": "WAITLIST",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B001",
+              "priority": 1
+            },
+            {
+              "tick": 17,
+              "event": "RETURN",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 17,
+              "event": "RETURN",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B005",
+              "reallocated_to": null
+            },
+            {
+              "tick": 18,
+              "event": "RETURN",
+              "student_id": "SIM-S005",
+              "book_id": "SIM-B006",
+              "reallocated_to": null
+            },
+            {
+              "tick": 18,
+              "event": "ISSUE",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B003",
+              "priority": 2
+            },
+            {
+              "tick": 20,
+              "event": "RETURN",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S009"
+            },
+            {
+              "tick": 20,
+              "event": "RETURN",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 20,
+              "event": "WAITLIST",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B003",
+              "priority": 1
+            },
+            {
+              "tick": 20,
+              "event": "WAITLIST",
+              "student_id": "SIM-S011",
+              "book_id": "SIM-B001",
+              "priority": 2
+            },
+            {
+              "tick": 21,
+              "event": "RETURN",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S008"
+            },
+            {
+              "tick": 21,
+              "event": "WAITLIST",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 21,
+              "event": "ISSUE",
+              "student_id": "SIM-S011",
+              "book_id": "SIM-B002",
+              "priority": 2
+            },
+            {
+              "tick": 22,
+              "event": "RETURN",
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B003",
+              "reallocated_to": "SIM-S002"
+            },
+            {
+              "tick": 22,
+              "event": "ISSUE",
+              "student_id": "SIM-S007",
+              "book_id": "SIM-B006",
+              "priority": 3
+            },
+            {
+              "tick": 23,
+              "event": "RETURN",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 24,
+              "event": "ISSUE",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B002",
+              "priority": 1
+            },
+            {
+              "tick": 25,
+              "event": "RETURN",
+              "student_id": "SIM-S009",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S012"
+            },
+            {
+              "tick": 25,
+              "event": "ISSUE",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B004",
+              "priority": 1
+            },
+            {
+              "tick": 25,
+              "event": "WAITLIST",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B002",
+              "priority": 2
+            },
+            {
+              "tick": 27,
+              "event": "RETURN",
+              "student_id": "SIM-S008",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S007"
+            },
+            {
+              "tick": 28,
+              "event": "RETURN",
+              "student_id": "SIM-S007",
+              "book_id": "SIM-B006",
+              "reallocated_to": null
+            },
+            {
+              "tick": 28,
+              "event": "RETURN",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B002",
+              "reallocated_to": "SIM-S003"
+            },
+            {
+              "tick": 28,
+              "event": "ISSUE",
+              "student_id": "SIM-S010",
+              "book_id": "SIM-B005",
+              "priority": 1
+            },
+            {
+              "tick": 29,
+              "event": "RETURN",
+              "student_id": "SIM-S011",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 29,
+              "event": "RETURN",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 30,
+              "event": "RETURN",
+              "student_id": "SIM-S002",
+              "book_id": "SIM-B003",
+              "reallocated_to": null
+            },
+            {
+              "tick": 30,
+              "event": "RETURN",
+              "student_id": "SIM-S012",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S011"
+            },
+            {
+              "tick": 31,
+              "event": "ISSUE",
+              "student_id": "SIM-S005",
+              "book_id": "SIM-B004",
+              "priority": 3
+            },
+            {
+              "tick": 31,
+              "event": "ISSUE",
+              "student_id": "SIM-S014",
+              "book_id": "SIM-B004",
+              "priority": 1
+            },
+            {
+              "tick": 34,
+              "event": "RETURN",
+              "student_id": "SIM-S007",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S006"
+            },
+            {
+              "tick": 34,
+              "event": "RETURN",
+              "student_id": "SIM-S010",
+              "book_id": "SIM-B005",
+              "reallocated_to": null
+            },
+            {
+              "tick": 36,
+              "event": "RETURN",
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B002",
+              "reallocated_to": null
+            },
+            {
+              "tick": 36,
+              "event": "RETURN",
+              "student_id": "SIM-S014",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 37,
+              "event": "RETURN",
+              "student_id": "SIM-S011",
+              "book_id": "SIM-B001",
+              "reallocated_to": null
+            },
+            {
+              "tick": 37,
+              "event": "ISSUE",
+              "student_id": "SIM-S015",
+              "book_id": "SIM-B002",
+              "priority": 3
+            },
+            {
+              "tick": 38,
+              "event": "ISSUE",
+              "student_id": "SIM-S007",
+              "book_id": "SIM-B001",
+              "priority": 3
+            },
+            {
+              "tick": 38,
+              "event": "WAITLIST",
+              "student_id": "SIM-S013",
+              "book_id": "SIM-B001",
+              "priority": 1
+            },
+            {
+              "tick": 39,
+              "event": "RETURN",
+              "student_id": "SIM-S005",
+              "book_id": "SIM-B004",
+              "reallocated_to": null
+            },
+            {
+              "tick": 39,
+              "event": "RETURN",
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "reallocated_to": "SIM-S013"
+            }
+          ],
+          "rejected_requests": [
+            {
+              "req_seq": 11,
+              "arrival_tick": 3,
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 12,
+              "arrival_tick": 3,
+              "student_id": "SIM-S004",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 14,
+              "arrival_tick": 3,
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B003",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 31,
+              "arrival_tick": 16,
+              "student_id": "SIM-S003",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 42,
+              "arrival_tick": 27,
+              "student_id": "SIM-S012",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 44,
+              "arrival_tick": 31,
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            },
+            {
+              "req_seq": 47,
+              "arrival_tick": 37,
+              "student_id": "SIM-S006",
+              "book_id": "SIM-B001",
+              "status": "REJECTED",
+              "reason": "duplicate_active_request"
+            }
+          ],
+          "transaction_count": 83
+        }
+      },
+      "comparison_table": [
+        {
+          "strategy": "FIFO",
+          "total_requests": 50,
+          "accepted_requests": 45,
+          "requests_served": 43,
+          "requests_waiting": 2,
+          "requests_rejected": 5,
+          "average_waiting_time": 2.8222,
+          "max_waiting_time": 12,
+          "average_allocation_delay": 2.8605,
+          "book_utilization": 0.525,
+          "book_utilization_pct": 52.5,
+          "jain_fairness_index": 0.9898,
+          "priority_wait_gap": 1.575,
+          "long_wait_count": 0,
+          "allocation_count_by_book": {
+            "SIM-B001": 14,
+            "SIM-B004": 9,
+            "SIM-B002": 8,
+            "SIM-B003": 6,
+            "SIM-B005": 3,
+            "SIM-B006": 3
+          }
+        },
+        {
+          "strategy": "PRIORITY",
+          "total_requests": 50,
+          "accepted_requests": 44,
+          "requests_served": 43,
+          "requests_waiting": 1,
+          "requests_rejected": 6,
+          "average_waiting_time": 3.25,
+          "max_waiting_time": 30,
+          "average_allocation_delay": 2.8837,
+          "book_utilization": 0.525,
+          "book_utilization_pct": 52.5,
+          "jain_fairness_index": 0.9749,
+          "priority_wait_gap": 6.8,
+          "long_wait_count": 3,
+          "allocation_count_by_book": {
+            "SIM-B001": 14,
+            "SIM-B004": 9,
+            "SIM-B002": 8,
+            "SIM-B003": 6,
+            "SIM-B005": 3,
+            "SIM-B006": 3
+          }
+        },
+        {
+          "strategy": "FAIRNESS",
+          "total_requests": 50,
+          "accepted_requests": 43,
+          "requests_served": 43,
+          "requests_waiting": 0,
+          "requests_rejected": 7,
+          "average_waiting_time": 2.6744,
+          "max_waiting_time": 13,
+          "average_allocation_delay": 2.6744,
+          "book_utilization": 0.5229,
+          "book_utilization_pct": 52.29,
+          "jain_fairness_index": 0.989,
+          "priority_wait_gap": 3.0769,
+          "long_wait_count": 0,
+          "allocation_count_by_book": {
+            "SIM-B001": 14,
+            "SIM-B004": 9,
+            "SIM-B002": 8,
+            "SIM-B003": 6,
+            "SIM-B005": 3,
+            "SIM-B006": 3
+          }
+        }
+      ],
+      "summary": {
+        "best_avg_wait_strategy": "FAIRNESS",
+        "lowest_max_wait_strategy": "FIFO",
+        "most_served_strategy": "FIFO",
+        "highest_fairness_strategy": "FIFO"
+      }
+    }
+  ],
+  "meta": {
+    "active_policy": "FIFO",
+    "tick_counter": 9,
+    "request_seq": 9,
+    "allocation_seq": 6,
+    "tx_seq": 9,
+    "sim_seq": 2,
+    "scenario_seq": 2
+  }
+}

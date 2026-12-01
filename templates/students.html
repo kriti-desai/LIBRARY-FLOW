@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Student Management{% endblock %}
+{% block page_title %}Student Management{% endblock %}
+{% block page_subtitle %}Register students, track borrowing limits, and search records using Linear Search{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Register Student</h2>
+      <p class="card-subtitle">Set department, borrowing quota, and allocation priority tier</p>
+    </div>
+  </div>
+  <div class="card-body">
+    <form id="studentForm" class="form-grid">
+      <div class="form-group">
+        <label for="studentIdInput">Student ID *</label>
+        <input id="studentIdInput" class="form-control" type="text" placeholder="e.g. S201" required>
+      </div>
+      <div class="form-group">
+        <label for="studentNameInput">Full Name *</label>
+        <input id="studentNameInput" class="form-control" type="text" placeholder="e.g. Aarav Sharma" required>
+      </div>
+      <div class="form-group">
+        <label for="studentDeptInput">Department *</label>
+        <input id="studentDeptInput" class="form-control" type="text" placeholder="e.g. CSE" required>
+      </div>
+      <div class="form-group">
+        <label for="studentLimitInput">Borrowing Limit *</label>
+        <input id="studentLimitInput" class="form-control" type="number" min="1" max="20" value="3" required>
+      </div>
+      <div class="form-group">
+        <label for="studentPriorityInput">Priority Tier *</label>
+        <select id="studentPriorityInput" class="form-control">
+          <option value="1">1 · High (Research / Urgent)</option>
+          <option value="2">2 · Medium (Senior)</option>
+          <option value="3" selected>3 · Standard (General)</option>
+        </select>
+      </div>
+      <div class="form-group" style="justify-content:flex-end;">
+        <button id="studentSubmitBtn" class="btn btn-primary" type="submit">Register Student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Registered Students</h2>
+      <p class="card-subtitle" id="studentsCountLabel">0 students registered</p>
+    </div>
+    <span id="studentsLoading" class="loading-banner" style="display:none;"></span>
+  </div>
+  <div class="card-body">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <input id="studentSearchInput" class="form-control" style="width:240px;" type="search" placeholder="Search student ID, name, dept...">
+        <input id="studentDeptFilter" class="form-control" style="width:150px;" type="text" placeholder="Dept filter (e.g. CSE)">
+        <button id="studentSearchBtn" class="btn btn-secondary btn-sm" type="button">Linear Search</button>
+        <button id="studentClearSearchBtn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div id="studentsTableWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/students.js') }}"></script>
+{% endblock %}

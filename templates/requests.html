@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Book Requests{% endblock %}
+{% block page_title %}Book Requests &amp; Returns{% endblock %}
+{% block page_subtitle %}Submit student book requests (auto-allocate or waitlist) and process returns with policy-driven reallocation{% endblock %}
+
+{% block content %}
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Submit Book Request</h2>
+        <p class="card-subtitle">Allocates immediately if available, otherwise queues student</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <form id="requestForm" class="form-grid" style="grid-template-columns:1fr;">
+        <div class="form-group">
+          <label for="reqStudentSelect">Select Student *</label>
+          <select id="reqStudentSelect" class="form-control" required></select>
+        </div>
+        <div class="form-group">
+          <label for="reqBookSelect">Select Book *</label>
+          <select id="reqBookSelect" class="form-control" required></select>
+        </div>
+        <div>
+          <button id="reqSubmitBtn" class="btn btn-primary" type="submit">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Process Book Return</h2>
+        <p class="card-subtitle">Automatically reallocates returned copy to next eligible waiting student</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <form id="returnForm" class="form-grid" style="grid-template-columns:1fr;">
+        <div class="form-group">
+          <label for="returnPairSelect">Select Active Borrowed Copy *</label>
+          <select id="returnPairSelect" class="form-control" required></select>
+        </div>
+        <div>
+          <button id="returnSubmitBtn" class="btn btn-success" type="submit">Return Book &amp; Reallocate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Request Log &amp; Allocation Status</h2>
+      <p class="card-subtitle" id="requestsCountLabel">0 requests</p>
+    </div>
+    <div class="toolbar-group">
+      <span id="requestsLoading" class="loading-banner" style="display:none;"></span>
+      <select id="requestStatusFilter" class="form-control" style="width:165px;">
+        <option value="">All Statuses</option>
+        <option value="ALLOCATED">Allocated</option>
+        <option value="WAITING">Waiting</option>
+        <option value="RETURNED">Returned</option>
+        <option value="CANCELLED">Cancelled</option>
+      </select>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="requestsTableWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/requests.js') }}"></script>
+{% endblock %}
