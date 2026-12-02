@@ -7,6 +7,7 @@ for locating registered students by ID, name, or department.
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 from typing import Any, Optional
 
@@ -20,6 +21,26 @@ from services.constants import (
     NotFoundError,
     ValidationError,
 )
+
+
+_EMAIL_PATTERN = re.compile(r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$")
+MAX_EMAIL_LENGTH = 254
+
+
+def validate_optional_email(email: Any) -> Optional[str]:
+    """Validate and normalize an optional email address without fabricating defaults."""
+    if email is None:
+        return None
+    if not isinstance(email, str):
+        raise ValidationError("Email address must be a string.")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in email):
+        raise ValidationError("Email address contains invalid control characters.")
+    trimmed = email.strip()
+    if not trimmed:
+        return None
+    if len(trimmed) > MAX_EMAIL_LENGTH or not _EMAIL_PATTERN.match(trimmed):
+        raise ValidationError("Email address format is invalid.")
+    return trimmed.lower()
 
 
 def _utc_now() -> str:
@@ -37,7 +58,12 @@ class StudentService:
 
     def load_students(self, students: list[dict[str, Any]]) -> None:
         """Load persisted student records."""
-        self._students = [dict(s) for s in students]
+        self._students = []
+        for s in students:
+            rec = dict(s)
+            if "email" not in rec:
+                rec["email"] = None
+            self._students.append(rec)
 
     def export_students(self) -> list[dict[str, Any]]:
         """Export student records for JSON persistence."""
@@ -50,11 +76,13 @@ class StudentService:
         department: str,
         borrowing_limit: int = DEFAULT_BORROWING_LIMIT,
         priority: int = DEFAULT_STUDENT_PRIORITY,
+        email: Optional[str] = None,
     ) -> dict[str, Any]:
         """Register a new student after validating fields and uniqueness via Linear Search."""
         clean_id = str(student_id).strip()
         clean_name = str(name).strip()
         clean_dept = str(department).strip()
+        clean_email = validate_optional_email(email)
 
         if not clean_id:
             raise ValidationError("Student ID is required.")
@@ -84,10 +112,26 @@ class StudentService:
             "department": clean_dept,
             "borrowing_limit": borrowing_limit,
             "priority": priority,
+            "email": clean_email,
             "created_at": _utc_now(),
         }
         self._students.append(student_record)
         return dict(student_record)
+
+    def update_student_email(
+        self,
+        student_id: str,
+        email: Optional[str],
+    ) -> dict[str, Any]:
+        """Configure or clear a student's optional email address safely."""
+        clean_id = str(student_id).strip()
+        found = linear_search_item(
+            self._students, clean_id, key=lambda s: s["student_id"]
+        )
+        if found is None:
+            raise NotFoundError(f"Student '{clean_id}' not found.")
+        found["email"] = validate_optional_email(email)
+        return dict(found)
 
     def get_student(self, student_id: str) -> dict[str, Any]:
         """Locate a student by exact `student_id` using manual Linear Search."""
