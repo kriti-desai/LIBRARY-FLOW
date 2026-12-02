@@ -13,17 +13,23 @@ from __future__ import annotations
 
 import functools
 import threading
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Optional, TypeVar
 
-from dsa import Stack
+from dsa import Stack, merge_sort
 from dsa.searching import linear_search_all, linear_search_item
 from persistence import DEFAULT_DATA_FILE, JsonStore
-from services.book_service import BookService
+from services.book_service import _UNSET, BookService, parse_book_scan_payload
 from services.constants import (
+    DEFAULT_BORROW_DURATION_DAYS,
     DEFAULT_BORROWING_LIMIT,
     DEFAULT_STUDENT_PRIORITY,
+    DUE_SOON_THRESHOLD_DAYS,
+    DUE_STATUS_DUE_SOON,
+    DUE_STATUS_DUE_TODAY,
+    DUE_STATUS_ON_TIME,
+    DUE_STATUS_OVERDUE,
     POLICY_FIFO,
     STATUS_ALLOCATED,
     STATUS_CANCELLED,
@@ -52,6 +58,83 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def parse_iso_datetime(iso_value: str) -> datetime:
+    """Parse an ISO-8601 timestamp string and normalize it to UTC."""
+    dt = datetime.fromisoformat(str(iso_value).strip())
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def compute_due_date_iso(
+    issued_at_iso: str,
+    duration_days: int = DEFAULT_BORROW_DURATION_DAYS,
+) -> str:
+    """Calculate a UTC ISO-8601 due date timestamp from an issue timestamp."""
+    if isinstance(duration_days, bool) or not isinstance(duration_days, int) or duration_days < 1:
+        raise ValidationError("Borrowing duration must be a positive integer (>= 1 day).")
+    issued_dt = parse_iso_datetime(issued_at_iso)
+    return (issued_dt + timedelta(days=duration_days)).isoformat()
+
+
+def evaluate_due_status(
+    due_at_iso: Optional[str],
+    reference_time: Optional[datetime] = None,
+) -> dict[str, Any]:
+    """
+    Evaluate due date status against UTC calendar dates:
+    - ON_TIME: > 2 days remaining
+    - DUE_SOON: 1-2 days remaining
+    - DUE_TODAY: current UTC date matches due date
+    - OVERDUE: due date has passed
+    """
+    if not due_at_iso:
+        return {
+            "due_at": None,
+            "due_date": None,
+            "status": DUE_STATUS_ON_TIME,
+            "days_remaining": None,
+            "overdue_days": 0,
+            "days_delta": None,
+        }
+
+    ref_dt = (
+        reference_time.replace(tzinfo=timezone.utc)
+        if reference_time and reference_time.tzinfo is None
+        else reference_time.astimezone(timezone.utc)
+        if reference_time
+        else datetime.now(timezone.utc)
+    )
+    due_dt = parse_iso_datetime(due_at_iso)
+    days_delta = (due_dt.date() - ref_dt.date()).days
+
+    if days_delta > DUE_SOON_THRESHOLD_DAYS:
+        status = DUE_STATUS_ON_TIME
+        days_remaining = days_delta
+        overdue_days = 0
+    elif days_delta >= 1:
+        status = DUE_STATUS_DUE_SOON
+        days_remaining = days_delta
+        overdue_days = 0
+    elif days_delta == 0:
+        status = DUE_STATUS_DUE_TODAY
+        days_remaining = 0
+        overdue_days = 0
+    else:
+        status = DUE_STATUS_OVERDUE
+        days_remaining = 0
+        overdue_days = abs(days_delta)
+
+    return {
+        "due_at": due_dt.isoformat(),
+        "due_date": due_dt.date().isoformat(),
+        "status": status,
+        "days_remaining": days_remaining,
+        "overdue_days": overdue_days,
+        "days_delta": days_delta,
+    }
+
+
 def _synchronized(method: F) -> F:
     """Serialize access to shared LibraryService state using its reentrant lock."""
 
@@ -68,8 +151,19 @@ class LibraryService:
     Facade & orchestrator for LIBRARY FLOW operations with automatic JSON persistence.
     """
 
-    def __init__(self, store_path: str | Path = DEFAULT_DATA_FILE) -> None:
+    def __init__(
+        self,
+        store_path: str | Path = DEFAULT_DATA_FILE,
+        borrow_duration_days: int = DEFAULT_BORROW_DURATION_DAYS,
+    ) -> None:
+        if (
+            isinstance(borrow_duration_days, bool)
+            or not isinstance(borrow_duration_days, int)
+            or borrow_duration_days < 1
+        ):
+            raise ValidationError("Borrowing duration must be a positive integer (>= 1 day).")
         self._lock = threading.RLock()
+        self.borrow_duration_days = borrow_duration_days
         self.store = JsonStore(store_path)
         self.books = BookService()
         self.students = StudentService()
@@ -79,6 +173,11 @@ class LibraryService:
         self.requests: list[dict[str, Any]] = []
         self.active_allocations: list[dict[str, Any]] = []
         self.transactions: list[dict[str, Any]] = []
+        self.notifications: list[dict[str, Any]] = []
+        self.reminder_history: list[dict[str, Any]] = []
+        self.users: list[dict[str, Any]] = []
+        self.student_preferences: dict[str, dict[str, Any]] = {}
+        self.book_ratings: list[dict[str, Any]] = []
         self.scenarios: list[dict[str, Any]] = []
         self.simulation_records: list[dict[str, Any]] = []
 
@@ -88,6 +187,10 @@ class LibraryService:
             "request_seq": 0,
             "allocation_seq": 0,
             "tx_seq": 0,
+            "notification_seq": 0,
+            "reminder_seq": 0,
+            "user_seq": 0,
+            "last_reminder_run_at": None,
             "sim_seq": 0,
             "scenario_seq": 0,
         }
@@ -115,8 +218,25 @@ class LibraryService:
         self.books.load_books(state["books"])
         self.students.load_students(state["students"])
         self.requests = [dict(r) for r in state["requests"]]
-        self.active_allocations = [dict(a) for a in state["active_allocations"]]
+        self.active_allocations = [
+            self._normalize_allocation_due_date(dict(a)) for a in state["active_allocations"]
+        ]
         self.transactions = [dict(t) for t in state["transactions"]]
+        self.notifications = [dict(n) for n in state.get("notifications", [])]
+        self.reminder_history = [dict(r) for r in state.get("reminder_history", [])]
+        self.users = [dict(u) for u in state.get("users", [])]
+        self.student_preferences = {
+            sid: {
+                "preferred_categories": list(pref.get("preferred_categories") or []),
+                "interest_keywords": list(pref.get("interest_keywords") or []),
+                "preferred_difficulty": pref.get("preferred_difficulty"),
+                "favorite_book_ids": list(pref.get("favorite_book_ids") or []),
+                "recent_searches": list(pref.get("recent_searches") or []),
+                "updated_at": pref.get("updated_at"),
+            }
+            for sid, pref in (state.get("student_preferences") or {}).items()
+        }
+        self.book_ratings = [dict(r) for r in state.get("book_ratings", [])]
         self.scenarios = [dict(sc) for sc in state.get("scenarios", [])]
         self.simulation_records = [dict(s) for s in state["simulation_records"]]
 
@@ -140,6 +260,21 @@ class LibraryService:
             "waiting_lists": self.waiting_lists.export_all(current_tick=tick),
             "transactions": [dict(t) for t in self.transactions],
             "undo_stack": [dict(t) for t in undo_bottom_to_top],
+            "notifications": [dict(n) for n in self.notifications],
+            "reminder_history": [dict(r) for r in self.reminder_history],
+            "users": [dict(u) for u in self.users],
+            "student_preferences": {
+                sid: {
+                    "preferred_categories": list(pref.get("preferred_categories") or []),
+                    "interest_keywords": list(pref.get("interest_keywords") or []),
+                    "preferred_difficulty": pref.get("preferred_difficulty"),
+                    "favorite_book_ids": list(pref.get("favorite_book_ids") or []),
+                    "recent_searches": list(pref.get("recent_searches") or []),
+                    "updated_at": pref.get("updated_at"),
+                }
+                for sid, pref in self.student_preferences.items()
+            },
+            "book_ratings": [dict(r) for r in self.book_ratings],
             "scenarios": [dict(sc) for sc in self.scenarios],
             "simulation_records": [dict(s) for s in self.simulation_records],
             "meta": dict(self.meta),
@@ -148,9 +283,42 @@ class LibraryService:
 
     @_synchronized
     def reset_all(self) -> None:
-        """Reset all library state and persisted storage."""
+        """Reset library data and persisted storage while preserving ADMIN accounts."""
+        preserved_admins = [
+            dict(u) for u in self.users if u.get("role") == "ADMIN"
+        ]
+        preserved_user_seq = int(self.meta.get("user_seq", 0))
         self.store.reset()
         self.load()
+        if preserved_admins:
+            self.users = preserved_admins
+            self.meta["user_seq"] = preserved_user_seq
+            self.save()
+
+    def _normalize_allocation_due_date(self, alloc: dict[str, Any]) -> dict[str, Any]:
+        """Ensure legacy active allocation records without due_at remain trackable."""
+        if not alloc.get("due_at") and alloc.get("allocated_at"):
+            try:
+                alloc["due_at"] = compute_due_date_iso(
+                    alloc["allocated_at"], self.borrow_duration_days
+                )
+            except (ValueError, TypeError):
+                alloc["due_at"] = None
+        return alloc
+
+    def build_due_metadata(
+        self,
+        alloc: dict[str, Any],
+        reference_time: Optional[datetime] = None,
+    ) -> dict[str, Any]:
+        """Compute due date and status metadata for an allocation record."""
+        due_at = alloc.get("due_at")
+        if not due_at and alloc.get("allocated_at"):
+            try:
+                due_at = compute_due_date_iso(alloc["allocated_at"], self.borrow_duration_days)
+            except (ValueError, TypeError):
+                due_at = None
+        return evaluate_due_status(due_at, reference_time=reference_time)
 
     # ------------------------------------------------------------------
     # ID & Tick Helpers
@@ -174,6 +342,18 @@ class LibraryService:
     def _next_sim_id(self) -> str:
         self.meta["sim_seq"] = int(self.meta.get("sim_seq", 0)) + 1
         return f"SIM-{self.meta['sim_seq']:04d}"
+
+    def _next_notification_id(self) -> str:
+        self.meta["notification_seq"] = int(self.meta.get("notification_seq", 0)) + 1
+        return f"NOTIF-{self.meta['notification_seq']:04d}"
+
+    def _next_reminder_id(self) -> str:
+        self.meta["reminder_seq"] = int(self.meta.get("reminder_seq", 0)) + 1
+        return f"REM-{self.meta['reminder_seq']:04d}"
+
+    def _next_user_id(self) -> str:
+        self.meta["user_seq"] = int(self.meta.get("user_seq", 0)) + 1
+        return f"USR-{self.meta['user_seq']:04d}"
 
     # ------------------------------------------------------------------
     # Policy Management
@@ -202,8 +382,23 @@ class LibraryService:
         author: str,
         category: str,
         total_copies: int,
+        *,
+        description: Optional[str] = None,
+        tags: Optional[Any] = None,
+        difficulty: Optional[str] = None,
+        published_year: Optional[Any] = None,
     ) -> dict[str, Any]:
-        book = self.books.add_book(book_id, title, author, category, total_copies)
+        book = self.books.add_book(
+            book_id,
+            title,
+            author,
+            category,
+            total_copies,
+            description=description,
+            tags=tags,
+            difficulty=difficulty,
+            published_year=published_year,
+        )
         self.save()
         return book
 
@@ -215,8 +410,23 @@ class LibraryService:
         author: Optional[str] = None,
         category: Optional[str] = None,
         total_copies: Optional[int] = None,
+        *,
+        description: Any = _UNSET,
+        tags: Any = _UNSET,
+        difficulty: Any = _UNSET,
+        published_year: Any = _UNSET,
     ) -> dict[str, Any]:
-        book = self.books.update_book(book_id, title, author, category, total_copies)
+        book = self.books.update_book(
+            book_id,
+            title,
+            author,
+            category,
+            total_copies,
+            description=description,
+            tags=tags,
+            difficulty=difficulty,
+            published_year=published_year,
+        )
         self.save()
         return book
 
@@ -242,6 +452,15 @@ class LibraryService:
                 preserved_stack.push(tx)
         while not preserved_stack.is_empty():
             self.undo_stack.push(preserved_stack.pop())
+
+        # Clean up any favorites or ratings referencing the deleted book
+        for pref in self.student_preferences.values():
+            favs = pref.get("favorite_book_ids") or []
+            if clean_id in favs:
+                pref["favorite_book_ids"] = [bid for bid in favs if bid != clean_id]
+        self.book_ratings = [
+            r for r in self.book_ratings if r.get("book_id") != clean_id
+        ]
 
         self.save()
         return removed
@@ -271,6 +490,211 @@ class LibraryService:
     def get_books_by_demand(self) -> list[dict[str, Any]]:
         return self.books.get_books_by_demand()
 
+    @_synchronized
+    def lookup_book_by_scan(self, payload: Any, source: str = "qr") -> dict[str, Any]:
+        """
+        Parse and validate a scanned QR code (or manual book-ID fallback) and look up
+        the matching book in existing inventory without mutating any state.
+        """
+        parsed = parse_book_scan_payload(payload, source=source)
+        book_id = parsed["book_id"]
+
+        book = self.books.book_index.get(book_id)
+        if book is None:
+            raise NotFoundError(
+                f"Book '{book_id}' is not registered in the library inventory."
+            )
+
+        tick = int(self.meta.get("tick_counter", 0))
+        waiting_entries = self.waiting_lists.get_waiting_list(book_id, current_tick=tick)
+        total_copies = int(book["total_copies"])
+        available_copies = int(book["available_copies"])
+        issued_copies = max(0, total_copies - available_copies)
+
+        if available_copies == 0:
+            availability_status = "Exhausted"
+        elif available_copies == 1 and total_copies > 1:
+            availability_status = "Low Stock"
+        else:
+            availability_status = "Available"
+
+        return {
+            "registered": True,
+            "book_id": book["book_id"],
+            "format": parsed["format"],
+            "source": source,
+            "raw_payload": parsed["raw_payload"],
+            "book": {
+                **dict(book),
+                "issued_copies": issued_copies,
+                "waiting_count": len(waiting_entries),
+                "availability_status": availability_status,
+            },
+        }
+
+    @_synchronized
+    def issue_book_by_scan(
+        self,
+        payload: Any,
+        student_id: Any,
+        source: str = "qr",
+    ) -> dict[str, Any]:
+        """
+        Issue a registered available book to an existing student from a QR scan
+        (or manual fallback) using existing validation, allocation, transaction,
+        and Undo Stack mechanisms. Never waitlists unavailable books.
+        """
+        parsed = parse_book_scan_payload(payload, source=source)
+        book_id = parsed["book_id"]
+
+        if not isinstance(student_id, str):
+            raise ValidationError("Student ID must be a string.")
+        if any(ord(ch) < 32 or ord(ch) == 127 for ch in student_id):
+            raise ValidationError("Student ID contains invalid control characters.")
+        clean_student_id = student_id.strip()
+        if not clean_student_id:
+            raise ValidationError("Student ID is required in Issue mode.")
+
+        student = self.students.get_student(clean_student_id)
+        book = self.books.get_book_ref(book_id)
+
+        if self._has_active_allocation(clean_student_id, book_id):
+            raise DuplicateError(
+                f"Student '{clean_student_id}' already has an active allocation for '{book_id}'."
+            )
+
+        if int(book["available_copies"]) < 1:
+            raise ConflictError(
+                f"Book '{book_id}' is currently unavailable (0/{book['total_copies']} copies available) and cannot be issued."
+            )
+
+        issue_result = self.request_book(student_id=clean_student_id, book_id=book_id)
+        updated_book = self.books.get_book(book_id)
+        tick = int(self.meta.get("tick_counter", 0))
+        waiting_count = len(self.waiting_lists.get_waiting_list(book_id, current_tick=tick))
+        due_info = self.build_due_metadata(issue_result["allocation"])
+
+        return {
+            "action": "ISSUE",
+            "book_id": updated_book["book_id"],
+            "format": parsed["format"],
+            "source": source,
+            "raw_payload": parsed["raw_payload"],
+            "borrow_duration_days": self.borrow_duration_days,
+            "due_at": due_info["due_at"],
+            "due_date": due_info["due_date"],
+            "due_status": due_info["status"],
+            "student": {
+                "student_id": student["student_id"],
+                "name": student["name"],
+                "department": student["department"],
+                "borrowing_limit": student["borrowing_limit"],
+                "borrowed_count": self._active_borrow_count(clean_student_id),
+            },
+            "book": {
+                **updated_book,
+                "issued_copies": max(
+                    0, int(updated_book["total_copies"]) - int(updated_book["available_copies"])
+                ),
+                "waiting_count": waiting_count,
+            },
+            "request": issue_result["request"],
+            "allocation": issue_result["allocation"],
+            "transaction": issue_result["transaction"],
+        }
+
+    @_synchronized
+    def return_book_by_scan(
+        self,
+        payload: Any,
+        student_id: Any = None,
+        source: str = "qr",
+    ) -> dict[str, Any]:
+        """
+        Return an actively issued book from a QR scan (or manual fallback) using
+        existing return, reallocation, transaction, and Undo Stack mechanisms.
+        """
+        parsed = parse_book_scan_payload(payload, source=source)
+        book_id = parsed["book_id"]
+
+        self.books.get_book_ref(book_id)
+        active_allocs = self.get_active_allocations(book_id=book_id)
+        if not active_allocs:
+            raise ConflictError(
+                f"Book '{book_id}' is not currently issued."
+            )
+
+        clean_student_id: Optional[str] = None
+        if student_id is not None:
+            if not isinstance(student_id, str):
+                raise ValidationError("Student ID must be a string.")
+            if any(ord(ch) < 32 or ord(ch) == 127 for ch in student_id):
+                raise ValidationError("Student ID contains invalid control characters.")
+            stripped = student_id.strip()
+            if stripped:
+                clean_student_id = stripped
+
+        if clean_student_id is None:
+            if len(active_allocs) == 1:
+                clean_student_id = active_allocs[0]["student_id"]
+            else:
+                raise ConflictError(
+                    f"Multiple copies of book '{book_id}' are currently issued; specify the returning student ID.",
+                    details={
+                        "requires_student_selection": True,
+                        "active_borrowers": [
+                            {
+                                "student_id": alloc["student_id"],
+                                "allocation_id": alloc["allocation_id"],
+                                "allocated_at": alloc["allocated_at"],
+                            }
+                            for alloc in active_allocs
+                        ],
+                    },
+                )
+
+        return_result = self.return_book(student_id=clean_student_id, book_id=book_id)
+        returning_student = self.students.get_student(clean_student_id)
+        updated_book = self.books.get_book(book_id)
+        tick = int(self.meta.get("tick_counter", 0))
+        waiting_count = len(self.waiting_lists.get_waiting_list(book_id, current_tick=tick))
+        reallocated_to = return_result.get("reallocated_to")
+
+        return {
+            "action": "RETURN",
+            "book_id": updated_book["book_id"],
+            "format": parsed["format"],
+            "source": source,
+            "raw_payload": parsed["raw_payload"],
+            "due_at": return_result["transaction"].get("due_at"),
+            "returned_at": return_result["transaction"].get("returned_at"),
+            "return_status": return_result["transaction"].get("return_status"),
+            "overdue_days": return_result["transaction"].get("overdue_days", 0),
+            "student": {
+                "student_id": returning_student["student_id"],
+                "name": returning_student["name"],
+            },
+            "book": {
+                **updated_book,
+                "issued_copies": max(
+                    0, int(updated_book["total_copies"]) - int(updated_book["available_copies"])
+                ),
+                "waiting_count": waiting_count,
+            },
+            "returned_allocation": return_result["returned_allocation"],
+            "reallocated_to": (
+                {
+                    "allocation_id": reallocated_to["allocation_id"],
+                    "student_id": reallocated_to["student_id"],
+                    "policy_used": reallocated_to.get("policy_used"),
+                }
+                if reallocated_to
+                else None
+            ),
+            "available_copies": return_result["available_copies"],
+            "transaction": return_result["transaction"],
+        }
+
     # ------------------------------------------------------------------
     # Student Management (delegates to StudentService + persists)
     # ------------------------------------------------------------------
@@ -282,10 +706,21 @@ class LibraryService:
         department: str,
         borrowing_limit: int = DEFAULT_BORROWING_LIMIT,
         priority: int = DEFAULT_STUDENT_PRIORITY,
+        email: Optional[str] = None,
     ) -> dict[str, Any]:
         student = self.students.register_student(
-            student_id, name, department, borrowing_limit, priority
+            student_id, name, department, borrowing_limit, priority, email=email
         )
+        self.save()
+        return student
+
+    @_synchronized
+    def update_student_email(
+        self,
+        student_id: str,
+        email: Optional[str],
+    ) -> dict[str, Any]:
+        student = self.students.update_student_email(student_id, email)
         self.save()
         return student
 
@@ -395,6 +830,7 @@ class LibraryService:
         if book["available_copies"] > 0:
             book["available_copies"] -= 1
             allocation_id = self._next_allocation_id()
+            due_at = compute_due_date_iso(now, self.borrow_duration_days)
 
             request_record: dict[str, Any] = {
                 "request_id": request_id,
@@ -406,6 +842,7 @@ class LibraryService:
                 "allocated_tick": tick,
                 "returned_tick": None,
                 "wait_ticks": 0,
+                "due_at": due_at,
                 "created_at": now,
                 "updated_at": now,
             }
@@ -416,6 +853,7 @@ class LibraryService:
                 "book_id": clean_book_id,
                 "allocated_tick": tick,
                 "allocated_at": now,
+                "due_at": due_at,
                 "policy_used": self.get_policy(),
             }
             self.requests.append(request_record)
@@ -428,6 +866,7 @@ class LibraryService:
                 "book_id": clean_book_id,
                 "request_id": request_id,
                 "allocation_id": allocation_id,
+                "due_at": due_at,
                 "tick": tick,
                 "timestamp": now,
                 "policy": self.get_policy(),
@@ -456,6 +895,7 @@ class LibraryService:
             "allocated_tick": None,
             "returned_tick": None,
             "wait_ticks": None,
+            "due_at": None,
             "created_at": now,
             "updated_at": now,
         }
@@ -528,9 +968,16 @@ class LibraryService:
                 f"No active allocation found for student '{clean_student_id}' and book '{clean_book_id}'."
             )
 
-        returned_allocation = self.active_allocations.pop(alloc_idx)
+        returned_allocation = dict(self.active_allocations.pop(alloc_idx))
+        self._normalize_allocation_due_date(returned_allocation)
         tick = self._next_tick()
         now = _utc_now()
+        orig_due_at = returned_allocation.get("due_at")
+        return_eval = evaluate_due_status(orig_due_at, reference_time=parse_iso_datetime(now))
+        is_overdue_return = orig_due_at is not None and return_eval["status"] == DUE_STATUS_OVERDUE
+        return_status = DUE_STATUS_OVERDUE if is_overdue_return else DUE_STATUS_ON_TIME
+        returned_overdue_days = int(return_eval["overdue_days"]) if is_overdue_return else 0
+        returned_on_time = not is_overdue_return
 
         returned_req = self._find_request_ref(returned_allocation["request_id"])
         prev_returned_req_state: Optional[dict[str, Any]] = None
@@ -538,10 +985,19 @@ class LibraryService:
             prev_returned_req_state = {
                 "status": returned_req["status"],
                 "returned_tick": returned_req["returned_tick"],
+                "returned_at": returned_req.get("returned_at"),
+                "return_status": returned_req.get("return_status"),
+                "overdue_days": returned_req.get("overdue_days"),
+                "due_at": returned_req.get("due_at"),
                 "updated_at": returned_req["updated_at"],
             }
             returned_req["status"] = STATUS_RETURNED
             returned_req["returned_tick"] = tick
+            returned_req["returned_at"] = now
+            returned_req["return_status"] = return_status
+            returned_req["overdue_days"] = returned_overdue_days
+            if orig_due_at and not returned_req.get("due_at"):
+                returned_req["due_at"] = orig_due_at
             returned_req["updated_at"] = now
 
         book["available_copies"] += 1
@@ -558,6 +1014,7 @@ class LibraryService:
             book["available_copies"] -= 1
             new_alloc_id = self._next_allocation_id()
             wait_ticks = max(0, tick - next_waiting["enqueue_tick"])
+            realloc_due_at = compute_due_date_iso(now, self.borrow_duration_days)
 
             waiting_req = self._find_request_ref(next_waiting["request_id"])
             prev_waiting_req_state: Optional[dict[str, Any]] = None
@@ -566,11 +1023,13 @@ class LibraryService:
                     "status": waiting_req["status"],
                     "allocated_tick": waiting_req["allocated_tick"],
                     "wait_ticks": waiting_req["wait_ticks"],
+                    "due_at": waiting_req.get("due_at"),
                     "updated_at": waiting_req["updated_at"],
                 }
                 waiting_req["status"] = STATUS_ALLOCATED
                 waiting_req["allocated_tick"] = tick
                 waiting_req["wait_ticks"] = wait_ticks
+                waiting_req["due_at"] = realloc_due_at
                 waiting_req["updated_at"] = now
 
             new_allocation = {
@@ -580,6 +1039,7 @@ class LibraryService:
                 "book_id": clean_book_id,
                 "allocated_tick": tick,
                 "allocated_at": now,
+                "due_at": realloc_due_at,
                 "policy_used": self.get_policy(),
             }
             self.active_allocations.append(new_allocation)
@@ -591,6 +1051,8 @@ class LibraryService:
             }
 
         details = f"{student['name']} returned '{book['title']}'."
+        if is_overdue_return:
+            details += f" Returned overdue by {returned_overdue_days} day(s)."
         if reallocation_info is not None:
             reallocated_student_id = reallocation_info["allocation"]["student_id"]
             details += f" Automatically reallocated to '{reallocated_student_id}' ({self.get_policy()})."
@@ -603,6 +1065,11 @@ class LibraryService:
             "request_id": returned_allocation["request_id"],
             "returned_allocation": returned_allocation,
             "prev_returned_req_state": prev_returned_req_state,
+            "due_at": orig_due_at,
+            "returned_at": now,
+            "returned_on_time": returned_on_time,
+            "return_status": return_status,
+            "overdue_days": returned_overdue_days,
             "reallocated_to": reallocation_info,
             "tick": tick,
             "timestamp": now,
@@ -650,11 +1117,15 @@ class LibraryService:
 
             self.undo_stack.pop()
             self.active_allocations.pop(alloc_idx)
+            self.notifications = [
+                n for n in self.notifications if n.get("allocation_id") != alloc_id
+            ]
             book["available_copies"] += 1
             book["request_count"] = max(0, book["request_count"] - 1)
             req = self._find_request_ref(tx["request_id"])
             if req is not None:
                 req["status"] = STATUS_CANCELLED
+                req["due_at"] = None
                 req["updated_at"] = _utc_now()
 
         elif tx_type == TX_WAITLIST:
@@ -669,6 +1140,7 @@ class LibraryService:
             req = self._find_request_ref(tx["request_id"])
             if req is not None:
                 req["status"] = STATUS_CANCELLED
+                req["due_at"] = None
                 req["updated_at"] = _utc_now()
 
         elif tx_type == TX_RETURN:
@@ -727,15 +1199,25 @@ class LibraryService:
                     waiting_req["status"] = prev_wait_state["status"]
                     waiting_req["allocated_tick"] = prev_wait_state["allocated_tick"]
                     waiting_req["wait_ticks"] = prev_wait_state["wait_ticks"]
+                    waiting_req["due_at"] = prev_wait_state.get("due_at")
                     waiting_req["updated_at"] = _utc_now()
 
             # Restore original borrower's active allocation & request status
-            self.active_allocations.append(dict(returned_alloc))
+            restored_alloc = self._normalize_allocation_due_date(dict(returned_alloc))
+            self.active_allocations.append(restored_alloc)
             returned_req = self._find_request_ref(returned_alloc["request_id"])
             prev_ret_state = tx.get("prev_returned_req_state")
             if returned_req is not None and prev_ret_state is not None:
                 returned_req["status"] = prev_ret_state["status"]
                 returned_req["returned_tick"] = prev_ret_state["returned_tick"]
+                if "returned_at" in prev_ret_state:
+                    returned_req["returned_at"] = prev_ret_state["returned_at"]
+                if "return_status" in prev_ret_state:
+                    returned_req["return_status"] = prev_ret_state["return_status"]
+                if "overdue_days" in prev_ret_state:
+                    returned_req["overdue_days"] = prev_ret_state["overdue_days"]
+                if "due_at" in prev_ret_state:
+                    returned_req["due_at"] = prev_ret_state["due_at"]
                 returned_req["updated_at"] = _utc_now()
 
         else:
@@ -809,6 +1291,44 @@ class LibraryService:
         return list(reversed(items)) if newest_first else items
 
     @_synchronized
+    def collect_student_reading_tables(self, student_id: str) -> dict[str, Any]:
+        """
+        Build O(1) HashTable lookup sets of active, waitlisted, and returned book IDs
+        strictly for a single student.
+        """
+        from dsa import HashTable
+
+        active_ids = HashTable()
+        waitlisted_ids = HashTable()
+        returned_ids = HashTable()
+
+        for alloc in self.active_allocations:
+            if alloc.get("student_id") == student_id:
+                active_ids.put(alloc["book_id"], True)
+
+        for req in self.requests:
+            if req.get("student_id") != student_id:
+                continue
+            bid = req["book_id"]
+            st = req.get("status")
+            if st == STATUS_WAITING:
+                waitlisted_ids.put(bid, True)
+            elif st == STATUS_RETURNED:
+                returned_ids.put(bid, True)
+            elif st == STATUS_ALLOCATED and not active_ids.contains(bid):
+                active_ids.put(bid, True)
+
+        for tx in self.transactions:
+            if tx.get("student_id") == student_id and tx.get("type") == TX_RETURN:
+                returned_ids.put(tx["book_id"], True)
+
+        return {
+            "active_ids": active_ids,
+            "waitlisted_ids": waitlisted_ids,
+            "returned_ids": returned_ids,
+        }
+
+    @_synchronized
     def get_undo_stack_items(self) -> list[dict[str, Any]]:
         """Return reversible transactions ordered from top of stack to bottom."""
         return [dict(t) for t in self.undo_stack.to_list()]
@@ -827,3 +1347,172 @@ class LibraryService:
     @_synchronized
     def get_simulation_records(self) -> list[dict[str, Any]]:
         return [dict(s) for s in reversed(self.simulation_records)]
+
+    @_synchronized
+    def get_due_date_records(
+        self,
+        student_id: Optional[str] = None,
+        book_id: Optional[str] = None,
+        status: Optional[str] = None,
+        reference_time: Optional[datetime] = None,
+    ) -> dict[str, Any]:
+        """
+        Return enriched active borrowing records with due date statuses and
+        returned transaction history, supporting student/book/status filters.
+        """
+        q_student = str(student_id).strip().lower() if student_id else ""
+        q_book = str(book_id).strip().lower() if book_id else ""
+        q_status = str(status).strip().upper() if status else ""
+
+        status_rank = {
+            DUE_STATUS_OVERDUE: 0,
+            DUE_STATUS_DUE_TODAY: 1,
+            DUE_STATUS_DUE_SOON: 2,
+            DUE_STATUS_ON_TIME: 3,
+        }
+
+        summary = {
+            "total_active": 0,
+            "on_time_count": 0,
+            "due_soon_count": 0,
+            "due_today_count": 0,
+            "overdue_count": 0,
+            "borrow_duration_days": self.borrow_duration_days,
+        }
+
+        all_active_records: list[dict[str, Any]] = []
+        for alloc in self.active_allocations:
+            due_info = self.build_due_metadata(alloc, reference_time=reference_time)
+            due_status = due_info["status"]
+
+            summary["total_active"] += 1
+            if due_status == DUE_STATUS_OVERDUE:
+                summary["overdue_count"] += 1
+            elif due_status == DUE_STATUS_DUE_TODAY:
+                summary["due_today_count"] += 1
+            elif due_status == DUE_STATUS_DUE_SOON:
+                summary["due_soon_count"] += 1
+            else:
+                summary["on_time_count"] += 1
+
+            try:
+                student_name = self.students.get_student(alloc["student_id"])["name"]
+            except NotFoundError:
+                student_name = alloc["student_id"]
+
+            book_rec = self.books.book_index.get(alloc["book_id"])
+            book_title = book_rec["title"] if book_rec is not None else alloc["book_id"]
+            book_author = book_rec["author"] if book_rec is not None else ""
+
+            issue_at = alloc.get("allocated_at")
+            issue_date = (
+                parse_iso_datetime(issue_at).date().isoformat() if issue_at else None
+            )
+
+            all_active_records.append(
+                {
+                    "allocation_id": alloc["allocation_id"],
+                    "request_id": alloc["request_id"],
+                    "student_id": alloc["student_id"],
+                    "student_name": student_name,
+                    "book_id": alloc["book_id"],
+                    "book_title": book_title,
+                    "book_author": book_author,
+                    "issue_date": issue_date,
+                    "allocated_at": issue_at,
+                    "due_date": due_info["due_date"],
+                    "due_at": due_info["due_at"],
+                    "days_remaining": due_info["days_remaining"],
+                    "overdue_days": due_info["overdue_days"],
+                    "status": due_status,
+                    "policy_used": alloc.get("policy_used", self.get_policy()),
+                }
+            )
+
+        sorted_active = merge_sort(
+            all_active_records,
+            key=lambda r: (
+                status_rank.get(r["status"], 9),
+                r["due_date"] or "9999-12-31",
+                r["allocation_id"],
+            ),
+        )
+
+        filtered_active: list[dict[str, Any]] = []
+        for rec in sorted_active:
+            if q_student and q_student not in rec["student_id"].lower() and q_student not in rec["student_name"].lower():
+                continue
+            if q_book and q_book not in rec["book_id"].lower() and q_book not in rec["book_title"].lower():
+                continue
+            if q_status:
+                if q_status == "UPCOMING":
+                    if rec["status"] not in (DUE_STATUS_DUE_TODAY, DUE_STATUS_DUE_SOON):
+                        continue
+                elif rec["status"] != q_status:
+                    continue
+            filtered_active.append(rec)
+
+        returned_history: list[dict[str, Any]] = []
+        for tx in reversed(self.transactions):
+            if tx.get("type") != TX_RETURN:
+                continue
+            sid = tx.get("student_id", "")
+            bid = tx.get("book_id", "")
+            try:
+                student_name = self.students.get_student(sid)["name"]
+            except NotFoundError:
+                student_name = sid
+            book_rec = self.books.book_index.get(bid)
+            book_title = book_rec["title"] if book_rec is not None else bid
+
+            if q_student and q_student not in sid.lower() and q_student not in student_name.lower():
+                continue
+            if q_book and q_book not in bid.lower() and q_book not in book_title.lower():
+                continue
+
+            ret_alloc = tx.get("returned_allocation") or {}
+            issue_at = ret_alloc.get("allocated_at")
+            due_at = tx.get("due_at") or ret_alloc.get("due_at")
+            if not due_at and issue_at:
+                try:
+                    due_at = compute_due_date_iso(issue_at, self.borrow_duration_days)
+                except (ValueError, TypeError):
+                    due_at = None
+
+            returned_at = tx.get("returned_at") or tx.get("timestamp")
+            ret_status = tx.get("return_status")
+            overdue_days = int(tx.get("overdue_days", 0))
+            if ret_status is None and due_at and returned_at:
+                eval_ret = evaluate_due_status(due_at, reference_time=parse_iso_datetime(returned_at))
+                if eval_ret["status"] == DUE_STATUS_OVERDUE:
+                    ret_status = DUE_STATUS_OVERDUE
+                    overdue_days = int(eval_ret["overdue_days"])
+                else:
+                    ret_status = DUE_STATUS_ON_TIME
+                    overdue_days = 0
+            elif ret_status is None:
+                ret_status = DUE_STATUS_ON_TIME
+
+            returned_history.append(
+                {
+                    "tx_id": tx.get("tx_id"),
+                    "allocation_id": ret_alloc.get("allocation_id"),
+                    "student_id": sid,
+                    "student_name": student_name,
+                    "book_id": bid,
+                    "book_title": book_title,
+                    "issue_date": parse_iso_datetime(issue_at).date().isoformat() if issue_at else None,
+                    "due_date": parse_iso_datetime(due_at).date().isoformat() if due_at else None,
+                    "due_at": due_at,
+                    "returned_at": returned_at,
+                    "return_date": parse_iso_datetime(returned_at).date().isoformat() if returned_at else None,
+                    "return_status": ret_status,
+                    "overdue_days": overdue_days,
+                }
+            )
+
+        return {
+            "summary": summary,
+            "active_borrowings": filtered_active,
+            "returned_transactions": returned_history,
+        }
