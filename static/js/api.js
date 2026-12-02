@@ -1,9 +1,28 @@
-/* Shared API Client, UI Helpers, Modals & Global Policy Selector */
+/* Shared API Client, CSRF Helpers, UI Helpers, Modals & Global Policy Selector */
+
+function getCsrfToken() {
+  if (typeof document === "undefined" || typeof document.querySelector !== "function") {
+    return "";
+  }
+  const meta = document.querySelector('meta[name="csrf-token"]');
+  return meta ? meta.getAttribute("content") || "" : "";
+}
 
 async function apiFetch(url, options = {}) {
+  const method = (options.method || "GET").toUpperCase();
+  const headers = {
+    "Content-Type": "application/json",
+    ...(options.headers || {}),
+  };
+  if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+    const csrf = getCsrfToken();
+    if (csrf && !headers["X-CSRF-Token"]) {
+      headers["X-CSRF-Token"] = csrf;
+    }
+  }
   const config = {
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options,
+    headers,
   };
   const response = await fetch(url, config);
   let payload = null;
@@ -119,7 +138,33 @@ function statusBadge(status) {
   }
 }
 
-// Sidebar mobile toggle & global policy synchronization
+// Sidebar mobile toggle, unread notifications badge & global policy synchronization
+async function refreshNavUnreadBadge() {
+  const badge = document.getElementById("navUnreadBadge");
+  if (!badge || typeof document === "undefined" || !document.body) return;
+  const role = document.body.getAttribute("data-user-role") || "";
+  if (!role) return;
+
+  try {
+    let count = 0;
+    if (role === "ADMIN") {
+      const res = await apiFetch("/api/reminders/status");
+      count = Number(res.data?.summary?.unread_notifications || 0);
+    } else if (role === "STUDENT") {
+      const res = await apiFetch("/api/student/notifications");
+      count = Number(res.data?.unread_count || 0);
+    }
+    if (count > 0) {
+      badge.textContent = count > 99 ? "99+" : String(count);
+      badge.style.display = "inline-flex";
+    } else {
+      badge.style.display = "none";
+    }
+  } catch {
+    // Ignore if unavailable
+  }
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   const sidebar = document.getElementById("sidebar");
   const menuToggle = document.getElementById("menuToggle");
@@ -128,6 +173,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       sidebar.classList.toggle("open");
     });
   }
+
+  refreshNavUnreadBadge();
+  window.addEventListener("libraryDataUpdated", refreshNavUnreadBadge);
+  window.addEventListener("notificationsUpdated", refreshNavUnreadBadge);
 
   const policySelect = document.getElementById("globalPolicySelect");
   if (policySelect) {
