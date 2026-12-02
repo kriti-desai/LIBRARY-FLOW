@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% from "_illustrations.html" import icon_3d %}
+{% block title %}Due Dates{% endblock %}
+{% block page_title %}Due Date Tracking{% endblock %}
+{% block page_subtitle %}Monitor active borrowing due dates, upcoming deadlines, overdue loans, and return timeliness{% endblock %}
+
+{% block content %}
+<div class="kpi-grid">
+  <div class="kpi-card kpi-accent-teal">
+    <div class="kpi-head">
+      <div class="kpi-label">Active Borrowings</div>
+      {{ icon_3d('issued') }}
+    </div>
+    <div id="kpiDueActive" class="kpi-value">0</div>
+    <div class="kpi-meta" id="kpiDueDurationMeta">Default duration: 14 days</div>
+  </div>
+  <div class="kpi-card kpi-accent-red">
+    <div class="kpi-head">
+      <div class="kpi-label">Overdue</div>
+      {{ icon_3d('overdue') }}
+    </div>
+    <div id="kpiDueOverdue" class="kpi-value">0</div>
+    <div class="kpi-meta">Past due date &amp; unreturned</div>
+  </div>
+  <div class="kpi-card kpi-accent-amber">
+    <div class="kpi-head">
+      <div class="kpi-label">Due Today</div>
+      {{ icon_3d('clock') }}
+    </div>
+    <div id="kpiDueToday" class="kpi-value">0</div>
+    <div class="kpi-meta">Due on current UTC date</div>
+  </div>
+  <div class="kpi-card kpi-accent-amber">
+    <div class="kpi-head">
+      <div class="kpi-label">Due Soon</div>
+      {{ icon_3d('waiting') }}
+    </div>
+    <div id="kpiDueSoon" class="kpi-value">0</div>
+    <div class="kpi-meta">1–2 days remaining</div>
+  </div>
+  <div class="kpi-card kpi-accent-green">
+    <div class="kpi-head">
+      <div class="kpi-label">On Time</div>
+      {{ icon_3d('available') }}
+    </div>
+    <div id="kpiDueOnTime" class="kpi-value">0</div>
+    <div class="kpi-meta">More than 2 days remaining</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Active Borrowed Books &amp; Due Dates</h2>
+      <p class="card-subtitle" id="activeDueCountLabel">0 active borrowings</p>
+    </div>
+    <div class="toolbar-group">
+      <span id="dueLoading" class="loading-banner" style="display:none;"></span>
+      <button id="refreshDueBtn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <input id="dueStudentFilter" class="form-control" style="width:185px;" type="search" placeholder="Filter Student ID / Name...">
+        <input id="dueBookFilter" class="form-control" style="width:185px;" type="search" placeholder="Filter Book ID / Title...">
+        <select id="dueStatusFilter" class="form-control" style="width:185px;">
+          <option value="">All Active Statuses</option>
+          <option value="OVERDUE">Overdue Only</option>
+          <option value="UPCOMING">Upcoming (Today + Soon)</option>
+          <option value="DUE_TODAY">Due Today</option>
+          <option value="DUE_SOON">Due Soon (1–2 Days)</option>
+          <option value="ON_TIME">On Time (&gt;2 Days)</option>
+        </select>
+        <button id="dueApplyFilterBtn" class="btn btn-primary btn-sm" type="button">Apply Filter</button>
+        <button id="dueResetFilterBtn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div id="activeDueTableWrap"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Returned Transactions &amp; Return Timeliness</h2>
+      <p class="card-subtitle" id="returnedDueCountLabel">0 returned transactions</p>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="returnedDueTableWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/due_dates.js') }}"></script>
+{% endblock %}

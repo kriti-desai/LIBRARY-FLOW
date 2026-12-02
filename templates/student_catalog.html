@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Book Catalog{% endblock %}
+{% block page_title %}Book Catalog{% endblock %}
+{% block page_subtitle %}Browse available library books and check real-time copy availability{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Library Catalog (Read-Only)</h2>
+      <p class="card-subtitle" id="catCountLabel">0 books</p>
+    </div>
+    <span id="catLoading" class="loading-banner" style="display:none;"></span>
+  </div>
+  <div class="card-body">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <input id="catSearchInput" class="form-control" style="width:240px;" type="search" placeholder="Search title, author, ID...">
+        <select id="catSearchMode" class="form-control" style="width:175px;">
+          <option value="keyword">Keyword Filter</option>
+          <option value="binary">Binary Search (Exact ID)</option>
+        </select>
+        <button id="catSearchBtn" class="btn btn-primary btn-sm" type="button">Search</button>
+        <button id="catResetBtn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+      </div>
+    </div>
+    <div id="catTableWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/discovery_shared.js') }}"></script>
+<script src="{{ url_for('static', filename='js/student_catalog.js') }}"></script>
+{% endblock %}

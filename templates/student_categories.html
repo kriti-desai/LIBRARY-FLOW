@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_illustrations.html" import floating_books_3d %}
+{% block title %}Explore Categories{% endblock %}
+{% block page_title %}Explore Categories{% endblock %}
+{% block page_subtitle %}Browse every category in the library inventory with copy availability, difficulty levels, and ratings{% endblock %}
+
+{% block content %}
+<section class="hero-banner hero-banner-discovery hero-banner-compact" aria-label="Category exploration">
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span> Multi-Subject Shelf Explorer</div>
+    <h2 class="hero-title">Browse Across Every Library Discipline</h2>
+    <p class="hero-desc">From Computer Science and Economics to History and Literature, compare copy availability and reader ratings per category.</p>
+  </div>
+  <div class="hero-visual">{{ floating_books_3d() }}</div>
+</section>
+<div id="discoveryPageRoot" data-discovery-page="categories"></div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Available Categories</h2>
+      <p class="card-subtitle">Select any category to filter matching books</p>
+    </div>
+    <span id="catPageLoading" class="loading-banner" style="display:none;"></span>
+  </div>
+  <div class="card-body">
+    <div id="catCardsWrap" class="category-grid"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title" id="catBooksHeading">All Catalog Categories</h2>
+      <p class="card-subtitle">Click Details &amp; Similar to view ratings and related titles</p>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="catBooksWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/discovery_shared.js') }}"></script>
+<script src="{{ url_for('static', filename='js/student_discovery.js') }}"></script>
+{% endblock %}

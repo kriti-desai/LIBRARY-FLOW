@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Access Denied{% endblock %}
+{% block page_title %}Access Denied{% endblock %}
+{% block page_subtitle %}Authorization check failed{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <div class="scanner-alert scanner-alert-error" style="margin-bottom:14px;">
+      <strong>403 · Forbidden:</strong> {{ message or "You do not have permission to access this resource." }}
+    </div>
+    {% if current_user and current_user.role == 'STUDENT' %}
+      <a href="{{ url_for('auth.student_dashboard_page') }}" class="btn btn-primary btn-sm">Return to Student Dashboard</a>
+    {% elif current_user and current_user.role == 'ADMIN' %}
+      <a href="{{ url_for('pages.dashboard_page') }}" class="btn btn-primary btn-sm">Return to Admin Dashboard</a>
+    {% else %}
+      <a href="{{ url_for('auth.login_page') }}" class="btn btn-primary btn-sm">Sign In</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

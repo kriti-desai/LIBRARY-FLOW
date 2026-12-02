@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_illustrations.html" import floating_books_3d %}
+{% block title %}Learning Paths{% endblock %}
+{% block page_title %}Structured Learning Paths{% endblock %}
+{% block page_subtitle %}Search any subject or topic to organize library books from Beginner through Expert{% endblock %}
+
+{% block content %}
+<section class="hero-banner hero-banner-discovery hero-banner-compact" aria-label="Learning paths engine">
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span> Progressive Learning Engine</div>
+    <h2 class="hero-title">Beginner to Expert Subject Roadmaps</h2>
+    <p class="hero-desc">Enter any subject to build a sequenced reading ladder grouped cleanly across foundational, intermediate, and advanced books.</p>
+  </div>
+  <div class="hero-visual">{{ floating_books_3d() }}</div>
+</section>
+<div id="discoveryPageRoot" data-discovery-page="learning_paths"></div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Generate a Subject Learning Path</h2>
+      <p class="card-subtitle">Supports technical and non-technical subjects alike without fabricating difficulty metadata</p>
+    </div>
+    <span id="lpLoading" class="loading-banner" style="display:none;"></span>
+  </div>
+  <div class="card-body">
+    <div class="toolbar">
+      <div class="toolbar-group" style="flex:1;">
+        <input id="lpTopicInput" class="form-control" style="max-width:420px;" type="search" placeholder="Enter a topic (e.g. Operating Systems, Economics, History, Python)..." aria-label="Learning path topic">
+        <button id="lpSearchBtn" class="btn btn-primary btn-sm" type="button">Generate Path</button>
+        <button id="lpClearBtn" class="btn btn-secondary btn-sm" type="button">Clear</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span style="font-size:12px;font-weight:600;color:var(--text-secondary);">Example subjects:</span>
+      <div id="lpSuggestedTopics" class="chip-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="lpResultsWrap"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/discovery_shared.js') }}"></script>
+<script src="{{ url_for('static', filename='js/student_discovery.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% from "_illustrations.html" import floating_books_3d %}
+{% block title %}Recommended for You{% endblock %}
+{% block page_title %}Recommended for You{% endblock %}
+{% block page_subtitle %}Explainable recommendations personalized from your interests, favorites, borrowing history, and ratings{% endblock %}
+
+{% block content %}
+<section class="hero-banner hero-banner-discovery hero-banner-compact" aria-label="Personalized recommendations">
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span> Tailored Book Picks</div>
+    <h2 class="hero-title">Curated for Your Reading Profile</h2>
+    <p class="hero-desc">Adjust your preferred categories, keywords, and difficulty anytime to refine explainable recommendations.</p>
+  </div>
+  <div class="hero-visual">{{ floating_books_3d() }}</div>
+</section>
+<div id="discoveryPageRoot" data-discovery-page="recommended"></div>
+
+<!-- Preferences Customization Card -->
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Customize Your Interests</h2>
+      <p class="card-subtitle" id="prefUpdatedLabel">Fine-tune categories, keywords, and difficulty level</p>
+    </div>
+  </div>
+  <div class="card-body">
+    <form id="preferencesForm">
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>Preferred Categories</label>
+        <div id="prefCategoriesList" class="chip-list"></div>
+      </div>
+      <div class="form-grid" style="align-items:end;">
+        <div class="form-group">
+          <label for="prefKeywordsInput">Interest Keywords (comma-separated)</label>
+          <input id="prefKeywordsInput" class="form-control" type="text" placeholder="e.g. algorithms, macroeconomics, classic fiction">
+        </div>
+        <div class="form-group">
+          <label for="prefDifficultySelect">Preferred Difficulty</label>
+          <select id="prefDifficultySelect" class="form-control">
+            <option value="">Any Level</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Expert">Expert</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <button id="savePreferencesBtn" class="btn btn-primary" type="submit">Save &amp; Refresh</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Personalized Recommendation Feed -->
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Your Personalized Feed</h2>
+      <p class="card-subtitle" id="recStatusLabel">Loading recommendations...</p>
+    </div>
+    <div class="toolbar-group">
+      <span id="recLoading" class="loading-banner" style="display:none;"></span>
+      <button id="refreshRecBtn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <select id="recCategoryFilter" class="form-control" style="width:200px;" aria-label="Filter recommendations by category">
+          <option value="">All Categories</option>
+        </select>
+        <label class="checkbox-inline">
+          <input id="recIncludeUnavailable" type="checkbox"> Include unavailable copies
+        </label>
+        <label class="checkbox-inline">
+          <input id="recIncludeRead" type="checkbox"> Include already returned books
+        </label>
+      </div>
+    </div>
+    <div id="recListWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/discovery_shared.js') }}"></script>
+<script src="{{ url_for('static', filename='js/student_discovery.js') }}"></script>
+{% endblock %}

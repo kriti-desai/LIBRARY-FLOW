@@ -1,0 +1,68 @@
+{% from "_illustrations.html" import floating_books_3d %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>Activate Student Account · LIBRARY FLOW</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-decor-left" aria-hidden="true">{{ floating_books_3d() }}</div>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark">LF</div>
+        <div>
+          <div class="brand-title">LIBRARY FLOW</div>
+          <div class="brand-sub">Student Account Activation</div>
+        </div>
+      </div>
+
+      <h1 class="auth-heading">Activate Student Login</h1>
+      <p class="auth-subtitle">Verify your existing library student record to set a password for your Student ID.</p>
+
+      {% if error %}
+      <div class="scanner-alert scanner-alert-error" role="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('auth.activate_student_form_submit') }}" class="auth-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+          <label for="actStudentId">Student ID *</label>
+          <input id="actStudentId" name="student_id" class="form-control" type="text" value="{{ form_data.get('student_id', '') }}" placeholder="e.g. S201" required>
+        </div>
+
+        <div class="form-group">
+          <label for="actName">Full Name *</label>
+          <input id="actName" name="name" class="form-control" type="text" value="{{ form_data.get('name', '') }}" placeholder="Must match registered name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="actDept">Department *</label>
+          <input id="actDept" name="department" class="form-control" type="text" value="{{ form_data.get('department', '') }}" placeholder="e.g. CSE" required>
+        </div>
+
+        <div class="form-group">
+          <label for="actEmail">Registered Email (if set on your record)</label>
+          <input id="actEmail" name="email" class="form-control" type="email" value="{{ form_data.get('email', '') }}" placeholder="Optional unless already configured">
+        </div>
+
+        <div class="form-group">
+          <label for="actPassword">Choose Password (min 8 characters) *</label>
+          <input id="actPassword" name="password" class="form-control" type="password" minlength="8" autocomplete="new-password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Activate Account</button>
+      </form>
+
+      <div class="auth-footer">
+        <span>Already have a login?</span>
+        <a href="{{ url_for('auth.login_page') }}" class="auth-link">Back to Sign In</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{% from "_illustrations.html" import floating_books_3d, hero_library_3d %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>Sign In · LIBRARY FLOW</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-decor-left" aria-hidden="true">{{ floating_books_3d() }}</div>
+    <div class="auth-decor-right" aria-hidden="true">{{ hero_library_3d() }}</div>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark">LF</div>
+        <div>
+          <div class="brand-title">LIBRARY FLOW</div>
+          <div class="brand-sub">Smart Library Allocation &amp; Simulation</div>
+        </div>
+      </div>
+
+      <h1 class="auth-heading">Sign In</h1>
+      <p class="auth-subtitle">Sign in as an Administrator or Student to access LIBRARY FLOW.</p>
+
+      {% if error %}
+      <div class="scanner-alert scanner-alert-error" role="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('auth.login_form_submit') }}" class="auth-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="next" value="{{ next_url }}">
+
+        <div class="form-group">
+          <label for="usernameInput">Username, Student ID, or Email</label>
+          <input id="usernameInput" name="username" class="form-control" type="text" placeholder="e.g. admin or S201" autocomplete="username" required autofocus>
+        </div>
+
+        <div class="form-group">
+          <label for="passwordInput">Password</label>
+          <input id="passwordInput" name="password" class="form-control" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Sign In</button>
+      </form>
+
+      <div class="auth-footer">
+        <span>Registered student without a password yet?</span>
+        <a href="{{ url_for('auth.activate_student_page') }}" class="auth-link">Activate Student Account</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -37,6 +37,10 @@
           <option value="3" selected>3 · Standard (General)</option>
         </select>
       </div>
+      <div class="form-group">
+        <label for="studentEmailInput">Email (Optional)</label>
+        <input id="studentEmailInput" class="form-control" type="email" placeholder="e.g. aarav@university.edu">
+      </div>
       <div class="form-group" style="justify-content:flex-end;">
         <button id="studentSubmitBtn" class="btn btn-primary" type="submit">Register Student</button>
       </div>
@@ -63,6 +67,48 @@
     </div>
 
     <div id="studentsTableWrap"></div>
+  </div>
+</div>
+
+<!-- Student Email Edit Modal -->
+<div id="studentEmailModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="studentEmailModalTitle" class="card-title">Configure Student Email</h3>
+    </div>
+    <form id="studentEmailForm">
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="editStudentEmailInput">Contact Email (leave blank to clear)</label>
+          <input id="editStudentEmailInput" class="form-control" type="email" placeholder="student@university.edu">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="studentEmailCancelBtn" type="button" class="btn btn-secondary">Cancel</button>
+        <button id="studentEmailSaveBtn" type="submit" class="btn btn-primary">Save Email</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Student Login Credential Provisioning Modal -->
+<div id="studentAccountModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="studentAccountModalTitle" class="card-title">Set Student Login Password</h3>
+    </div>
+    <form id="studentAccountForm">
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="editStudentPasswordInput">New Password (min 8 characters) *</label>
+          <input id="editStudentPasswordInput" class="form-control" type="password" minlength="8" autocomplete="new-password" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="studentAccountCancelBtn" type="button" class="btn btn-secondary">Cancel</button>
+        <button id="studentAccountSaveBtn" type="submit" class="btn btn-primary">Save Login</button>
+      </div>
+    </form>
   </div>
 </div>
 {% endblock %}

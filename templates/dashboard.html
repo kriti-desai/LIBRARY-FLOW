@@ -1,47 +1,88 @@
 {% extends "base.html" %}
+{% from "_illustrations.html" import hero_library_3d, icon_3d %}
 {% block title %}Dashboard{% endblock %}
 {% block page_title %}Dashboard{% endblock %}
 {% block page_subtitle %}Live inventory metrics, demand analytics, and recent library activity{% endblock %}
 
 {% block content %}
+<section class="hero-banner">
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      Welcome back{{ ', ' ~ current_user.username if current_user else '' }} · Command Center
+    </div>
+    <h2 class="hero-title">Smart Library Allocation &amp; Analytics</h2>
+    <p class="hero-desc">
+      Orchestrate live book inventory, QR issue &amp; return workflows, waiting queue fairness policies, due-date reminders, and batch allocation simulations from one unified workspace.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('pages.scan_page') }}" class="btn hero-btn-primary">Scan Book QR</a>
+      <a href="{{ url_for('pages.books_page') }}" class="btn hero-btn-glass">Book Inventory</a>
+      <a href="{{ url_for('pages.requests_page') }}" class="btn hero-btn-glass">Requests &amp; Returns</a>
+      <a href="{{ url_for('pages.simulation_page') }}" class="btn hero-btn-glass">Run Simulation</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    {{ hero_library_3d() }}
+  </div>
+</section>
+
 <div class="toolbar">
   <div class="toolbar-group">
     <span id="dashboardStatusBadge" class="badge badge-teal">Live Analytics</span>
     <span id="dashboardLoading" class="loading-banner" style="display:none;"></span>
   </div>
   <div class="toolbar-group">
-    <button id="refreshDashboardBtn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+    <button id="refreshDashboardBtn" class="btn btn-secondary btn-sm" type="button">Refresh Analytics</button>
   </div>
 </div>
 
 <div class="kpi-grid">
   <div class="kpi-card kpi-accent-teal">
-    <div class="kpi-label">Total Books</div>
+    <div class="kpi-head">
+      <div class="kpi-label">Total Books</div>
+      {{ icon_3d('books') }}
+    </div>
     <div id="kpiTotalBooks" class="kpi-value">0</div>
     <div class="kpi-meta">Unique catalog titles</div>
   </div>
-  <div class="kpi-card kpi-accent-teal">
-    <div class="kpi-label">Total Copies</div>
+  <div class="kpi-card kpi-accent-green">
+    <div class="kpi-head">
+      <div class="kpi-label">Total Copies</div>
+      {{ icon_3d('copies') }}
+    </div>
     <div id="kpiTotalCopies" class="kpi-value">0</div>
     <div class="kpi-meta">Across all inventory</div>
   </div>
-  <div class="kpi-card kpi-accent-green">
-    <div class="kpi-label">Available Copies</div>
+  <div class="kpi-card kpi-accent-teal">
+    <div class="kpi-head">
+      <div class="kpi-label">Available Copies</div>
+      {{ icon_3d('available') }}
+    </div>
     <div id="kpiAvailableCopies" class="kpi-value">0</div>
     <div class="kpi-meta">Ready for immediate issue</div>
   </div>
-  <div class="kpi-card kpi-accent-teal">
-    <div class="kpi-label">Issued Copies</div>
+  <div class="kpi-card kpi-accent-green">
+    <div class="kpi-head">
+      <div class="kpi-label">Issued Copies</div>
+      {{ icon_3d('issued') }}
+    </div>
     <div id="kpiIssuedCopies" class="kpi-value">0</div>
     <div class="kpi-meta">Currently checked out</div>
   </div>
-  <div class="kpi-card kpi-accent-green">
-    <div class="kpi-label">Registered Students</div>
+  <div class="kpi-card kpi-accent-teal">
+    <div class="kpi-head">
+      <div class="kpi-label">Registered Students</div>
+      {{ icon_3d('students') }}
+    </div>
     <div id="kpiStudents" class="kpi-value">0</div>
     <div class="kpi-meta">Active library members</div>
   </div>
-  <div class="kpi-card kpi-accent-teal">
-    <div class="kpi-label">Students Waiting</div>
+  <div class="kpi-card kpi-accent-green">
+    <div class="kpi-head">
+      <div class="kpi-label">Students Waiting</div>
+      {{ icon_3d('waiting') }}
+    </div>
     <div id="kpiWaiting" class="kpi-value">0</div>
     <div class="kpi-meta" id="kpiAvgWaitMeta">Avg wait: 0 ticks</div>
   </div>

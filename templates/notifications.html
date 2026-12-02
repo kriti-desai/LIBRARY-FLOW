@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% from "_illustrations.html" import icon_3d %}
+{% block title %}Notifications{% endblock %}
+{% block page_title %}Due-Date Notifications &amp; Reminders{% endblock %}
+{% block page_subtitle %}View student due-date alerts and monitor automatic reminder scheduling{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Student Notifications</h2>
+      <p class="card-subtitle">Isolated per student — select or enter a Student ID to inspect their reminders</p>
+    </div>
+    <div class="toolbar-group">
+      <span id="studentUnreadBadge" class="badge badge-neutral">0 unread</span>
+      <button id="markAllReadBtn" class="btn btn-secondary btn-sm" type="button" disabled>Mark All Read</button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <select id="notifStudentSelect" class="form-control" style="width:230px;">
+          <option value="">-- Select student --</option>
+        </select>
+        <input id="notifStudentIdInput" class="form-control" style="width:160px;" type="text" placeholder="Or enter Student ID">
+        <select id="notifUnreadFilter" class="form-control" style="width:140px;">
+          <option value="false">All Alerts</option>
+          <option value="true">Unread Only</option>
+        </select>
+        <button id="loadStudentNotifsBtn" class="btn btn-primary btn-sm" type="button">View Notifications</button>
+      </div>
+      <span id="studentNotifsLoading" class="loading-banner" style="display:none;"></span>
+    </div>
+
+    <div id="studentNotifsMeta" style="margin-bottom:12px;font-size:12px;color:var(--text-secondary);display:none;"></div>
+    <div id="studentNotifsWrap">
+      <div class="empty-state">
+        <strong>Select a student to view notifications</strong>
+        Choose a registered student or enter a Student ID above to view only that student's due-date notifications.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Admin Reminder Monitoring</h2>
+      <p class="card-subtitle">Automatic reminder schedule (2 days before, 1 day before, due today, and overdue)</p>
+    </div>
+    <div class="toolbar-group">
+      <span id="adminMonitorLoading" class="loading-banner" style="display:none;"></span>
+      <button id="runRemindersBtn" class="btn btn-primary btn-sm" type="button">Run Reminder Check Now</button>
+      <button id="refreshMonitorBtn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="kpi-grid" style="margin-bottom:18px;">
+      <div class="kpi-card kpi-accent-teal">
+        <div class="kpi-head">
+          <div class="kpi-label">Total Notifications</div>
+          {{ icon_3d('requests') }}
+        </div>
+        <div id="monTotalNotifs" class="kpi-value">0</div>
+        <div class="kpi-meta" id="monUnreadMeta">0 unread</div>
+      </div>
+      <div class="kpi-card kpi-accent-amber">
+        <div class="kpi-head">
+          <div class="kpi-label">Upcoming Alerts</div>
+          {{ icon_3d('clock') }}
+        </div>
+        <div id="monUpcomingCount" class="kpi-value">0</div>
+        <div class="kpi-meta">2-day, 1-day &amp; due today</div>
+      </div>
+      <div class="kpi-card kpi-accent-red">
+        <div class="kpi-head">
+          <div class="kpi-label">Overdue Alerts</div>
+          {{ icon_3d('overdue') }}
+        </div>
+        <div id="monOverdueCount" class="kpi-value">0</div>
+        <div class="kpi-meta" id="monOverdueIntervalMeta">Every 3 day(s)</div>
+      </div>
+      <div class="kpi-card kpi-accent-green">
+        <div class="kpi-head">
+          <div class="kpi-label">Background Scheduler</div>
+          {{ icon_3d('analytics') }}
+        </div>
+        <div id="monSchedulerState" class="kpi-value" style="font-size:18px;">Idle</div>
+        <div class="kpi-meta" id="monEmailState">SMTP: Not Configured</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:12px;font-size:12px;color:var(--text-muted);" id="monLastRunLabel">
+      Last reminder run: Never
+    </div>
+
+    <div id="reminderHistoryWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/notifications.js') }}"></script>
+{% endblock %}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_illustrations.html" import icon_3d %}
 {% block title %}Simulation{% endblock %}
 {% block page_title %}Batch Allocation Simulation{% endblock %}
 {% block page_subtitle %}Generate reproducible request scenarios and simulate controlled clock arrivals &amp; returns{% endblock %}
@@ -91,32 +92,50 @@
 <div id="simResultsSection" style="display:none;">
   <div class="kpi-grid">
     <div class="kpi-card kpi-accent-green">
-      <div class="kpi-label">Requests Served</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Requests Served</div>
+        {{ icon_3d('available') }}
+      </div>
       <div id="simServed" class="kpi-value">0</div>
       <div class="kpi-meta" id="simTotalMeta">of 0 requests</div>
     </div>
     <div class="kpi-card kpi-accent-teal">
-      <div class="kpi-label">Still Waiting</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Still Waiting</div>
+        {{ icon_3d('waiting') }}
+      </div>
       <div id="simWaiting" class="kpi-value">0</div>
       <div class="kpi-meta" id="simRejectedMeta">0 rejected</div>
     </div>
     <div class="kpi-card kpi-accent-teal">
-      <div class="kpi-label">Avg Waiting Time</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Avg Waiting Time</div>
+        {{ icon_3d('clock') }}
+      </div>
       <div id="simAvgWait" class="kpi-value">0</div>
       <div class="kpi-meta">Simulated ticks</div>
     </div>
     <div class="kpi-card kpi-accent-teal">
-      <div class="kpi-label">Max Waiting Time</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Max Waiting Time</div>
+        {{ icon_3d('overdue') }}
+      </div>
       <div id="simMaxWait" class="kpi-value">0</div>
       <div class="kpi-meta">Worst-case delay (ticks)</div>
     </div>
     <div class="kpi-card kpi-accent-green">
-      <div class="kpi-label">Book Utilization</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Book Utilization</div>
+        {{ icon_3d('books') }}
+      </div>
       <div id="simUtil" class="kpi-value">0%</div>
       <div class="kpi-meta">Copy-tick occupancy</div>
     </div>
     <div class="kpi-card kpi-accent-green">
-      <div class="kpi-label">Jain Fairness Index</div>
+      <div class="kpi-head">
+        <div class="kpi-label">Jain Fairness Index</div>
+        {{ icon_3d('analytics') }}
+      </div>
       <div id="simFairness" class="kpi-value">1.0</div>
       <div class="kpi-meta">1.00 = equal waiting equity</div>
     </div>

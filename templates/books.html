@@ -34,6 +34,28 @@
         <label for="bookCopiesInput">Total Copies *</label>
         <input id="bookCopiesInput" class="form-control" type="number" min="1" value="2" required>
       </div>
+      <div class="form-group">
+        <label for="bookDifficultyInput">Difficulty (Optional)</label>
+        <select id="bookDifficultyInput" class="form-control">
+          <option value="">Unspecified</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+          <option value="Expert">Expert</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="bookYearInput">Published Year (Optional)</label>
+        <input id="bookYearInput" class="form-control" type="number" min="1000" max="2100" placeholder="e.g. 2022">
+      </div>
+      <div class="form-group">
+        <label for="bookTagsInput">Tags (Optional, comma-separated)</label>
+        <input id="bookTagsInput" class="form-control" type="text" placeholder="e.g. algorithms, graphs, dynamic programming">
+      </div>
+      <div class="form-group" style="grid-column:1 / -1;">
+        <label for="bookDescriptionInput">Description (Optional)</label>
+        <textarea id="bookDescriptionInput" class="form-control" rows="2" placeholder="Concise summary used for search, recommendations, and learning paths..."></textarea>
+      </div>
       <div class="form-group" style="justify-content:flex-end;">
         <button id="bookSubmitBtn" class="btn btn-primary" type="submit">Add Book</button>
       </div>
@@ -47,7 +69,10 @@
       <h2 class="card-title">Catalog Inventory</h2>
       <p class="card-subtitle" id="booksCountLabel">0 books in inventory</p>
     </div>
-    <span id="booksLoading" class="loading-banner" style="display:none;"></span>
+    <div class="toolbar-group">
+      <span id="booksLoading" class="loading-banner" style="display:none;"></span>
+      <a href="{{ url_for('pages.scan_page') }}" class="btn btn-primary btn-sm">Scan Book QR</a>
+    </div>
   </div>
   <div class="card-body">
     <div class="toolbar">

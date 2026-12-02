@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% from "_illustrations.html" import floating_books_3d %}
+{% block title %}Discover Books{% endblock %}
+{% block page_title %}Discover Library Books{% endblock %}
+{% block page_subtitle %}Search across titles, authors, categories, descriptions &amp; tags, personalize interests, and explore curated discovery shelves{% endblock %}
+
+{% block content %}
+<section class="hero-banner hero-banner-discovery" aria-label="Smart Discovery Overview">
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span> Smart Discovery Engine</div>
+    <h2 class="hero-title">Smart Book Discovery &amp; Recommendations</h2>
+    <p class="hero-desc">Search every catalog field, tune your reading interests and preferred difficulty, and uncover personalized book shelves curated from your library activity.</p>
+    <div class="hero-actions">
+      <a class="hero-btn-primary" href="{{ url_for('api_discovery.student_recommended_page') }}">Personalized Picks</a>
+      <a class="hero-btn-glass" href="{{ url_for('api_discovery.student_categories_page') }}">Explore Categories</a>
+      <a class="hero-btn-glass" href="{{ url_for('api_discovery.student_learning_paths_page') }}">Learning Paths</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    {{ floating_books_3d() }}
+  </div>
+</section>
+<div id="discoveryPageRoot" data-discovery-page="discover"></div>
+
+<!-- A. Search Books + Recent Search History -->
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Search Library Catalog</h2>
+      <p class="card-subtitle">Matches title, author, category, description, and book tags</p>
+    </div>
+    <span id="discoverSearchLoading" class="loading-banner" style="display:none;"></span>
+  </div>
+  <div class="card-body">
+    <div class="toolbar">
+      <div class="toolbar-group" style="flex:1;">
+        <input id="discoverSearchInput" class="form-control" style="max-width:420px;" type="search" placeholder="Search title, author, category, tag, or topic..." aria-label="Search books">
+        <button id="discoverSearchBtn" class="btn btn-primary btn-sm" type="button">Search</button>
+        <button id="discoverClearSearchBtn" class="btn btn-secondary btn-sm" type="button">Clear</button>
+      </div>
+      <div class="toolbar-group">
+        <button id="clearSearchHistoryBtn" class="btn btn-danger btn-sm" type="button">Clear Search History</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span style="font-size:12px;font-weight:600;color:var(--text-secondary);">Recent searches:</span>
+      <div id="discoverSearchHistory" class="chip-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="discoverSearchResultsCard" class="card" style="display:none;">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Search Results</h2>
+      <p class="card-subtitle" id="discoverSearchCount">0 matching books</p>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="discoverSearchResultsWrap"></div>
+  </div>
+</div>
+
+<!-- Quick Preferences Panel -->
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Your Discovery Preferences</h2>
+      <p class="card-subtitle" id="prefUpdatedLabel">Customize categories, keywords &amp; preferred difficulty</p>
+    </div>
+    <a href="{{ url_for('api_discovery.student_recommended_page') }}" class="btn btn-secondary btn-sm">Full Recommendations</a>
+  </div>
+  <div class="card-body">
+    <form id="preferencesForm">
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>Preferred Categories (all subjects supported)</label>
+        <div id="prefCategoriesList" class="chip-list"></div>
+      </div>
+      <div class="form-grid" style="align-items:end;">
+        <div class="form-group">
+          <label for="prefKeywordsInput">Interest Keywords (comma-separated)</label>
+          <input id="prefKeywordsInput" class="form-control" type="text" placeholder="e.g. world-building, behavioral economics, kernel">
+        </div>
+        <div class="form-group">
+          <label for="prefDifficultySelect">Preferred Difficulty (optional)</label>
+          <select id="prefDifficultySelect" class="form-control">
+            <option value="">Any Level</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Expert">Expert</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <button id="savePreferencesBtn" class="btn btn-primary" type="submit">Save Preferences</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- B. Recommended for You -->
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Recommended for You</h2>
+      <p class="card-subtitle" id="discoverColdStartBadge">Loading personalized recommendations...</p>
+    </div>
+    <div class="toolbar-group">
+      <span id="discoverFeedLoading" class="loading-banner" style="display:none;"></span>
+      <a href="{{ url_for('api_discovery.student_recommended_page') }}" class="btn btn-secondary btn-sm">View All</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="discoverRecommendedWrap"></div>
+  </div>
+</div>
+
+<!-- C. Recently Added to Library -->
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Recently Added to Library</h2>
+      <p class="card-subtitle" id="discoverRecentNote">Ordered by library inventory arrival timestamp (created_at), not original publication date.</p>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="discoverRecentWrap"></div>
+  </div>
+</div>
+
+<!-- D. Popular Books -->
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Popular Books</h2>
+      <p class="card-subtitle">Most requested titles and highest community ratings across the library</p>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="discoverPopularWrap"></div>
+  </div>
+</div>
+
+<!-- E. Discover Something New -->
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Discover Something New</h2>
+      <p class="card-subtitle">Available books outside your previously borrowed, favorited, or preferred categories</p>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="discoverNewWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/discovery_shared.js') }}"></script>
+<script src="{{ url_for('static', filename='js/student_discovery.js') }}"></script>
+{% endblock %}

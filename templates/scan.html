@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}Scan Book{% endblock %}
+{% block page_title %}Scan Book{% endblock %}
+{% block page_subtitle %}Verify inventory, issue available books, and process returns via QR camera scanner or manual Book ID{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Scanner Operation Mode</h2>
+      <p class="card-subtitle">Explicitly select Inspect, Issue, or Return before scanning</p>
+    </div>
+    <span id="activeModeBadge" class="badge badge-neutral">Mode: Inspect (Read-Only)</span>
+  </div>
+  <div class="card-body">
+    <div class="mode-selector" role="radiogroup" aria-label="Scanner Operation Mode">
+      <button type="button" class="mode-btn active" data-mode="inspect" aria-checked="true">
+        <span class="mode-btn-title">Inspect Book</span>
+        <span class="mode-btn-sub">Read-only verification</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="issue" aria-checked="false">
+        <span class="mode-btn-title">Issue Book</span>
+        <span class="mode-btn-sub">Check out available copy to student</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="return" aria-checked="false">
+        <span class="mode-btn-title">Return Book</span>
+        <span class="mode-btn-sub">Check in active loan &amp; reallocate</span>
+      </button>
+    </div>
+
+    <div id="activeModeBanner" class="mode-banner mode-banner-inspect" style="margin-top:12px;">
+      <strong>Inspect Mode:</strong> Scans verify book availability and inventory details without modifying records.
+    </div>
+
+    <div id="issueStudentPanel" class="issue-student-panel" style="display:none;">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="issueStudentSelect">Select Registered Student *</label>
+          <select id="issueStudentSelect" class="form-control">
+            <option value="">-- Select a student --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="issueStudentIdInput">Or Enter Student ID *</label>
+          <input
+            id="issueStudentIdInput"
+            class="form-control"
+            type="text"
+            maxlength="64"
+            placeholder="e.g. S201"
+            autocomplete="off"
+          >
+        </div>
+      </div>
+      <div id="selectedStudentSummary" class="selected-student-summary">
+        No student selected. Select or enter a valid Student ID before scanning to issue a book.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2 scanner-layout">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Camera QR Scanner</h2>
+        <p class="card-subtitle">Expected QR format: <code>LIBRARY-FLOW:BOOK:&lt;book_id&gt;</code></p>
+      </div>
+      <span id="scannerStateBadge" class="badge badge-neutral">Idle</span>
+    </div>
+    <div class="card-body">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <button id="startScannerBtn" class="btn btn-primary" type="button">Start Scanner</button>
+          <button id="stopScannerBtn" class="btn btn-danger" type="button" disabled>Stop Scanner</button>
+          <button id="switchCameraBtn" class="btn btn-secondary" type="button" disabled>Switch Camera</button>
+          <button id="scanNextBtn" class="btn btn-success" type="button" style="display:none;">Scan Next Book</button>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:14px;">
+        <label for="cameraSelect">Camera Device</label>
+        <select id="cameraSelect" class="form-control">
+          <option value="">Auto (Default / Rear Camera)</option>
+        </select>
+      </div>
+
+      <div id="cameraErrorBox" class="scanner-alert scanner-alert-error" style="display:none;" role="alert"></div>
+
+      <div id="scannerViewport" class="scanner-viewport">
+        <video id="scannerVideo" class="scanner-video" autoplay muted playsinline></video>
+        <canvas id="scannerCanvas" hidden></canvas>
+        <div id="scannerReticle" class="scanner-reticle" style="display:none;" aria-hidden="true">
+          <div class="scanner-reticle-box"></div>
+        </div>
+        <div id="scannerPlaceholder" class="scanner-placeholder">
+          <strong>Camera Preview Inactive</strong>
+          <span>Click <em>Start Scanner</em> to grant camera permission and scan a book QR code.</span>
+        </div>
+      </div>
+
+      <div id="scannerHint" class="scanner-hint">
+        Camera starts only when you click Start Scanner and stops automatically when you close or leave this page.
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Manual Book-ID Fallback</h2>
+          <p class="card-subtitle">Enter a Book ID (e.g. <code>B101</code>) or full QR string</p>
+        </div>
+        <span id="manualModeTag" class="badge badge-neutral">Inspect</span>
+      </div>
+      <div class="card-body">
+        <form id="manualLookupForm" class="scanner-manual-form">
+          <div class="form-group" style="flex:1;min-width:190px;">
+            <label for="manualBookInput">Book ID or QR Payload *</label>
+            <input
+              id="manualBookInput"
+              class="form-control"
+              type="text"
+              maxlength="256"
+              placeholder="e.g. B101 or LIBRARY-FLOW:BOOK:B101"
+              autocomplete="off"
+              required
+            >
+          </div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <button id="manualLookupBtn" class="btn btn-primary" type="submit">Lookup Book</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Operation Result</h2>
+          <p class="card-subtitle">Book verification, issue confirmation, or return status</p>
+        </div>
+        <button id="clearScanResultBtn" class="btn btn-secondary btn-sm" type="button" style="display:none;">Clear</button>
+      </div>
+      <div class="card-body">
+        <div id="scanResultWrap">
+          <div class="empty-state">
+            <strong>No operation run yet</strong>
+            Choose an operation mode above, then scan a book QR code or enter a Book ID manually.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Recent Scan Operations</h2>
+      <p class="card-subtitle">Session audit log (duplicate scans within cooldown are ignored)</p>
+    </div>
+    <div class="toolbar-group">
+      <span id="scanHistoryCount" class="badge badge-neutral">0 checks</span>
+      <button id="clearHistoryBtn" class="btn btn-secondary btn-sm" type="button" disabled>Clear Log</button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="scanHistoryWrap">
+      <div class="empty-state">
+        <strong>No scan operations recorded in this session</strong>
+        Verified lookups, issues, and returns will appear here.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+{% endblock %}

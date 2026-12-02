@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_illustrations.html" import floating_books_3d %}
+{% block title %}My Learning Progress{% endblock %}
+{% block page_title %}My Learning Progress{% endblock %}
+{% block page_subtitle %}Track your reading status across topic learning paths using your actual borrowing and return history{% endblock %}
+
+{% block content %}
+<section class="hero-banner hero-banner-discovery hero-banner-compact" aria-label="Learning progress tracker">
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span> Private Reading Analytics</div>
+    <h2 class="hero-title">Track Mastery Across Any Topic</h2>
+    <p class="hero-desc">Measure completed, active, and remaining books in your chosen learning paths using only your personal library history.</p>
+  </div>
+  <div class="hero-visual">{{ floating_books_3d() }}</div>
+</section>
+<div id="discoveryPageRoot" data-discovery-page="progress"></div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Check Topic Progress</h2>
+      <p class="card-subtitle">Strict privacy: reflects only your own library borrowing and return records</p>
+    </div>
+    <span id="progLoading" class="loading-banner" style="display:none;"></span>
+  </div>
+  <div class="card-body">
+    <div class="toolbar">
+      <div class="toolbar-group" style="flex:1;">
+        <input id="progTopicInput" class="form-control" style="max-width:420px;" type="search" placeholder="Enter topic (e.g. Operating Systems, Economics, Python)..." aria-label="Progress topic">
+        <button id="progSearchBtn" class="btn btn-primary btn-sm" type="button">View Progress</button>
+        <button id="progClearBtn" class="btn btn-secondary btn-sm" type="button">Clear</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span style="font-size:12px;font-weight:600;color:var(--text-secondary);">Quick subjects:</span>
+      <div id="progTopicChips" class="chip-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="progResultsWrap"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/discovery_shared.js') }}"></script>
+<script src="{{ url_for('static', filename='js/student_discovery.js') }}"></script>
+{% endblock %}

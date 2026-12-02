@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Notifications{% endblock %}
+{% block page_title %}My Notifications{% endblock %}
+{% block page_subtitle %}Your automatic due-date and overdue reminders{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Due-Date Reminders</h2>
+      <p class="card-subtitle">Only notifications belonging to your authenticated student account are shown</p>
+    </div>
+    <div class="toolbar-group">
+      <span id="myNotifUnreadBadge" class="badge badge-neutral">0 unread</span>
+      <select id="myNotifFilter" class="form-control" style="width:140px;">
+        <option value="false">All Alerts</option>
+        <option value="true">Unread Only</option>
+      </select>
+      <button id="myMarkAllReadBtn" class="btn btn-secondary btn-sm" type="button" disabled>Mark All Read</button>
+    </div>
+  </div>
+  <div class="card-body">
+    <span id="myNotifLoading" class="loading-banner" style="display:none;margin-bottom:12px;"></span>
+    <div id="myNotifWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/student_notifications.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% from "_illustrations.html" import icon_3d, floating_books_3d %}
+{% block title %}Student Dashboard{% endblock %}
+{% block page_title %}My Library Dashboard{% endblock %}
+{% block page_subtitle %}Your borrowed books, due dates, requests, and borrowing history{% endblock %}
+
+{% block content %}
+<section class="hero-banner hero-banner-discovery" aria-label="Student library welcome">
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span> Student Portal &bull; Smart Reading Workspace</div>
+    <h2 class="hero-title">Welcome Back to Your Reading Hub</h2>
+    <p class="hero-desc">Track active loans, manage waiting-queue requests, explore tailored book recommendations, and follow structured learning paths across subjects.</p>
+    <div class="hero-actions">
+      <a class="hero-btn-primary" href="{{ url_for('api_discovery.student_discover_page') }}">Discover Books</a>
+      <a class="hero-btn-glass" href="{{ url_for('api_discovery.student_recommended_page') }}">Recommended for You</a>
+      <a class="hero-btn-glass" href="{{ url_for('api_discovery.student_learning_paths_page') }}">Learning Paths</a>
+      <a class="hero-btn-glass" href="{{ url_for('auth.student_catalog_page') }}">Full Catalog</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    {{ floating_books_3d() }}
+  </div>
+</section>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title" id="studentProfileTitle">Student Profile</h2>
+      <p class="card-subtitle" id="studentProfileMeta">Loading profile...</p>
+    </div>
+    <button id="refreshStudentDashBtn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+  </div>
+  <div class="card-body">
+    <div class="kpi-grid" style="margin-bottom:0;">
+      <div class="kpi-card kpi-accent-teal">
+        <div class="kpi-head">
+          <div class="kpi-label">Borrowed Books</div>
+          {{ icon_3d('issued') }}
+        </div>
+        <div id="stuKpiBorrowed" class="kpi-value">0</div>
+        <div class="kpi-meta" id="stuKpiLimitMeta">Limit: 0</div>
+      </div>
+      <div class="kpi-card kpi-accent-red">
+        <div class="kpi-head">
+          <div class="kpi-label">Overdue Books</div>
+          {{ icon_3d('overdue') }}
+        </div>
+        <div id="stuKpiOverdue" class="kpi-value">0</div>
+        <div class="kpi-meta">Return promptly</div>
+      </div>
+      <div class="kpi-card kpi-accent-amber">
+        <div class="kpi-head">
+          <div class="kpi-label">Waiting Requests</div>
+          {{ icon_3d('waiting') }}
+        </div>
+        <div id="stuKpiWaiting" class="kpi-value">0</div>
+        <div class="kpi-meta">In allocation queue</div>
+      </div>
+      <div class="kpi-card kpi-accent-green">
+        <div class="kpi-head">
+          <div class="kpi-label">Unread Alerts</div>
+          {{ icon_3d('requests') }}
+        </div>
+        <div id="stuKpiUnread" class="kpi-value">0</div>
+        <div class="kpi-meta"><a href="{{ url_for('auth.student_notifications_page') }}" style="text-decoration:underline;color:var(--teal-700);">View Notifications</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">My Borrowed Books &amp; Due Dates</h2>
+      <p class="card-subtitle">Active loans and upcoming or overdue deadlines</p>
+    </div>
+    <span id="studentDashLoading" class="loading-banner" style="display:none;"></span>
+  </div>
+  <div class="card-body">
+    <div id="stuBorrowedWrap"></div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">My Book Requests</h2>
+        <p class="card-subtitle">Current allocations, waiting positions, and status</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="stuRequestsWrap"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">My Borrowing History</h2>
+        <p class="card-subtitle">Previously returned books and return timeliness</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="stuHistoryWrap"></div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Recommended for You</h2>
+      <p class="card-subtitle">Personalized library picks &amp; quick access to Smart Discovery</p>
+    </div>
+    <div class="toolbar-group">
+      <a href="{{ url_for('api_discovery.student_learning_paths_page') }}" class="btn btn-secondary btn-sm">Learning Paths</a>
+      <a href="{{ url_for('api_discovery.student_discover_page') }}" class="btn btn-primary btn-sm">Explore Discover</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="stuRecommendationsWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/discovery_shared.js') }}"></script>
+<script src="{{ url_for('static', filename='js/student_dashboard.js') }}"></script>
+{% endblock %}

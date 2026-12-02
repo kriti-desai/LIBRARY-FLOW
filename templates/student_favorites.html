@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_illustrations.html" import floating_books_3d %}
+{% block title %}My Favorites{% endblock %}
+{% block page_title %}My Favorites{% endblock %}
+{% block page_subtitle %}Your saved favorite books, real-time copy availability, and personal ratings{% endblock %}
+
+{% block content %}
+<section class="hero-banner hero-banner-discovery hero-banner-compact" aria-label="Saved favorite books">
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span> Personal Reading List</div>
+    <h2 class="hero-title">Your Saved Library Collection</h2>
+    <p class="hero-desc">Quickly revisit bookmarked titles, inspect live copy availability, rate finished reads, and discover closely related books.</p>
+  </div>
+  <div class="hero-visual">{{ floating_books_3d() }}</div>
+</section>
+<div id="discoveryPageRoot" data-discovery-page="favorites"></div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Saved Favorite Books</h2>
+      <p class="card-subtitle" id="favCountLabel">0 saved book(s)</p>
+    </div>
+    <div class="toolbar-group">
+      <span id="favLoading" class="loading-banner" style="display:none;"></span>
+      <a href="{{ url_for('api_discovery.student_discover_page') }}" class="btn btn-secondary btn-sm">Discover More</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="favListWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/discovery_shared.js') }}"></script>
+<script src="{{ url_for('static', filename='js/student_discovery.js') }}"></script>
+{% endblock %}
