@@ -83,8 +83,19 @@ function renderBooksTable(books, metaNote = "") {
                 <td>
                   <div style="font-weight:600;">${escapeHtml(b.title)}</div>
                   <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(b.author)}</div>
+                  ${
+                    (b.tags || []).length
+                      ? `<div class="chip-list" style="margin-top:4px;">${b.tags
+                          .slice(0, 3)
+                          .map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`)
+                          .join("")}</div>`
+                      : ""
+                  }
                 </td>
-                <td><span class="badge badge-neutral">${escapeHtml(b.category)}</span></td>
+                <td>
+                  <span class="badge badge-neutral">${escapeHtml(b.category)}</span>
+                  ${b.difficulty ? `<span class="badge badge-blue" style="margin-left:4px;">${escapeHtml(b.difficulty)}</span>` : ""}
+                </td>
                 <td>${b.total_copies}</td>
                 <td><strong>${b.available_copies}</strong></td>
                 <td><span class="badge badge-teal">${b.request_count} reqs</span></td>
@@ -111,6 +122,14 @@ function startEditBook(book) {
   document.getElementById("bookAuthorInput").value = book.author;
   document.getElementById("bookCategoryInput").value = book.category;
   document.getElementById("bookCopiesInput").value = book.total_copies;
+  const diffEl = document.getElementById("bookDifficultyInput");
+  if (diffEl) diffEl.value = book.difficulty || "";
+  const yearEl = document.getElementById("bookYearInput");
+  if (yearEl) yearEl.value = book.published_year || "";
+  const tagsEl = document.getElementById("bookTagsInput");
+  if (tagsEl) tagsEl.value = Array.isArray(book.tags) ? book.tags.join(", ") : "";
+  const descEl = document.getElementById("bookDescriptionInput");
+  if (descEl) descEl.value = book.description || "";
   document.getElementById("bookSubmitBtn").textContent = "Save Changes";
   document.getElementById("cancelEditBtn").style.display = "inline-flex";
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -171,6 +190,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const author = document.getElementById("bookAuthorInput").value.trim();
     const category = document.getElementById("bookCategoryInput").value.trim();
     const totalCopies = Number(document.getElementById("bookCopiesInput").value);
+    const difficulty = (document.getElementById("bookDifficultyInput")?.value || "").trim() || null;
+    const rawYear = (document.getElementById("bookYearInput")?.value || "").trim();
+    const publishedYear = rawYear ? Number(rawYear) : null;
+    const tags = (document.getElementById("bookTagsInput")?.value || "")
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean);
+    const description = (document.getElementById("bookDescriptionInput")?.value || "").trim();
 
     if (!title || !author || !category || (!editingBookId && !bookId)) {
       showToast("Please complete all required book fields.", "error");
@@ -180,6 +207,10 @@ document.addEventListener("DOMContentLoaded", () => {
       showToast("Total copies must be an integer >= 1.", "error");
       return;
     }
+    if (rawYear && !Number.isInteger(publishedYear)) {
+      showToast("Published year must be a valid integer year.", "error");
+      return;
+    }
 
     const submitBtn = document.getElementById("bookSubmitBtn");
     submitBtn.disabled = true;
@@ -187,7 +218,16 @@ document.addEventListener("DOMContentLoaded", () => {
       if (editingBookId) {
         const res = await apiFetch(`/api/books/${encodeURIComponent(editingBookId)}`, {
           method: "PUT",
-          body: JSON.stringify({ title, author, category, total_copies: totalCopies }),
+          body: JSON.stringify({
+            title,
+            author,
+            category,
+            total_copies: totalCopies,
+            difficulty,
+            published_year: publishedYear,
+            tags,
+            description,
+          }),
         });
         showToast(res.message, "success");
       } else {
@@ -199,6 +239,10 @@ document.addEventListener("DOMContentLoaded", () => {
             author,
             category,
             total_copies: totalCopies,
+            difficulty,
+            published_year: publishedYear,
+            tags,
+            description,
           }),
         });
         showToast(res.message, "success");
