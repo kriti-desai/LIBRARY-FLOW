@@ -61,13 +61,15 @@ function renderDemandChart(books) {
           label: "Total Requests",
           data: requestsData,
           backgroundColor: "#0f766e",
-          borderRadius: 6,
+          hoverBackgroundColor: "#06b6d4",
+          borderRadius: 8,
         },
         {
           label: "Available Copies",
           data: availableData,
-          backgroundColor: "#86efac",
-          borderRadius: 6,
+          backgroundColor: "#38bdf8",
+          hoverBackgroundColor: "#0284c7",
+          borderRadius: 8,
         },
       ],
     },
@@ -76,7 +78,7 @@ function renderDemandChart(books) {
       maintainAspectRatio: false,
       plugins: { legend: { position: "bottom" } },
       scales: {
-        y: { beginAtZero: true, ticks: { precision: 0 } },
+        y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "rgba(148,163,184,0.16)" } },
         x: { grid: { display: false } },
       },
     },
@@ -110,8 +112,8 @@ function renderAllocationChart(byStatus) {
       datasets: [
         {
           data: [byStatus.allocated, byStatus.waiting, byStatus.returned],
-          backgroundColor: ["#16a34a", "#f59e0b", "#0d9488"],
-          borderWidth: 2,
+          backgroundColor: ["#06b6d4", "#1e3a8a", "#2dd4bf"],
+          borderWidth: 3,
           borderColor: "#ffffff",
         },
       ],
@@ -119,7 +121,7 @@ function renderAllocationChart(byStatus) {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      cutout: "62%",
+      cutout: "64%",
       plugins: { legend: { position: "bottom" } },
     },
   });
