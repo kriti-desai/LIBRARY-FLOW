@@ -1,0 +1,231 @@
+{# Reusable lightweight 3D isometric SVG illustrations and navigation icons for LIBRARY FLOW #}
+
+{% macro nav_icon(kind) -%}
+  {%- if kind == 'dashboard' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+  {%- elif kind == 'books' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+  {%- elif kind == 'scan' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4" rx="1"/><rect x="13" y="7" width="4" height="4" rx="1"/><rect x="7" y="13" width="4" height="4" rx="1"/><path d="M13 13h4v4h-4"/></svg>
+  {%- elif kind == 'students' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+  {%- elif kind == 'requests' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h12"/><path d="m17 4 3 3-3 3"/><path d="M16 17H4"/><path d="m7 14-3 3 3 3"/></svg>
+  {%- elif kind == 'queue' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg>
+  {%- elif kind == 'due' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+  {%- elif kind == 'notifications' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+  {%- elif kind == 'simulation' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+  {%- elif kind == 'comparison' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></svg>
+  {%- elif kind == 'transactions' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+  {%- elif kind == 'discover' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>
+  {%- elif kind == 'recommended' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.2 5.3 5.8.5-4.4 3.8 1.3 5.7L12 15.3 7.1 18.3l1.3-5.7L4 8.8l5.8-.5L12 3Z"/></svg>
+  {%- elif kind == 'categories' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+  {%- elif kind == 'paths' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+  {%- elif kind == 'favorites' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>
+  {%- elif kind == 'progress' -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+  {%- else -%}
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="4"/></svg>
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro icon_3d(kind) -%}
+<span class="kpi-icon-3d" aria-hidden="true">
+  {%- if kind == 'books' -%}
+    <svg viewBox="0 0 44 44" fill="none">
+      <defs>
+        <linearGradient id="gBooksA" x1="6" y1="6" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD4BF"/><stop offset="1" stop-color="#0F766E"/></linearGradient>
+        <linearGradient id="gBooksB" x1="8" y1="10" x2="34" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#0284C7"/></linearGradient>
+      </defs>
+      <path d="M8 27L22 20L36 27L22 34L8 27Z" fill="url(#gBooksB)" opacity="0.92"/>
+      <path d="M8 27V31L22 38L36 31V27L22 34L8 27Z" fill="#0F2342"/>
+      <path d="M10 17L22 11L34 17L22 23L10 17Z" fill="url(#gBooksA)"/>
+      <path d="M10 17V23L22 29L34 23V17L22 23L10 17Z" fill="#0D9488"/>
+      <path d="M14 17L22 13L30 17L22 21L14 17Z" fill="#CCFBF1" opacity="0.7"/>
+    </svg>
+  {%- elif kind == 'copies' -%}
+    <svg viewBox="0 0 44 44" fill="none">
+      <defs><linearGradient id="gCop" x1="8" y1="6" x2="36" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient></defs>
+      <path d="M10 26L22 20L34 26L22 32L10 26Z" fill="#7DD3FC"/>
+      <path d="M10 26V31L22 37L34 31V26L22 32L10 26Z" fill="#1E3A8A"/>
+      <path d="M10 18L22 12L34 18L22 24L10 18Z" fill="url(#gCop)"/>
+      <path d="M10 18V23L22 29L34 23V18L22 24L10 18Z" fill="#0284C7"/>
+      <path d="M13 11L22 6.5L31 11L22 15.5L13 11Z" fill="#5EEAD4"/>
+    </svg>
+  {%- elif kind == 'available' -%}
+    <svg viewBox="0 0 44 44" fill="none">
+      <defs><linearGradient id="gAv" x1="8" y1="8" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD4BF"/><stop offset="1" stop-color="#059669"/></linearGradient></defs>
+      <circle cx="22" cy="22" r="15" fill="url(#gAv)"/>
+      <ellipse cx="18" cy="14" rx="7" ry="4" fill="#A7F3D0" opacity="0.45"/>
+      <path d="M15.5 22.5L20 27L29.5 17.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  {%- elif kind == 'issued' -%}
+    <svg viewBox="0 0 44 44" fill="none">
+      <defs><linearGradient id="gIss" x1="8" y1="8" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#0E7490"/></linearGradient></defs>
+      <rect x="8" y="9" width="28" height="26" rx="7" fill="url(#gIss)"/>
+      <path d="M14 18H30M25 13L30 18L25 23" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14 27H23" stroke="#CCFBF1" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  {%- elif kind == 'students' -%}
+    <svg viewBox="0 0 44 44" fill="none">
+      <defs><linearGradient id="gStu" x1="8" y1="7" x2="36" y2="37" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs>
+      <circle cx="22" cy="15" r="7" fill="url(#gStu)"/>
+      <circle cx="20" cy="13" r="2.5" fill="#E0F2FE" opacity="0.55"/>
+      <path d="M10 35C10 28.4 15.4 24 22 24C28.6 24 34 28.4 34 35" fill="url(#gStu)"/>
+      <path d="M13 35C13 30.2 17 27 22 27C27 27 31 30.2 31 35" fill="#93C5FD" opacity="0.35"/>
+    </svg>
+  {%- elif kind == 'requests' or kind == 'waiting' -%}
+    <svg viewBox="0 0 44 44" fill="none">
+      <defs><linearGradient id="gReq" x1="8" y1="8" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#0F766E"/></linearGradient></defs>
+      <path d="M9 17L22 10L35 17L22 24L9 17Z" fill="url(#gReq)"/>
+      <path d="M9 17V27L22 34L35 27V17L22 24L9 17Z" fill="#0F2342"/>
+      <path d="M22 24V34L35 27V17L22 24Z" fill="#0D9488"/>
+      <circle cx="22" cy="17" r="3.5" fill="#E0F2FE"/>
+    </svg>
+  {%- elif kind == 'overdue' -%}
+    <svg viewBox="0 0 44 44" fill="none">
+      <defs><linearGradient id="gOv" x1="8" y1="8" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#FB7185"/><stop offset="1" stop-color="#E11D48"/></linearGradient></defs>
+      <circle cx="22" cy="22" r="15" fill="url(#gOv)"/>
+      <path d="M22 14V23" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="22" cy="29" r="1.8" fill="#FFFFFF"/>
+    </svg>
+  {%- elif kind == 'clock' -%}
+    <svg viewBox="0 0 44 44" fill="none">
+      <defs><linearGradient id="gClk" x1="8" y1="8" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#0369A1"/></linearGradient></defs>
+      <circle cx="22" cy="22" r="15" fill="url(#gClk)"/>
+      <path d="M22 14V22L28 25" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  {%- else -%}
+    <svg viewBox="0 0 44 44" fill="none">
+      <defs><linearGradient id="gAn" x1="8" y1="8" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD4BF"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient></defs>
+      <rect x="7" y="7" width="30" height="30" rx="9" fill="url(#gAn)"/>
+      <rect x="13" y="22" width="4" height="8" rx="1.5" fill="#E0F2FE"/>
+      <rect x="20" y="17" width="4" height="13" rx="1.5" fill="#99F6E4"/>
+      <rect x="27" y="13" width="4" height="17" rx="1.5" fill="#FFFFFF"/>
+    </svg>
+  {%- endif -%}
+</span>
+{%- endmacro %}
+
+{% macro hero_library_3d() -%}
+<svg class="hero-svg-3d" viewBox="0 0 380 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D isometric library books and analytics illustration">
+  <defs>
+    <linearGradient id="hlBaseTop" x1="60" y1="130" x2="320" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#14B8A6" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="hlBookNavy" x1="110" y1="70" x2="245" y2="195" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E3A8A"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="hlBookTeal" x1="125" y1="55" x2="260" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="hlBookCyan" x1="150" y1="30" x2="265" y2="125" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="hlPrism" x1="255" y1="38" x2="345" y2="132" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#99F6E4"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Isometric Glass Platform -->
+  <ellipse cx="195" cy="222" rx="135" ry="22" fill="#091428" fill-opacity="0.32"/>
+  <path d="M58 176L192 118L326 176L192 234L58 176Z" fill="url(#hlBaseTop)" stroke="#7DD3FC" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M58 176V188L192 246L326 188V176L192 234L58 176Z" fill="#0F2342" fill-opacity="0.72"/>
+
+  <!-- Bottom 3D Book (Deep Navy) -->
+  <path d="M98 158L198 114L274 148L174 192L98 158Z" fill="#2563EB"/>
+  <path d="M98 158V176L174 210V192L98 158Z" fill="url(#hlBookNavy)"/>
+  <path d="M174 192V210L274 166V148L174 192Z" fill="#E0F2FE"/>
+  <path d="M178 197L270 156" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
+  <path d="M178 203L270 162" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Middle 3D Book (Teal / Turquoise) -->
+  <path d="M112 128L208 86L282 119L186 161L112 128Z" fill="url(#hlBookTeal)"/>
+  <path d="M112 128V146L186 179V161L112 128Z" fill="#115E59"/>
+  <path d="M186 161V179L282 137V119L186 161Z" fill="#F0FDFA"/>
+  <path d="M190 166L278 127" stroke="#99F6E4" stroke-width="2" stroke-linecap="round"/>
+  <path d="M190 172L278 133" stroke="#CCFBF1" stroke-width="2" stroke-linecap="round"/>
+  <path d="M148 119L198 97" stroke="#CCFBF1" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Top Open / Angled Book (Soft Blue) -->
+  <path d="M126 92L210 55L278 86L194 123L126 92Z" fill="url(#hlBookCyan)"/>
+  <path d="M126 92V108L194 139V123L126 92Z" fill="#0369A1"/>
+  <path d="M194 123V139L278 102V86L194 123Z" fill="#FFFFFF"/>
+  <path d="M150 91L206 66L252 87L196 112L150 91Z" fill="#E0F2FE" fill-opacity="0.45"/>
+
+  <!-- Floating 3D Analytics Card -->
+  <g class="float-slow">
+    <rect x="242" y="34" width="102" height="72" rx="14" fill="#FFFFFF" fill-opacity="0.16" stroke="#99F6E4" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect x="256" y="70" width="12" height="22" rx="4" fill="#38BDF8"/>
+    <rect x="274" y="60" width="12" height="32" rx="4" fill="#2DD4BF"/>
+    <rect x="292" y="48" width="12" height="44" rx="4" fill="#E0F2FE"/>
+    <rect x="310" y="64" width="12" height="28" rx="4" fill="#7DD3FC"/>
+    <circle cx="322" cy="48" r="5" fill="#2DD4BF"/>
+  </g>
+
+  <!-- Floating Isometric Cube & Orbiting Gems -->
+  <g class="float-reverse">
+    <path d="M62 84L84 73L106 84L84 95L62 84Z" fill="#5EEAD4"/>
+    <path d="M62 84V106L84 117V95L62 84Z" fill="#0D9488"/>
+    <path d="M84 95V117L106 106V84L84 95Z" fill="#0284C7"/>
+  </g>
+  <circle cx="298" cy="186" r="7" fill="#38BDF8" fill-opacity="0.85"/>
+  <circle cx="80" cy="144" r="5" fill="#2DD4BF" fill-opacity="0.85"/>
+  <circle cx="234" cy="36" r="4.5" fill="#BAE6FD" fill-opacity="0.9"/>
+</svg>
+{%- endmacro %}
+
+{% macro floating_books_3d() -%}
+<svg class="hero-svg-3d" viewBox="0 0 340 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Floating 3D open book and knowledge discovery illustration">
+  <defs>
+    <linearGradient id="fbLeft" x1="70" y1="70" x2="170" y2="175" gradientUnits="userSpaceOnUse"><stop stop-color="#E0F2FE"/><stop offset="1" stop-color="#93C5FD"/></linearGradient>
+    <linearGradient id="fbRight" x1="170" y1="70" x2="275" y2="175" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#99F6E4"/></linearGradient>
+    <linearGradient id="fbCover" x1="64" y1="115" x2="276" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#0F766E"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient>
+  </defs>
+
+  <ellipse cx="170" cy="192" rx="108" ry="16" fill="#091428" fill-opacity="0.28"/>
+
+  <!-- Open Book Base -->
+  <g class="float-slow">
+    <path d="M60 132L170 176L280 132L280 144L170 190L60 144V132Z" fill="url(#fbCover)"/>
+    <path d="M64 128L170 168V92L64 56V128Z" fill="url(#fbLeft)"/>
+    <path d="M276 128L170 168V92L276 56V128Z" fill="url(#fbRight)"/>
+    <path d="M84 82L150 105" stroke="#0284C7" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+    <path d="M84 96L150 119" stroke="#0284C7" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+    <path d="M84 110L142 130" stroke="#0284C7" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round"/>
+    <path d="M256 82L190 105" stroke="#0F766E" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+    <path d="M256 96L190 119" stroke="#0F766E" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+    <path d="M256 110L198 130" stroke="#0F766E" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Orbiting Mini Books / Knowledge Prisms -->
+  <g class="float-reverse">
+    <path d="M266 36L294 24L318 35L290 47L266 36Z" fill="#2DD4BF"/>
+    <path d="M266 36V52L290 63V47L266 36Z" fill="#0F766E"/>
+    <path d="M290 47V63L318 51V35L290 47Z" fill="#CCFBF1"/>
+  </g>
+  <g class="float-slow">
+    <path d="M28 52L54 41L76 51L50 62L28 52Z" fill="#60A5FA"/>
+    <path d="M28 52V66L50 76V62L28 52Z" fill="#1E3A8A"/>
+    <path d="M50 62V76L76 65V51L50 62Z" fill="#E0F2FE"/>
+  </g>
+  <circle cx="170" cy="40" r="14" fill="#38BDF8" fill-opacity="0.25" stroke="#99F6E4" stroke-width="1.5"/>
+  <path d="M170 30L173 37L180 40L173 43L170 50L167 43L160 40L167 37L170 30Z" fill="#5EEAD4"/>
+</svg>
+{%- endmacro %}
